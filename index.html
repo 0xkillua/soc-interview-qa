@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SOC Interview Q&amp;A Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --panel2:#f6f8f9; --ink:#14202b; --muted:#526574;
+  --line:#d5dee5; --teal:#0b7285; --teal-soft:#e0f2f5; --amber:#b25e09; --amber-soft:#fdf0dd;
+  --red:#b42318; --red-soft:#fdecea; --green:#137547; --green-soft:#e3f2e8;
+  --code-bg:#10222e; --code-ink:#d7f0e8; --shadow:0 10px 30px rgba(16,34,46,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c141b;--panel:#13202b;--panel2:#182833;--ink:#e8f0f4;--muted:#a7bcc9;--line:#2a3f4f;
+  --teal:#3fc1d4;--teal-soft:#12333d;--amber:#f0a35e;--amber-soft:#3a2a16;--red:#ff9d94;--red-soft:#3d1d1a;
+  --green:#6fd598;--green-soft:#173528;--code-bg:#08131b;--code-ink:#c9ecdf;--shadow:none;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--teal)}
+code,kbd{font-family:"IBM Plex Mono",monospace;font-size:.86em;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:.05em .35em;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere}
+pre{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;border:0;padding:0;color:inherit}
+.en{direction:ltr;text-align:left;font-family:system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 16px 70px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+main{min-width:0}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 26px 20px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);line-height:1.3}
+.hero p{margin:0;color:var(--muted);max-width:75ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+.stat b{font-size:19px;color:var(--teal);margin-inline-end:5px}
+.lens{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-size:13.5px}
+.lens span{background:var(--teal-soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600}
+.lens i{font-style:normal;color:var(--muted)}
+aside{position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:calc(100vh - 28px);overflow:auto}
+aside h2{font-size:14px;margin:2px 4px 10px;color:var(--muted)}
+aside a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);padding:7px 8px;border-radius:8px;font-size:14.5px;line-height:1.5;min-height:36px}
+aside a:hover{background:var(--panel2)}
+aside a b{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:12px}
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toolbar input{flex:1 1 220px;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 14px;font:inherit;font-size:15px}
+.chip{min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 15px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+.count{font-size:13.5px;color:var(--muted);width:100%}
+section.ch{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:20px;box-shadow:var(--shadow)}
+section.ch>h2{margin:0 0 4px;font-size:clamp(21px,3vw,27px);line-height:1.4}
+section.ch>h2 .num{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:.72em;margin-inline-end:8px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:82ch}
+h3{font-size:18px;margin:24px 0 8px;line-height:1.5}
+h4{font-size:15.5px;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-inline-start:22px}
+li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin:0 0 5px;font-size:15.5px}
+.card h4 .en{display:inline}
+.card p{margin:0;font-size:14.5px;color:var(--muted)}
+.card ul{font-size:14.5px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;margin-inline-start:6px;vertical-align:2px}
+.tag.t{background:var(--teal-soft);color:var(--teal)} .tag.a{background:var(--amber-soft);color:var(--amber)}
+.tag.r{background:var(--red-soft);color:var(--red)} .tag.g{background:var(--green-soft);color:var(--green)}
+.callout{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin:14px 0;background:var(--panel2)}
+.callout.warn{background:var(--amber-soft)} .callout.bad{background:var(--red-soft)} .callout.good{background:var(--green-soft)}
+.callout p{margin:4px 0}
+.say{background:var(--teal-soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14.5px}
+.say b{color:var(--teal)}
+.scenario{border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;background:var(--panel)}
+.scenario>h3{margin-top:0}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.phase{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.phase h4{margin:0 0 6px;font-size:14px}
+.phase ul{font-size:14px;padding-inline-start:18px}
+.phase.atk{background:var(--red-soft)} .phase.det{background:var(--amber-soft)} .phase.mit{background:var(--green-soft)}
+details.qa{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--panel2);overflow:hidden}
+details.qa summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:15.5px;line-height:1.6;min-height:44px;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary .qnum{color:var(--teal);font-family:"IBM Plex Mono",monospace;font-size:12.5px;flex:none}
+details.qa summary::after{content:"+";margin-inline-start:auto;color:var(--teal);font-size:20px;line-height:1;flex:none}
+details.qa[open] summary::after{content:"–"}
+details.qa .body{padding:2px 18px 16px;border-top:1px solid var(--line)}
+details.qa .body p,details.qa .body li{font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:13.5px}
+.flow span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-weight:600}
+.flow i{font-style:normal;color:var(--teal);font-weight:700}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:12px 0}
+.kv .card b.num{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-size:17px}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:9px 14px 9px 14px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel2);display:flex;gap:10px}
+.checklist li::before{content:"▸";color:var(--teal);font-weight:700;flex:none}
+.hidden{display:none!important}
+footer{color:var(--muted);font-size:13.5px;margin-top:26px;text-align:center}
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;padding:12px 12px 60px}
+  aside{position:static;max-height:none}
+  aside nav{display:flex;flex-wrap:wrap;gap:4px}
+  aside a{border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  section.ch{padding:18px 16px}
+  .phases{grid-template-columns:1fr}
+  .hero{padding:20px 16px}
+}
+@media print{aside,.toolbar{display:none}.wrap{grid-template-columns:1fr}details.qa .body{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <h2>فهرس النوت بوك</h2>
+  <nav id="toc">
+    <a href="#lens"><b>00</b> عدسة الـ SOC الموحّدة</a>
+    <a href="#phishing"><b>01</b> أنواع الـ Phishing</a>
+    <a href="#email"><b>02</b> SPF / DKIM / DMARC</a>
+    <a href="#scenarios"><b>03</b> سيناريوهات A–E</a>
+    <a href="#maldocs"><b>04</b> Maldocs وInitial Access</a>
+    <a href="#lateral"><b>05</b> Lateral Movement وIR</a>
+    <a href="#web"><b>06</b> Web Attacks وFIM</a>
+    <a href="#wazuh"><b>07</b> Wazuh وSIEM Blueprint</a>
+    <a href="#engineer"><b>08</b> أسئلة SOC Engineer</a>
+    <a href="#analyst"><b>09</b> أسئلة SOC Analyst سريعة</a>
+    <a href="#cheat"><b>10</b> Cheat Sheets</a>
+  </nav>
+</aside>
+
+<main>
+<header class="hero">
+  <h1>SOC Interview Q&amp;A Notebook</h1>
+  <p>نوت بوك مراجعة موحّدة: كل سؤال وكل سيناريو بيعدّي على نفس العدسة — المهاجم عمل إيه، إيه الـ Telemetry اللي هتفضحه، إزاي تكشفه، وإزاي تحتويه وتقفل السبب الجذري. الشرح بالمصري للفهم، وجملة إنجليزية جاهزة تتقال في الانترفيو تحت كل نقطة تقيلة.</p>
+  <div class="lens" aria-label="منهجية الإجابة الموحدة">
+    <span>Attack</span><i>←</i><span>Telemetry</span><i>←</i><span>Detection</span><i>←</i><span>Triage</span><i>←</i><span>Containment</span><i>←</i><span>Eradication</span><i>←</i><span>Recovery</span><i>←</i><span>Lessons Learned</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>14</b> نوع Phishing</div>
+    <div class="stat"><b>5</b> سيناريوهات كاملة A–E</div>
+    <div class="stat"><b>20</b> سؤال SOC Engineer</div>
+    <div class="stat"><b>16</b> سؤال Analyst سريع</div>
+    <div class="stat"><b>11</b> فصل مراجعة</div>
+  </div>
+  <div class="callout warn" style="margin-bottom:0">
+    <p><b>ملحوظة صدق مهمة:</b> فصل Wazuh هنا معرفة عامة للانترفيو من مرجع <a href="https://0x4de1.duckdns.org/#/qa" target="_blank" rel="noopener">0x4de1</a> — لابك الفعلي مبني على <b>Splunk + Zeek + ModSecurity</b>. لو اتسألت عن Wazuh اشرح المفهوم، ولو اتسألت عن لابك اتكلم عن Splunk. الخلط بينهم هو أسرع طريقة تخسر مصداقية.</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="دوّر في النوت بوك… مثال: 4625، SPF، webshell، decoder" aria-label="بحث في النوت بوك">
+  <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
+  <button class="chip" data-filter="scenario" aria-pressed="false">سيناريوهات</button>
+  <button class="chip" data-filter="engineer" aria-pressed="false">SOC Engineer</button>
+  <button class="chip" data-filter="analyst" aria-pressed="false">Analyst</button>
+  <button class="chip" id="expandBtn" aria-pressed="false">افتح كل الأسئلة</button>
+  <span class="count" id="count" role="status"></span>
+</div>
+
+<!-- 00 -->
+<section class="ch" id="lens" data-cat="all">
+  <h2><span class="num">00</span>عدسة الـ SOC الموحّدة — إزاي تجاوب أي سؤال</h2>
+  <p class="lead">الانترفيور مش بيقيس حفظك للتعريفات، بيقيس طريقة تفكيرك تحت ضغط. أي سيناريو — Phishing، Ransomware، Web Shell — جاوبه بنفس الترتيب ده وهتبان مرتب حتى لو السؤال جديد عليك.</p>
+  <ol>
+    <li><b>إيه الهجوم؟ (Attack / MITRE)</b> — صنّفه: Initial Access؟ Execution؟ Lateral Movement؟ واذكر الـ Technique ID لو عارفه (Phishing = T1566، PowerShell = T1059.001، SMB = T1021.002).</li>
+    <li><b>إيه الـ Telemetry؟</b> — أنهي لوج هيشوفه: Email Gateway، Proxy، Sysmon، Windows Event، Zeek، WAF، FIM؟ من غير Telemetry مفيش Detection.</li>
+    <li><b>إزاي أكشفه؟ (Detection)</b> — القاعدة أو الـ Query: Event ID + Threshold + Correlation، وإيه الـ False Positive المتوقع وإزاي تفرّقه.</li>
+    <li><b>أتحقق إزاي؟ (Triage)</b> — True Positive ولا False؟ النطاق: أنهي أجهزة ومستخدمين وIOCs؟ فيه نجاح ولا مجرد محاولة؟</li>
+    <li><b>أحتوي إزاي؟ (Containment)</b> — عزل جهاز، تعطيل حساب، حجب IP/Domain/Hash — بأقل ضرر تشغيلي وبسرعة.</li>
+    <li><b>أقضي وأستعيد (Eradication &amp; Recovery)</b> — شيل الـ Persistence والسبب الجذري، غيّر كلمات السر، ارجع من Backup نضيف، وراقب إعادة الإصابة.</li>
+    <li><b>أتعلم إيه؟ (Lessons Learned)</b> — وثّق Timeline وIOCs، ظبّط القاعدة، حدّث الـ Playbook. اللي مش موثّق كأنه محصلش.</li>
+  </ol>
+  <div class="say en" dir="ltr"><b>Say it:</b> "I answer every scenario the same way: classify the attack with MITRE ATT&amp;CK, identify the telemetry that would see it, validate whether it succeeded, contain first, then eradicate the root cause and tune the detection."</div>
+  <h3>الأطر اللي تربط بيها إجابتك</h3>
+  <div class="grid">
+    <div class="card"><h4>MITRE ATT&amp;CK</h4><p>بيوصف المهاجم عمل إيه وخطوته الجاية إيه. 14 Tactic من Recon لحد Impact. استخدمه لتصنيف الـ Alert وقياس تغطية الـ Detection.</p></div>
+    <div class="card"><h4>NIST SP 800-61 / PICERL</h4><p>بيوصف انت هترد إزاي وبأي ترتيب: Preparation → Identification → Containment → Eradication → Recovery → Lessons Learned.</p></div>
+    <div class="card"><h4>NIST CSF 2.0</h4><p>الصورة الكبيرة للمؤسسة: Govern → Identify → Protect → Detect → Respond → Recover. الـ SOC قلب Detect وRespond.</p></div>
+    <div class="card"><h4>CIS Controls v8</h4><p>أنهي ضابط كان لازم يمنع ده من الأول؟ Log Management (8)، Account Management (5)، Malware Defenses (10)، Network Monitoring (13).</p></div>
+    <div class="card"><h4>Cyber Kill Chain</h4><p>نموذج خطي أقدم: Recon → Weaponization → Delivery → Exploitation → Installation → C2 → Actions on Objectives. ATT&amp;CK أعمق منه بعد الاختراق.</p></div>
+    <div class="card"><h4>Sigma / YARA</h4><p>Sigma قواعد Detection محايدة للأداة بتتكتب مرة وتتحول لأي SIEM. YARA بتصطاد الملفات والمالوير بأنماط Byte/Strings.</p></div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="ch" id="phishing" data-cat="all">
+  <h2><span class="num">01</span>أنواع الـ Phishing — Common Channel &amp; Target Types</h2>
+  <p class="lead">الـ Phishing هو الباب الأول للاختراق (Initial Access — T1566). الفرق بين الأنواع في <b>القناة</b> (إيميل، SMS، صوت، QR) و<b>الهدف</b> (الكل، شخص بعينه، مدير تنفيذي). في الانترفيو اذكر النوع + القناة + إزاي الـ SOC هيشوفه.</p>
+  <h3>حسب القناة والهدف</h3>
+  <div class="grid2" id="phishGrid">
+    <div class="card searchable"><h4><span class="en">Email Phishing</span></h4><p>إيميلات خادعة بكميات كبيرة متنكرة في براندات موثوقة لسرقة بيانات دخول أو توصيل مالوير. الـ SOC يشوفها في Email Gateway وSPF/DKIM/DMARC failures.</p></div>
+    <div class="card searchable"><h4><span class="en">Spear Phishing</span></h4><p>رسالة مستهدفة لشخص أو شركة بعينها بمعلومات بحثها المهاجم (الاسم، المشروع، المدير). أصعب في الكشف لأنها مش Mass ومحتواها مقنع.</p></div>
+    <div class="card searchable"><h4><span class="en">Whaling</span></h4><p>Spear Phishing موجه لكبار التنفيذيين (CEO/CFO) للوصول لبيانات مالية أو صلاحيات عالية القيمة.</p></div>
+    <div class="card searchable"><h4><span class="en">Business Email Compromise (BEC)</span></h4><p>انتحال مدير أو Vendor أو زميل — غالبًا <b>من غير لينك ولا مرفق خبيث</b> — لخداع الموظف يحوّل فلوس أو يغيّر بيانات مرتب. الكشف هنا سلوكي وسياقي أكتر منه تقني.</p></div>
+    <div class="card searchable"><h4><span class="en">Smishing</span></h4><p>Phishing برسائل SMS: تنبيهات بنك أو شحن عاجلة بلينك خبيث. بره رؤية الـ Email Gateway تمامًا.</p></div>
+    <div class="card searchable"><h4><span class="en">Vishing</span></h4><p>Phishing صوتي بمكالمات، أحيانًا بأرقام مزيّفة أو أصوات AI، لانتحال بنك أو دعم فني أو زميل.</p></div>
+    <div class="card searchable"><h4><span class="en">Angler Phishing</span></h4><p>انتحال دعم العملاء أو البراند على السوشيال ميديا وتطبيقات المراسلة لاستهداف اللي بيشتكوا أو بيطلبوا مساعدة.</p></div>
+  </div>
+  <h3>تقنيات المواقع واللينكات والميديا — Website, Link &amp; Media Techniques</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4><span class="en">Clone Phishing</span></h4><p>نسخ إيميل شرعي اتبعت قبل كده واستبدال لينكاته أو مرفقاته بخبيثة، بادعاء إنه إعادة إرسال أو تحديث.</p></div>
+    <div class="card searchable"><h4><span class="en">Domain &amp; Website Spoofing</span></h4><p>دومينات شبيهة (حرف متبدل) أو صفحات Login منسوخة لخداع المستخدم يدخل بياناته. راقب الـ Typosquatting والدومينات الجديدة NRD.</p></div>
+    <div class="card searchable"><h4><span class="en">Pharming</span></h4><p>تحويل الترافيك من موقع شرعي لمزيف بتلاعب في DNS أو الكود، من غير ما يعتمد على ضغطة لينك أصلًا.</p></div>
+    <div class="card searchable"><h4><span class="en">SEO Poisoning</span></h4><p>تحسين مواقع مزيفة عشان تطلع في نتائج البحث لبراندات وبنوك وصفحات Login مشهورة.</p></div>
+    <div class="card searchable"><h4><span class="en">Quishing (QR Phishing)</span></h4><p>إخفاء URL خبيث جوه QR Code لتجاوز فاحصات اللينكات النصية ودفع الضحية للموبايل حيث الحماية أضعف.</p></div>
+    <div class="card searchable"><h4><span class="en">Image-Based &amp; HTML Smuggling</span></h4><p>تضمين النص جوه صور أو إخفاء سكربتات خبيثة جوه HTML/مرفقات للهروب من الفلاتر الأساسية. الـ Payload بيتبني على جهاز الضحية نفسه.</p></div>
+    <div class="card searchable"><h4><span class="en">Evil Twin</span></h4><p>شبكة Wi-Fi مزيّفة بتحاكي Hotspot شرعي لاعتراض الترافيك أو تقديم بوابات Login مزيفة.</p></div>
+  </div>
+  <div class="say en" dir="ltr"><b>Say it:</b> "Phishing variants differ by channel and target: mass email, spear phishing for a specific person, whaling for executives, and BEC which often has no malicious link at all — so detection has to combine authentication checks, URL analysis, and user-behaviour context."</div>
+</section>
+
+<!-- 02 -->
+<section class="ch" id="email" data-cat="all">
+  <h2><span class="num">02</span>مصادقة الإيميل — SPF وDKIM وDMARC والهيدرز</h2>
+  <p class="lead">أول حاجة تعملها في Triage لأي إيميل مشبوه: اقرأ الهيدرز. تلات عناوين مختلفة ممكن تتلخبط بينهم، والمهاجم بيستغل اللخبطة دي.</p>
+  <div class="grid2">
+    <div class="card searchable"><h4><span class="en">Sender IP (Connecting IP)</span></h4><p>عنوان IP سيرفر الإيميل اللي اتصل فعليًا بسيرفر الاستقبال عشان يسلّم الرسالة. ده اللي بيتقارن بسجل SPF.</p></div>
+    <div class="card searchable"><h4><span class="en">Return-Path (Envelope Sender)</span></h4><p>عنوان <code>MAIL FROM</code> في SMTP، المعروف بـ Bounce Address. ده العنوان اللي <b>SPF بيفحصه</b>، وبيروح له إشعار عدم التسليم.</p></div>
+    <div class="card searchable"><h4><span class="en">From Header</span></h4><p>العنوان اللي بيظهر للمستخدم في برنامج الإيميل. في الـ Spoofing المهاجم بيغيّر الـ From الظاهر وهو بيبعت من IP وReturn-Path تانيين خالص.</p></div>
+    <div class="card searchable"><h4>ليه بيختلفوا شرعيًا؟</h4><p>مرسلين خارجيين شرعيين (تسويق، تذاكر) بيستخدموا Return-Path على دومينهم أو Subdomain مع إبقاء From على دومينك. عشان SPF يتوافق (Align) مع From — وهو اللي DMARC بيفحصه — لازم دومين Return-Path يطابق دومين From أو يكون Subdomain منه.</p></div>
+  </div>
+
+  <h3>SPF vs DKIM vs DMARC</h3>
+  <div class="grid">
+    <div class="card searchable"><h4><span class="en">SPF</span> <span class="tag t">Sender Policy Framework</span></h4>
+      <ul>
+        <li><b>بيفحص:</b> هل الـ Sender IP مصرّح له في DNS يبعت نيابة عن دومين الـ Return-Path؟</li>
+        <li><b>سجل DNS:</b> <code>TXT</code> بصيغة <code>v=spf1 ...</code></li>
+        <li><b>الـ Forwarding:</b> بيكسره غالبًا، لأن IP السيرفر الوسيط مش في سجل SPF الأصلي.</li>
+        <li><b>السياسة:</b> مفيش Reject/Quarantine خاصة بيه؛ سيرفر الاستقبال بيقرر.</li>
+      </ul></div>
+    <div class="card searchable"><h4><span class="en">DKIM</span> <span class="tag t">DomainKeys Identified Mail</span></h4>
+      <ul>
+        <li><b>بيفحص:</b> هل فيه توقيع تشفيري صالح اتعمل بالمفتاح الخاص للمرسل وبيتحقق منه بمفتاح DNS العام؟</li>
+        <li><b>سجل DNS:</b> <code>TXT</code> عند <code>&lt;selector&gt;._domainkey.&lt;domain&gt;</code> بصيغة <code>v=DKIM1; p=...</code></li>
+        <li><b>الـ Forwarding:</b> بيعدّي غالبًا ما لم الوسيط يعدّل الهيدرز أو جسم الرسالة.</li>
+        <li><b>السياسة:</b> مفيش Enforcement خاص بيه.</li>
+      </ul></div>
+    <div class="card searchable"><h4><span class="en">DMARC</span> <span class="tag a">Policy + Alignment</span></h4>
+      <ul>
+        <li><b>بيفحص:</b> هل SPF أو DKIM نجح <b>ومتوافق (Aligned)</b> مع دومين الـ From الظاهر؟ وإيه التعامل مع الفشل؟</li>
+        <li><b>سجل DNS:</b> <code>TXT</code> عند <code>_dmarc.&lt;domain&gt;</code> بصيغة <code>v=DMARC1; p=...</code></li>
+        <li><b>الـ Forwarding:</b> بيعدّي لو DKIM لسه ناجح ومتوافق، حتى لو SPF انكسر.</li>
+        <li><b>السياسة:</b> <code>p=none</code> / <code>p=quarantine</code> / <code>p=reject</code> + تقارير مجمعة <code>rua</code> وجنائية <code>ruf</code>.</li>
+      </ul></div>
+  </div>
+
+  <h3>إزاي بيشتغلوا مع بعض في Phishing Triage</h3>
+  <ol>
+    <li>افحص الهيدرز: <code>Authentication-Results</code> و<code>Received-SPF</code> و<code>DKIM-Signature</code> و<code>From</code> و<code>Return-Path</code> وسلسلة <code>Received</code> IPs.</li>
+    <li><b>نجاح SPF لوحده مش دليل أمان:</b> المهاجم ممكن يبعت من IP مصرّح له بـ SPF أو يزيّف الـ From الظاهر لو DMARC مش بيفرض سياسة (<code>p=none</code> أو مش موجود) أو الـ Alignment فاشل.</li>
+    <li><b>DKIM + DMARC Alignment</b> إشارة أصالة أقوى: التوقيع بيغطي محتوى الرسالة وهيدرزها، وDMARC بيربط المصادقة بدومين الـ From اللي المستخدم شايفه.</li>
+  </ol>
+  <div class="say en" dir="ltr"><b>Say it:</b> "SPF checks the sending IP against the Return-Path domain, DKIM verifies a cryptographic signature, and DMARC ties either result back to the visible From domain and enforces a policy. An SPF pass alone never proves an email is safe."</div>
+
+  <h3>Domain Rotation وMXToolbox</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4><span class="en">Domain Rotation</span></h4>
+      <p>الإرسال عبر دومينات أو Subdomains متبدلة بدل دومين واحد.</p>
+      <ul>
+        <li><b>المهاجم:</b> بيهرب من حظر سمعة الدومين وفلاتر السبام وقوائم Phishing لما دومين يتحرق.</li>
+        <li><b>الشرعي:</b> بيفصل تدفقات الإيميل (معاملات، تسويق، نظام) عشان مشكلة سمعة في تدفق ما تسممش الباقي.</li>
+        <li><b>زاوية الـ SOC:</b> دوّر على نمط عبر الهيدرز وIPs الإرسال وقوالب المحتوى والدومينات الجديدة قليلة السمعة، بدل حظر دومين واحد بمعزل.</li>
+      </ul></div>
+    <div class="card searchable"><h4><span class="en">MXToolbox</span></h4>
+      <p>أداة تشخيص سريعة لصحة DNS والإيميل:</p>
+      <ul>
+        <li><code>mx:domain.com</code> — سجلات MX</li>
+        <li><code>spf:domain.com</code> — صياغة SPF وعدد DNS Lookups (الحد 10)</li>
+        <li><code>dkim:selector:domain.com</code> — مفتاح DKIM</li>
+        <li><code>dmarc:domain.com</code> — سياسة DMARC</li>
+        <li><code>b:ip_or_domain</code> — فحص القوائم السوداء Blacklists</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="ch" id="scenarios" data-cat="scenario">
+  <h2><span class="num">03</span>سيناريوهات الحوادث A–E — Attack ← Detection ← Mitigation</h2>
+  <p class="lead">الخمسة دول قلب أي انترفيو SOC. احفظ لكل واحد: بيشتغل إزاي، أنهي لوج هيفضحه، وأول 3 خطوات احتواء. وافتكر القواعد اللي ما بتتغيرش: ما تمسحش أدلة، ما تعملش Containment أكبر من صلاحياتك (اعزل واعمل Escalate ووثّق)، وكل خطوة بـ Timestamp وTicket.</p>
+
+  <article class="scenario searchable" data-cat="scenario">
+    <h3>Scenario A: Phishing Email <span class="tag t">T1566</span></h3>
+    <p><b>بيشتغل إزاي:</b> المهاجم بيبعت إيميل مزيّف أو خادع فيه لينك خبيث (Credential Harvesting) أو مرفق مسلّح (مستند Office بماكرو، ISO، LNK) عشان يكسب Initial Access.</p>
+    <div class="phases">
+      <div class="phase det"><h4>Detection — الكشف</h4><ul>
+        <li>هيدرز الإيميل (<code>Return-Path</code>، <code>Received</code> IPs) وفشل <b>SPF/DKIM/DMARC</b>.</li>
+        <li>استخرج URLs والمرفقات وافحص Hashes/Domains في <b>VirusTotal</b> و<b>URLScan.io</b> أو فجّرها بأمان في <b>Any.Run</b>.</li>
+        <li>لوجز SIEM/Proxy: هل حد داخلي ضغط اللينك؟ وSysmon Event ID 1: هل <code>WINWORD.EXE</code>/<code>EXCEL.EXE</code> ولّد <code>cmd.exe</code> أو <code>powershell.exe</code> أو <code>mshta.exe</code>؟</li>
+      </ul></div>
+      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
+        <li>اعزل/امسح الإيميل من كل صناديق المستخدمين (Purge).</li>
+        <li>احظر دومين وIP المرسل والURLs الخبيثة عند Email Gateway والFirewall/Proxy.</li>
+        <li>لو حد ضغط أو نفّذ: اعزل الجهاز (Velociraptor / Wazuh Active Response)، صفّر كلمة سر المستخدم، وألغِ الجلسات النشطة.</li>
+      </ul></div>
+      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
+        <li>كام مستخدم وصلهم؟ وكام واحد ضغط أو فتح المرفق؟</li>
+        <li>هل اتدخلت بيانات اعتماد في صفحة مزيفة؟</li>
+        <li>هل فيه Process غريب أو اتصال خارجي بعد الفتح؟</li>
+      </ul></div>
+    </div>
+    <div class="say en" dir="ltr"><b>Say it:</b> "First I check authentication and headers, detonate the URL or attachment safely, then hunt the proxy and Sysmon logs to see who clicked or executed — containment is purge, block, isolate, and reset credentials."</div>
+  </article>
+
+  <article class="scenario searchable" data-cat="scenario">
+    <h3>Scenario B: Ransomware <span class="tag r">T1486 Data Encrypted for Impact</span></h3>
+    <p><b>بيشتغل إزاي:</b> بعد الدخول وتصعيد الصلاحيات، المهاجم بيتحرك جانبيًا، يعطّل الـ Backups وأدوات الحماية، ويشفّر ملفات الأجهزة والشيرز، ويسيب Ransom Note.</p>
+    <div class="phases">
+      <div class="phase det"><h4>Detection — الكشف</h4><ul>
+        <li><b>FIM:</b> قفزة ضخمة في تعديل/إعادة تسمية ملفات بامتدادات غريبة (<code>.locked</code>، <code>.enc</code>) وإنشاء <code>README.txt</code>.</li>
+        <li><b>Windows/Sysmon:</b> حذف Shadow Copies بأوامر <code>vssadmin delete shadows</code> أو <code>wbadmin</code> أو <code>bcdedit</code> (Event 4688 / Sysmon 1).</li>
+        <li>قفزة ترافيك SMB بتدل على Lateral Movement أو تشفير شيرز الشبكة.</li>
+      </ul></div>
+      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
+        <li><b>احتواء فوري:</b> اعزل الأجهزة المصابة من الشبكة فورًا (افصل/عطّل NIC عبر EDR/Velociraptor) — وما تطفيش الجهاز لو محتاج Volatile Memory Forensics.</li>
+        <li>حدد نقطة الدخول وPatient Zero بتحليل Timeline.</li>
+        <li>احظر C2 IPs/Hashes، عطّل الحسابات المخترقة، اقضِ على المالوير، واسترجع من Offline/Immutable Backups.</li>
+      </ul></div>
+      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
+        <li>التشفير شغال دلوقتي ولا خلص؟ وكام جهاز وشير اتأثر؟</li>
+        <li>الـ Backups سليمة ومعزولة ولا اتلمست؟</li>
+        <li>فيه Data Exfiltration قبل التشفير (Double Extortion)؟</li>
+      </ul></div>
+    </div>
+    <div class="say en" dir="ltr"><b>Say it:</b> "Contain first by isolating hosts without powering them off, preserve volatile evidence, find patient zero, and recover only from clean offline backups after eradication."</div>
+  </article>
+
+  <article class="scenario searchable" data-cat="scenario">
+    <h3>Scenario C: Web Shell <span class="tag r">T1505.003</span></h3>
+    <p><b>بيشتغل إزاي:</b> المهاجم بيستغل ثغرة ويب (File Upload غير مقيد، SQLi، RCE) ويرفع سكربت خبيث (<code>.php</code>، <code>.asp</code>، <code>.jsp</code>) على السيرفر، فيديله تنفيذ أوامر عن بُعد عبر HTTP.</p>
+    <div class="phases">
+      <div class="phase det"><h4>Detection — الكشف</h4><ul>
+        <li><b>FIM:</b> تنبيه على ملفات سكربت جديدة أو معدّلة جوه Web Root (<code>/var/www/html</code> أو <code>C:\inetpub\wwwroot</code>).</li>
+        <li><b>Web Server Logs:</b> طلبات <code>POST</code> غريبة لملفات لسه منشأة، أو باراميترز مشبوهة (<code>?cmd=whoami</code>)، أو User-Agents عالية العشوائية.</li>
+        <li><b>Process Creation:</b> عملية السيرفر (<code>w3wp.exe</code>، <code>httpd</code>، <code>nginx</code>، <code>php-fpm</code>) بتولّد Shell (<code>cmd.exe</code>، <code>/bin/sh</code>، <code>bash</code>، <code>whoami</code>، <code>net user</code>).</li>
+      </ul></div>
+      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
+        <li>اعزل سيرفر الويب أو حط التطبيق في Maintenance Mode.</li>
+        <li>التقط Memory واحفظ اللوجز وملف الـ Web Shell للفورنزكس، وبعدين شيله.</li>
+        <li>رقّع الثغرة (تحقق صارم من الرفع، منع التنفيذ في مجلدات الرفع) وغيّر كل بيانات اعتماد قواعد البيانات والسيرفر في ملفات الإعدادات.</li>
+      </ul></div>
+      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
+        <li>الملف اترفع إمتى ومن أنهي IP وبأنهي ثغرة؟</li>
+        <li>إيه الأوامر اللي اتنفذت؟ وهل فيه Persistence تانية؟</li>
+        <li>هل اتسربت بيانات من قاعدة البيانات؟</li>
+      </ul></div>
+    </div>
+    <div class="say en" dir="ltr"><b>Say it:</b> "A web shell shows up as a new script in the web root, POSTs to it, and the web server process spawning a shell. I isolate, preserve evidence, remove it, patch the upload flaw, and rotate secrets."</div>
+  </article>
+
+  <article class="scenario searchable" data-cat="scenario">
+    <h3>Scenario D: Brute Force Attack <span class="tag a">T1110</span></h3>
+    <p><b>بيشتغل إزاي:</b> المهاجم بيستخدم أدوات آلية (زي Hydra) لتخمين كلمات السر بسرعة ضد خدمات مكشوفة (RDP، SSH، VPN، بوابات Login).</p>
+    <div class="phases">
+      <div class="phase det"><h4>Detection — الكشف</h4><ul>
+        <li><b>Windows:</b> حجم عالٍ من <b>Event ID 4625</b> (Failed Logon) من IP واحد أو ضد حسابات كتير (Password Spraying)، واحتمال يتبعه <b>4624</b> (Successful Logon).</li>
+        <li><b>Linux:</b> تكرار <code>Failed password for...</code> في <code>/var/log/auth.log</code> يتبعه <code>Accepted password</code>.</li>
+        <li><b>Wazuh:</b> قواعد Correlation مدمجة بتطلق على فشل مصادقة متكرر في وقت قصير.</li>
+      </ul></div>
+      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
+        <li>احظر IP المصدر عند Perimeter Firewall/WAF (أو آليًا بـ Wazuh Active Response).</li>
+        <li>لو Login نجح بعد محاولات فاشلة: اعزل الجهاز، افرض تغيير كلمة سر فوري، وراجع كل اللي اتعمل في الجلسة.</li>
+        <li>طويل المدى: MFA، سياسات Account Lockout، ومنع كشف RDP/SSH مباشرة للإنترنت (خلف VPN).</li>
+      </ul></div>
+      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
+        <li>Brute Force على حساب واحد ولا Spraying على حسابات كتير؟</li>
+        <li>هل فيه نجاح واحد على الأقل (4624 بعد 4625)؟</li>
+        <li>المصدر داخلي ولا خارجي؟ وحساب خدمة ولا مستخدم؟</li>
+      </ul></div>
+    </div>
+    <div class="say en" dir="ltr"><b>Say it:</b> "I look for a burst of 4625s from one source, then check whether any 4624 followed — a success after failures turns a brute-force attempt into a confirmed compromise."</div>
+  </article>
+
+  <article class="scenario searchable" data-cat="scenario">
+    <h3>Scenario E: Suspicious PowerShell / Malware Execution <span class="tag r">T1059.001</span></h3>
+    <p><b>بيشتغل إزاي:</b> المهاجمين بيستخدموا PowerShell مشفّر أو مموه (<code>-enc</code>، <code>-nop</code>، <code>-w hidden</code>) لتنزيل وتنفيذ Payloads في الذاكرة مباشرة (Fileless Malware) للهروب من الأنتي فيرس التقليدي.</p>
+    <div class="phases">
+      <div class="phase det"><h4>Detection — الكشف</h4><ul>
+        <li><b>Event ID 4104</b> (Script Block Logging): سكربتات مفكوكة التمويه، <code>IEX</code>، <code>DownloadString</code>، سلاسل Base64.</li>
+        <li><b>Sysmon 1:</b> علاقات Parent-Child شاذة (<code>explorer.exe</code> أو Office بيولّدوا <code>powershell.exe</code>)، و<b>Sysmon 3:</b> اتصال شبكي من PowerShell لـ IP خارجي.</li>
+        <li><b>Sysmon 22:</b> DNS Query لدومينات مشبوهة أو لسه مسجلة حديثًا.</li>
+      </ul></div>
+      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
+        <li>اقتل العملية الخبيثة واعزل الجهاز.</li>
+        <li>فك تشفير Base64 لاستخراج IOCs (C2 URLs، دومينات، Hashes) واحظرها في البيئة كلها.</li>
+        <li>افحص الـ Persistence (Scheduled Tasks — Event 4698، Registry Run Keys — Sysmon 13) وشيلها.</li>
+      </ul></div>
+      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
+        <li>مين الـ Parent Process؟ ومين المستخدم؟</li>
+        <li>السكربت نزّل إيه واتصل بمين؟</li>
+        <li>هل ده نشاط IT شرعي (SCCM/سكربت إدارة) ولا هجوم؟</li>
+      </ul></div>
+    </div>
+    <div class="say en" dir="ltr"><b>Say it:</b> "Encoded PowerShell with a hidden window, an Office parent process, and an outbound connection is a classic fileless chain — Script Block Logging 4104 gives me the de-obfuscated code to extract IOCs."</div>
+  </article>
+</section>
+
+<!-- 04 -->
+<section class="ch" id="maldocs" data-cat="all">
+  <h2><span class="num">04</span>Initial Access والملفات الخبيثة — Phishing / Maldocs</h2>
+  <p class="lead">المرفق هو حصان طروادة الحديث. مهمتك كـ SOC: تعرف الملف بيخبي إيه من غير ما تشغّله على جهاز حقيقي، وتستخرج IOCs تحظرها في كل حتة.</p>
+
+  <h3>Macro Automation — Office Macros / VBA</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>بيشتغل إزاي</h4><p>المهاجمين بيضمّنوا ماكروز VBA (<code>AutoOpen()</code>، <code>Document_Open()</code>) في ملفات <code>.docm</code>/<code>.xlsm</code> لتنفيذ أوامر (<code>powershell</code>، <code>cmd</code>، <code>wscript</code>، <code>mshta</code>) أو إسقاط Payloads عند فتح الملف وتفعيل المحتوى.</p></div>
+    <div class="card searchable"><h4>Detection</h4><p>شذوذ Parent-Child (<code>WINWORD.EXE</code>/<code>EXCEL.EXE</code> ← <code>powershell.exe</code>/<code>cmd.exe</code>)، لوجز تنفيذ الماكرو، واتصالات صادرة من عمليات Office نفسها.</p></div>
+    <div class="card searchable"><h4>Mitigation</h4><p>عطّل الماكروز القادمة من الإنترنت عبر Group Policy / Mark of the Web (MOTW)، فعّل قواعد ASR (Attack Surface Reduction)، واحظر المرفقات المفعّلة للماكرو عند Email Gateway.</p></div>
+  </div>
+
+  <h3>olevba ← oledump / oletools</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4><code>olevba</code></h4><p>جزء من <b>oletools</b>: بيفحص مستندات OLE/OpenXML لاستخراج وتحليل ماكروز VBA ومحفزات التنفيذ التلقائي والكلمات المشبوهة والـ IOCs (زي <code>Shell</code>، <code>CreateObject</code>، Base64، URLs) — من غير تشغيل الملف.</p></div>
+    <div class="card searchable"><h4><code>oledump.py</code></h4><p>بيفحص OLE Streams جوه المستند واحد واحد (<code>M</code> = Macro Stream) عشان تعزل وتفرّغ وتفك تمويه Streams بعينها بنضافة.</p></div>
+  </div>
+  <pre><code>olevba suspicious.docm          # extract macros, auto-exec triggers, IOCs
+oledump.py suspicious.doc      # list OLE streams (M = macro)
+oledump.py -s 3 -v suspicious.doc   # dump one stream verbosely</code></pre>
+
+  <h3>PDF: ‏/Page وJavaScript ‏(/JS، /JavaScript، /OpenAction، /AA)</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>البنية</h4><p>في بنية PDF، ‏<code>/Page</code> بيعرّف كائن صفحة؛ و<code>/OpenAction</code> أو <code>/AA</code> (Additional Actions) ممكن يشغّلوا إجراءات تلقائيًا عند الفتح أو أحداث الصفحة؛ و<code>/JS</code> أو <code>/JavaScript</code> بيحمل JS مضمّن (بيُستخدم غالبًا لتحويلات Phishing أو هندسة اجتماعية أو استغلال ثغرات قارئ PDF).</p></div>
+    <div class="card searchable"><h4>Triage</h4><p>افحص كائنات وكلمات PDF (<code>pdfid</code> / <code>peepdf</code> / <code>qpdf</code>)، استخرج <code>/JS</code> بأمان من غير تنفيذه في قارئ حي، وافحص URLs/Hashes في Threat Intel أو Sandbox.</p></div>
+  </div>
+  <pre><code>pdfid.py suspicious.pdf        # count /JS, /OpenAction, /AA, /EmbeddedFile
+peepdf -i suspicious.pdf       # interactive object inspection</code></pre>
+
+  <h3>XML &amp; SVG Attacks</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4><span class="en">XML / XXE</span></h4><p>إساءة استخدام تعريفات External Entity (<code>&lt;!DOCTYPE ... [&lt;!ENTITY ... SYSTEM "..."&gt;]&gt;</code>) في XML Parsers لقراءة ملفات محلية (<code>/etc/passwd</code>، <code>win.ini</code>) أو تنفيذ SSRF أو تسريب بيانات.</p></div>
+    <div class="card searchable"><h4><span class="en">SVG</span></h4><p>ملفات SVG صور مبنية على XML وممكن تحمل <code>&lt;script&gt;</code> أو معالجات <code>onload</code>/<code>onerror</code> أو HTML/JS مضمّن — بتُستخدم في Phishing/XSS لتحويل الضحايا لصفحات Login مزيفة أو توصيل Payloads مع تجاوز فحوصات الصور البسيطة.</p></div>
+  </div>
+  <div class="say en" dir="ltr"><b>Say it:</b> "For a suspicious document I never open it live — I run olevba or pdfid to extract macros or JavaScript statically, pull the IOCs, and check them against threat intelligence and a sandbox."</div>
+</section>
+
+<!-- 05 -->
+<section class="ch" id="lateral" data-cat="all">
+  <h2><span class="num">05</span>Lateral Movement وRansomware وتدفق التحقيق</h2>
+
+  <h3>SMB &amp; Ransomware — Port 445</h3>
+  <p>SMB بيشتغل على <b>TCP 445</b> (وNetBIOS القديم على 139). الـ Ransomware والمهاجمين بيستغلوه في <b>Lateral Movement</b> (PsExec، شيرز WMI/SMB، شيرز <code>ADMIN$</code>/<code>C$</code>، استغلالات EternalBlue/SMBv3) وفي <b>تشفير الملفات الجماعي</b> عبر شيرز الشبكة.</p>
+  <div class="grid2">
+    <div class="card searchable"><h4>Detection</h4><p>قفزة في اتصالات/مصادقة SMB (Event 4624 Type 3 / ‏5140 Share Access)، تعديل/إعادة تسمية سريعة للملفات عبر الشيرز، وحذف Shadow Copies (<code>vssadmin</code>، <code>wbadmin</code>، <code>bcdedit</code>).</p></div>
+    <div class="card searchable"><h4>Mitigation</h4><p>اعزل الأجهزة المصابة فورًا، احظر SMB (445) عند Host/Network Firewalls حيث لا حاجة له، افرض SMB Signing وأحدث OS مرقّع، عطّل الحسابات المخترقة، واسترجع من Backups نضيفة/Immutable.</p></div>
+  </div>
+
+  <h3>Investigation &amp; Analysis Process — Incident Response Flow (PICERL)</h3>
+  <div class="flow"><span>1 Preparation &amp; Triage</span><i>←</i><span>2 Identification</span><i>←</i><span>3 Containment</span><i>←</i><span>4 Eradication</span><i>←</i><span>5 Recovery</span><i>←</i><span>6 Lessons Learned</span></div>
+  <ol>
+    <li><b>Preparation &amp; Triage:</b> تحقق من الـ Alert، فرّق False Positive من True Positive، وقيّم الخطورة والنطاق.</li>
+    <li><b>Identification:</b> حدد الأصول والمستخدمين والـ IPs والـ Hashes والـ Timeline وتقنيات MITRE ATT&amp;CK المتأثرة.</li>
+    <li><b>Containment:</b> قصير المدى (عزل جهاز/تعطيل حساب/حظر IP أو دومين) وطويل المدى (Segmentation/Hardening).</li>
+    <li><b>Eradication:</b> شيل المالوير والـ Persistence (Scheduled Tasks، Registry Run Keys، Services، Web Shells) والسبب الجذري/الثغرة.</li>
+    <li><b>Recovery:</b> أعد بناء/نظّف الأنظمة، غيّر بيانات الاعتماد، وراقب عن قرب إعادة الإصابة.</li>
+    <li><b>Lessons Learned:</b> وثّق Timeline/IOCs، ظبّط قواعد SIEM، وحدّث الـ Playbooks.</li>
+  </ol>
+
+  <h3>Memory Dump وإنهاء العمليات الخبيثة</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>ليه نعمل Memory Dump؟</h4><p>بيصطاد آثار متطايرة مش موجودة على الديسك: Fileless Malware، كود محقون، بيانات اعتماد/مفاتيح غير مشفرة (زي ذاكرة LSASS)، اتصالات شبكية، وعمليات نشطة. أدوات: Velociraptor، <code>procdump</code> / ‏<code>comsvcs.dll</code> MiniDump، وVolatility للتحليل الأوفلاين.</p></div>
+    <div class="card searchable"><h4>قتل عملية خبيثة</h4><p>حدد PID وParent PID ومسار الـ Binary وسوكتات الشبكة الأول؛ أنهِ بنضافة أو بالقوة (<code>taskkill /F /PID</code> أو <code>kill -9</code>)، وخلي بالك من <b>آليات إعادة الإحياء Respawning</b> (Services، Scheduled Tasks، Watchdog Processes، Persistence) — لو فضلت ترجع، اعزل الجهاز واقتل الـ Parent/Persistence الأول.</p></div>
+  </div>
+  <div class="callout warn"><p><b>ترتيب الأدلة (Order of Volatility):</b> الذاكرة والاتصالات الحية بتضيع أول ما الجهاز يطفي أو العملية تموت. صوّر واجمع الأول، نظّف بعدين — واشتغل دايمًا على نسخ، والأصل محفوظ بهاشه.</p></div>
+</section>
+
+<!-- 06 -->
+<section class="ch" id="web" data-cat="all">
+  <h2><span class="num">06</span>Web Attacks وسلامة الـ Endpoint</h2>
+
+  <h3>Web Shell</h3>
+  <p>سكربت خبيث (<code>php</code>، <code>aspx</code>، <code>jsp</code>، <code>py</code>) محطوط على سيرفر ويب لتشغيل أوامر نظام عبر طلبات HTTP. <b>العلامات:</b> ملفات غير متوقعة في مجلدات الويب، سيرفر الويب (<code>w3wp</code>، <code>apache2</code>، <code>nginx</code>، <code>php-fpm</code>) بيولّد <code>cmd.exe</code>/<code>powershell.exe</code>/<code>/bin/sh</code>، وطلبات <code>POST</code> أو باراميترز أوامر غريبة في Access Logs. <b>الإجراء:</b> اعزل/أوقف التطبيق، احفظ الأدلة، امسح الـ Web Shell، رقّع ثغرة الرفع/RCE، وغيّر الأسرار وكلمات سر قواعد البيانات.</p>
+
+  <h3>LFI — Local File Inclusion</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>الثغرة</h4><p>مدخل مستخدم في باراميتر مسار ملف (زي <code>?file=../../etc/passwd</code>) مش بيتنضف صح، فيخلي المهاجم يقرأ ملفات محلية — وأحيانًا يصعّد لـ <b>RCE</b> (عبر Log Poisoning، ‏<code>/proc/self/environ</code>، PHP Wrappers زي <code>php://filter</code> أو <code>php://input</code>، أو ملفات مرفوعة).</p></div>
+    <div class="card searchable"><h4>Mitigation</h4><p>ما تمررش مدخل خام لـ File APIs؛ استخدم <b>Allowlist</b> لملفات/معرفات مسموحة، طبّع وتحقق من المسارات، عطّل PHP Wrappers الخطيرة و<code>allow_url_include</code>، ورقّع الكود.</p></div>
+  </div>
+
+  <h3>FIM &amp; File Auditing</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4><span class="en">FIM — File Integrity Monitoring</span></h4><p>بيتتبع تغييرات الملفات/المجلدات/مفاتيح Registry الحرجة (Hashes، صلاحيات، ملكية، إضافات/حذف) لرصد العبث أو Web Shells أو تعديلات Ransomware الجماعية. بيجاوب: <b>إيه اللي اتغير؟</b></p></div>
+    <div class="card searchable"><h4><span class="en">File Auditing</span></h4><p>بيسجل <i>مين</i> عمل <i>إيه</i> و<i>إمتى</i> (Windows Object Access Auditing / SACL + Event 4663/4656، أو Linux <code>auditd</code>) عشان تربط تغيير ملف بمستخدم وعملية وTimestamp بعينهم. بيجاوب: <b>مين غيّره؟</b></p></div>
+  </div>
+  <div class="say en" dir="ltr"><b>Say it:</b> "FIM tells me what changed; file auditing tells me who changed it and when. Together they catch web shells and mass ransomware edits and attribute them to a process and user."</div>
+</section>
+
+<!-- 07 -->
+<section class="ch" id="wazuh" data-cat="all">
+  <h2><span class="num">07</span>Wazuh Troubleshooting وSIEM Blueprint وDetection Engineering</h2>
+  <p class="lead">الفصل ده معرفة انترفيو عامة عن Wazuh كمثال SIEM مفتوح المصدر — المفاهيم نفسها (Ingestion، Parsing، Correlation، Alerting) بتنطبق على Splunk اللي في لابك، بس الأسماء والمسارات مختلفة.</p>
+
+  <h3>Wazuh: Manager وIndexer وDashboard — Troubleshooting</h3>
+  <div class="grid">
+    <div class="card searchable"><h4><span class="en">Manager</span> <code>wazuh-manager</code></h4><p>قلب التحليل والقواعد. افحص <code>/var/ossec/logs/ossec.log</code> و<code>systemctl status wazuh-manager</code>، تحقق من اتصال الـ Agents (<code>agent_control -l</code>)، واختبر الإعدادات والقواعد والـ Decoders (<code>wazuh-analysisd -t</code>، <code>wazuh-logtest</code>).</p></div>
+    <div class="card searchable"><h4><span class="en">Indexer</span> <code>wazuh-indexer</code></h4><p>محرك تخزين وبحث مبني على OpenSearch. افحص <code>systemctl status wazuh-indexer</code> و<code>/var/log/wazuh-indexer/</code> وصحة الكلاستر (<code>_cluster/health</code>) ومساحة الديسك/JVM Heap — الـ Indices بتتحول Read-Only لما الديسك يمتلئ.</p></div>
+    <div class="card searchable"><h4><span class="en">Dashboard</span> <code>wazuh-dashboard</code></h4><p>واجهة الويب. افحص <code>systemctl status wazuh-dashboard</code> و<code>/usr/share/wazuh-dashboard/data/wazuh/logs/</code> أو <code>/var/log/wazuh-dashboard/</code>، وتحقق من الاتصال والمصادقة مع الـ Indexer وWazuh API.</p></div>
+  </div>
+  <pre><code>systemctl status wazuh-manager wazuh-indexer wazuh-dashboard
+tail -f /var/ossec/logs/ossec.log
+/var/ossec/bin/agent_control -l
+/var/ossec/bin/wazuh-logtest</code></pre>
+
+  <h3>SIEM Blueprint — معمارية من الطرف للطرف</h3>
+  <div class="flow"><span>Data Sources</span><i>←</i><span>Ingestion &amp; Parsing</span><i>←</i><span>Storage &amp; Indexing</span><i>←</i><span>Detection &amp; Correlation</span><i>←</i><span>Alerting / SOAR / Triage</span></div>
+  <ol>
+    <li><b>Data Sources / Collectors:</b> Endpoints (Sysmon، Windows Events، auditd، FIM)، شبكة/Firewalls/Proxies/DNS، لوجز Cloud/Identity — بتتبعت عبر Agents/Forwarders/Beats/Syslog.</li>
+    <li><b>Ingestion &amp; Parsing/Normalization:</b> استقبال الأحداث الخام، استخراج الحقول، وتطبيعها لمخطط مشترك (IP، User، Host، Timestamp، Action).</li>
+    <li><b>Storage &amp; Indexing:</b> تخزين Hot/Warm/Cold للبحث والاحتفاظ Retention.</li>
+    <li><b>Detection &amp; Correlation Engine:</b> تقييم قواعد لحظية/مجدولة وThresholds ومنطق Correlation مقابل MITRE ATT&amp;CK.</li>
+    <li><b>Alerting, SOAR &amp; SOC Workflow:</b> توليد تنبيهات مرتبة الأولوية، إثراؤها بـ Threat Intel وسياق الأصول، تشغيل احتواء آلي لو مهيأ، وتسليمها لتحليل المحلل.</li>
+  </ol>
+
+  <h3>Rules وDecoders وRegex في Wazuh</h3>
+  <div class="grid">
+    <div class="card searchable"><h4><span class="en">Decoder</span></h4><p>بيحلّل نص اللوج الخام لحقول منظمة (زي <code>srcip</code>، <code>dstuser</code>، <code>url</code>، <code>id</code>) باستخدام Regex/PCRE2/XML عشان القواعد تفحص حقول بعينها بنضافة.</p></div>
+    <div class="card searchable"><h4><span class="en">Rule</span></h4><p>بيقيّم الحقول المفكوكة/محتوى اللوج + مستوى خطورة (<code>0–15</code>)، باستخدام وسوم زي <code>&lt;decoded_as&gt;</code> و<code>&lt;match&gt;</code> و<code>&lt;regex&gt;</code> و<code>&lt;if_sid&gt;</code> و<code>&lt;frequency&gt;</code> و<code>&lt;timeframe&gt;</code> لإطلاق تنبيه (عادة مستوى 3+ للتنبيهات، 12+ خطورة عالية).</p></div>
+    <div class="card searchable"><h4><span class="en">Regex</span></h4><p>بيُستخدم في Decoders وRules لمطابقة أنماط (IPs، مسارات، أوامر، نصوص أخطاء). خليه محدد ومحكوم النطاق عشان تتجنب False Positives واختناقات الأداء، وتحقق دايمًا بـ <code>wazuh-logtest</code>.</p></div>
+  </div>
+
+  <h3><code>/var/ossec/etc/decoders/local_decoder.xml</code> — ملف الـ Decoders المخصصة</h3>
+  <p>ده الملف اللي بتكتب فيه Decoders خاصة بيك لأي مصدر لوج Wazuh مش بيفهمه جاهزًا، من غير ما تعدّل ملفات النظام الأصلية (اللي بتتمسح مع التحديثات). الـ Decoder بيشتغل على مرحلتين: <code>&lt;prematch&gt;</code> سريع بيقرر هل اللوج ده يخصه أصلًا، وبعدين <code>&lt;regex&gt;</code> بيستخرج الحقول، و<code>&lt;order&gt;</code> بيسمّيها بالترتيب.</p>
+  <pre><code>&lt;decoder name="custom-app"&gt;
+  &lt;prematch&gt;^custom-app:&lt;/prematch&gt;
+  &lt;regex&gt;custom-app: user=(\S+) src=(\d+\.\d+\.\d+\.\d+) action=(\w+)&lt;/regex&gt;
+  &lt;order&gt;dstuser, srcip, action&lt;/order&gt;
+&lt;/decoder&gt;</code></pre>
+  <ul>
+    <li>القواعد اللي بتستهلك الحقول دي بتتكتب في <code>/var/ossec/etc/rules/local_rules.xml</code> وبتشاور على الـ Decoder بـ <code>&lt;decoded_as&gt;custom-app&lt;/decoded_as&gt;</code>.</li>
+    <li>اختبر قبل النشر: الصق سطر لوج حقيقي في <code>wazuh-logtest</code> وتأكد إن الحقول اتستخرجت والقاعدة أطلقت بالمستوى المتوقع.</li>
+    <li>بعد التعديل أعد تشغيل الـ Manager (<code>systemctl restart wazuh-manager</code>) وراقب <code>ossec.log</code> لأخطاء XML أو Regex.</li>
+    <li><b>قاعدة هندسية:</b> Prematch رخيص ومحدد الأول، Regex ضيق على قد الحقول اللي القاعدة محتاجاها بس — Regex واسع على كل سطر لوج هو أسرع طريق لخنق الـ Analysis Engine.</li>
+  </ul>
+  <div class="say en" dir="ltr"><b>Say it:</b> "A decoder parses raw logs into fields, a rule evaluates those fields with a severity level, and custom decoders live in local_decoder.xml so upgrades never overwrite them. I validate everything with wazuh-logtest before restarting the manager."</div>
+</section>
+
+<!-- 08 -->
+<section class="ch" id="engineer" data-cat="engineer">
+  <h2><span class="num">08</span>أسئلة SOC Engineer — المعمارية والـ Detection Engineering</h2>
+  <p class="lead">الفرق بين Analyst وEngineer: الـ Analyst بيحقق في الـ Alert، والـ Engineer بيبني المنظومة اللي طلّعت الـ Alert — Onboarding اللوجز، الـ Parsing، صحة الـ Sensors، ودورة حياة قواعد الكشف. الأسئلة دي بتقيس الخمس ركائز: Architecture &amp; Log Onboarding، Parsing &amp; Normalization، Data Hygiene، Sensor Health، Detection Lifecycle &amp; Tuning.</p>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-01</span>إزاي تعمل Onboarding لمصدر لوج جديد في الـ SIEM من الصفر؟</summary><div class="body">
+    <p>بمشي بخطوات ثابتة: (1) أفهم المصدر — إيه الأحداث اللي بيولدها، حجمها اليومي، وصيغتها (JSON، Syslog، CEF، Windows Event). (2) أختار طريقة الجمع: Agent/Forwarder لو محتاج موثوقية وBuffering، Syslog لو جهاز شبكة، API لو Cloud. (3) أحدد Index وRetention وSourcetype. (4) أبني Parsing واستخراج حقول وأطبعها على مخطط مشترك. (5) أتحقق من اكتمال البيانات بمقارنة عدّادات المصدر بما وصل، وأختبر Timestamp والـ Timezone. (6) أكتب Detection أو على الأقل Dashboard صحة، وأوثّق المصدر ومالكه وسبب جمعه.</p>
+    <div class="say en" dir="ltr"><b>Say it:</b> "Onboarding is not just pointing logs at the SIEM — I validate volume, timestamp accuracy, parsing, and completeness before any detection depends on the source."</div></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-02</span>إيه الفرق بين Parsing وNormalization وليه مهمين؟</summary><div class="body">
+    <p><b>Parsing</b> استخراج الحقول من الحدث الخام (src_ip، user، action). <b>Normalization</b> توحيد أسماء وقيم الحقول دي عبر كل المصادر لمخطط واحد (CIM في Splunk، ECS في Elastic): الـ IP يبقى <code>src_ip</code> في كل حتة، و"failure/failed/deny" تبقى قيمة واحدة. من غير Normalization كل قاعدة Detection هتتكتب لكل مصدر لوحده، والـ Correlation عبر المصادر مستحيل عمليًا.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-03</span>إزاي تراقب صحة الـ Sensors والـ Forwarders؟ (Sensor Health)</summary><div class="body">
+    <p>بقاعدة Health منفصلة عن قواعد الهجوم: تنبيه لو مصدر سكت أكتر من Threshold (مفيش أحداث من Host متوقع)، أو حجم اللوجز انحرف فجأة عن Baseline، أو Ingestion Delay كبر، أو Agent بقى Offline. في Zeek مثلًا براقب <code>capture_loss.log</code> ونسبة الفقد، وفي Splunk براقب آخر حدث لكل Host/Sourcetype. أخطر عطل في SOC هو الصمت — مصدر ميت شكله زي ليلة هادية.</p>
+    <div class="say en" dir="ltr"><b>Say it:</b> "Silent log sources are my biggest fear, so sensor health gets its own detections: last-seen per host, volume deviation, and ingestion delay."</div></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-04</span>اشرح دورة حياة قاعدة Detection من الفكرة للإنتاج</summary><div class="body">
+    <p>(1) <b>فرضية:</b> تقنية MITRE أو Threat Intel أو حادث سابق. (2) <b>بيانات:</b> أتأكد الـ Telemetry موجودة ومفكوكة صح. (3) <b>كتابة:</b> Query بأضيق نطاق ممكن مع استثناءات موثقة. (4) <b>اختبار:</b> على بيانات تاريخية + محاكاة هجوم (Atomic Red Team / Caldera) للتأكد إنها بتطلق على الحقيقي. (5) <b>قياس الضوضاء:</b> فترة مراقبة قبل التفعيل كتنبيه. (6) <b>نشر:</b> بتوثيق ومالك وRunbook. (7) <b>Tuning دوري:</b> مراجعة False Positives وتقاعد القواعد الميتة.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-05</span>قاعدة بتطلع False Positives كتير — تعمل إيه؟</summary><div class="body">
+    <p>ما بطفيهاش على طول. أولًا أصنّف الـ FPs: هل هي نشاط شرعي متكرر (حساب خدمة، سكربت إدارة، Scanner مجدول)؟ بعدين أضيّق: استثناءات محددة بالحساب/الجهاز/المسار، رفع Threshold، إضافة سياق (Parent Process، وقت العمل، نجاح بعد فشل)، أو تحويلها لـ Risk-Based Alerting بدل تنبيه فوري. كل استثناء بيتوثق بسبب وتاريخ مراجعة — الاستثناءات المنسية ثقوب أمنية.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-06</span>إزاي تختار Threshold لقاعدة زي Brute Force؟</summary><div class="body">
+    <p>من البيانات مش من الخيال: أبص على توزيع محاولات الفشل الطبيعية لكل مستخدم/IP في أسبوعين، وأحط الـ Threshold فوق الـ Baseline بهامش، مع نافذة زمنية (مثلًا 10 فشل في 5 دقائق) وتمييز Password Spraying (حسابات كتير من مصدر واحد) عن Brute Force (حساب واحد). وأربطها بنجاح لاحق 4624 كتصعيد خطورة. وبعد النشر أراجع الأرقام وأعدّل.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-07</span>إيه الفرق بين Correlation وAggregation وRisk-Based Alerting؟</summary><div class="body">
+    <p><b>Aggregation:</b> تجميع أحداث متشابهة وعدّها ضد Threshold. <b>Correlation:</b> ربط أحداث مختلفة عبر مصادر/وقت في قصة واحدة (4625 كتير ← 4624 ← PowerShell مشبوه من نفس الجهاز). <b>Risk-Based Alerting:</b> كل إشارة ضعيفة بتضيف نقاط خطورة لكيان (مستخدم/جهاز)، والتنبيه بيطلق لما المجموع يعدي حد — بيقلل الضوضاء وبيمسك الهجمات البطيئة متعددة الخطوات.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-08</span>إزاي تقيس تغطية الـ Detection عندك؟</summary><div class="body">
+    <p>بربط كل قاعدة بتقنية MITRE ATT&amp;CK وأبني Coverage Matrix: أنهي Tactics/Techniques متغطية، وأنهي عندها Telemetry من غير قاعدة، وأنهي عمياء تمامًا. وبعدين أولوياتي حسب تهديدات القطاع وأصولنا الحرجة، مش حسب سهولة الكتابة. وبأكد التغطية بمحاكاة فعلية (Purple Team / Atomic tests) لأن قاعدة مكتوبة مش معناها قاعدة شغالة.</p>
+    <div class="say en" dir="ltr"><b>Say it:</b> "I map every rule to ATT&amp;CK, measure coverage per technique, and validate with adversary emulation — a written rule is not a working detection until it fires on a simulated attack."</div></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-09</span>Hot / Warm / Cold Storage وRetention — بتقرر إزاي؟</summary><div class="body">
+    <p>حسب قيمة التحقيق ومتطلبات الامتثال وتكلفة التخزين: Hot لأسابيع البحث السريع اليومي، Warm لأشهر بتكلفة أقل، Cold/Archive لسنوات الامتثال (PCI DSS مثلًا بيطلب سنة على الأقل و3 شهور متاحة فورًا). اللوجز الأمنية الحرجة (مصادقة، EDR) بتاخد Retention أطول من لوجز ضوضائية. والقرار بيتوثق كسياسة مش بيترك للصدفة لما الديسك يمتلئ.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-10</span>Forwarder ولا Syslog ولا API — تختار إزاي؟</summary><div class="body">
+    <p><b>Forwarder/Agent:</b> موثوقية، Buffering عند انقطاع الشبكة، تشفير، تحكم في اللي بيتبعت — الأفضل للسيرفرات والـ Endpoints. <b>Syslog:</b> أجهزة شبكة وFirewalls ما بتقبلش Agent؛ UDP ممكن يفقد أحداث فبفضّل TCP/TLS لو متاح. <b>API Polling:</b> خدمات Cloud وSaaS، مع مراعاة Rate Limits وتأخير الاستطلاع. المعيار: موثوقية التسليم، التأخير المقبول، وعبء الإدارة.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-11</span>ليه مزامنة الوقت NTP قضية SOC Engineer؟</summary><div class="body">
+    <p>لأن الـ Correlation والـ Timeline بيتبنوا على الـ Timestamps. جهاز ساعته منحرفة 10 دقائق هيبوّظ ترتيب الأحداث، يخفي نجاح Login بعد فشل، ويصعّب الإثبات الجنائي. فبفرض NTP على كل المصادر، أخزن الوقت UTC في الـ SIEM، وأراقب انحراف الساعات كقاعدة Health.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-12</span>إزاي تقلل ضوضاء اللوجز وتكلفة الـ Ingestion من غير ما تخسر رؤية؟ (Data Hygiene)</summary><div class="body">
+    <p>أقيس حجم كل Sourcetype وقيمته الأمنية: لوجز Debug وHealth Checks المتكررة بتتفلتر عند المصدر أو الـ Forwarder، الأحداث المكررة بتتجمع، والحقول عديمة القيمة بتتشال قبل الـ Indexing. بس بحذر: ما أفلترش حاجة ممكن تكون دليل تحقيق، وأي فلترة بتتوثق وتتراجع. الهدف إشارة أعلى لكل جيجابايت، مش مجرد توفير.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-13</span>إيه دور Threat Intel Enrichment في الـ Pipeline؟</summary><div class="body">
+    <p>إثراء الحدث وقت الـ Ingestion أو وقت التنبيه بمطابقة IOCs (IP/Domain/Hash) ضد Feeds موثوقة، مع سياق الأصول (Asset Criticality، مالك الجهاز، حساسية البيانات) وهوية المستخدم. الإثراء بيحوّل Alert خام لقرار أولوية: نفس الـ PowerShell على سيرفر دفع غير على جهاز تدريب. ولازم الـ Feeds تتقيّم وتتنضف، لأن Intel قديمة = False Positives بثقة زائفة.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-14</span>SOAR — إمتى الأتمتة مفيدة وإمتى خطيرة؟</summary><div class="body">
+    <p>مفيدة في الخطوات المتكررة قليلة المخاطر: إثراء IOC، فتح Ticket، عزل إيميل Phishing من الصناديق، حظر Hash مؤكد. خطيرة في إجراءات مدمرة أو صعبة التراجع من غير موافقة بشرية: عزل سيرفر إنتاج، تعطيل حساب تنفيذي. القاعدة: أتمتة التحقق والإثراء بالكامل، والاحتواء بموافقة أو بثقة عالية جدًا وحدود واضحة.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-15</span>مقاييس نجاح الـ SOC اللي الـ Engineer مسؤول عنها؟</summary><div class="body">
+    <p><b>MTTD</b> (زمن الكشف) و<b>MTTR</b> (زمن الاستجابة)، نسبة False Positives لكل قاعدة، تغطية MITRE، نسبة المصادر الصحية واكتمال اللوجز، وزمن Ingestion Delay. الـ Engineer بيحسّن المدخلات (بيانات نضيفة وقواعد مضبوطة) فتتحسن مخرجات المحللين. ومقياس من غير Baseline وهدف ما لوش معنى.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-16</span>إزاي تدير قواعد الـ Detection ككود؟ (Detection as Code)</summary><div class="body">
+    <p>القواعد في Git بمراجعة Peer واختبارات آلية على عينات لوجز (إيجابية وسلبية) قبل النشر، وVersioning يسمح بالتراجع. كل قاعدة ليها مالك ووصف وربط MITRE وRunbook. ده بيمنع قاعدة تتعدل في الإنتاج بالليل وتنسى، وبيخلي التغيير قابل للتدقيق زي أي كود إنتاجي.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-17</span>Zeek ولا Suricata ولا Firewall Logs — إيه قيمة كل واحد؟</summary><div class="body">
+    <p><b>Firewall:</b> قرارات سماح/حظر وNAT — مين كلم مين على أنهي بورت. <b>Suricata:</b> IDS/IPS بتوقيعات — بيصطاد أنماط هجوم معروفة وبيقدر يحظر. <b>Zeek:</b> منصة Network Security Monitoring بتنتج Metadata منظمة سلوكية (conn، http، dns، ssl، files، notice، weird) مربوطة بـ UID واحد، فتقدر تعيد بناء قصة اتصال كاملة وتكتب Detections سلوكية مش توقيعية بس. التلاتة بيكملوا بعض، والاختيار حسب السؤال اللي عايز تجاوبه.</p>
+    <div class="say en" dir="ltr"><b>Say it:</b> "Suricata is signature-based detection; Zeek is a network security monitoring platform producing structured behavioural metadata joined by UID — I chose Zeek in my lab for huntability."</div></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-18</span>الـ SIEM وقف يستقبل لوجز فجأة — خطة Troubleshooting؟</summary><div class="body">
+    <p>أمشي على الـ Pipeline من الطرف: (1) المصدر بيولّد أصلًا؟ (2) الـ Forwarder/Agent شغال ومتصل؟ (3) الشبكة والبورت (9997 لـ Splunk، 1514/1515 لـ Wazuh) مفتوحين؟ (4) الـ Indexer عنده مساحة ديسك ولا Indices Read-Only؟ (5) فيه خطأ Parsing أو شهادة منتهية؟ (6) الوقت والـ Timezone سليمين فالأحداث مش واقعة بره نافذة البحث؟ وأقارن آخر حدث لكل مصدر عشان أحدد هل العطل عام ولا مصدر واحد.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-19</span>إزاي تصمم معمارية SOC للاب أو شركة صغيرة؟</summary><div class="body">
+    <p>أبدأ بالأصول والتهديدات مش بالأدوات: Endpoints بـ Sysmon/EDR، هوية وAD، حدود شبكة بـ Firewall/WAF، ومراقبة شبكية Zeek. كلها بتتجمع في SIEM مركزي بـ Parsing موحد وقواعد مربوطة بـ MITRE، وتنبيهات مرتبة بسياق أصول، وPlaybooks لأهم 5 سيناريوهات. وبعدين أختبر بمحاكاة هجوم وأقيس إيه اتشاف وإيه لأ. دي بالظبط فلسفة لابك: Splunk في النص، Sysmon وnginx/ModSecurity وZeek حواليه.</p></div></details>
+
+  <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-20</span>إيه الفرق بين SOC Analyst وSOC Engineer وDetection Engineer؟</summary><div class="body">
+    <p><b>Analyst:</b> بيراقب ويحقق ويصعّد التنبيهات يوم بيوم. <b>SOC Engineer:</b> بيبني ويشغّل المنظومة — معمارية، Onboarding لوجز، Parsing، صحة Sensors، أداء SIEM. <b>Detection Engineer:</b> متخصص في كتابة واختبار وضبط قواعد الكشف وقياس التغطية. في الفرق الصغيرة الأدوار بتتداخل، بس التمييز مهم: أنا بقدّم نفسي كمهندس بيبني الرؤية والكشف، مش بس بيستهلك التنبيهات.</p>
+    <div class="say en" dir="ltr"><b>Say it:</b> "Analysts consume alerts; SOC engineers build the pipeline that produces them, and detection engineers own rule quality and coverage. My lab was built from the engineering side."</div></div></details>
+</section>
+
+<!-- 09 -->
+<section class="ch" id="analyst" data-cat="analyst">
+  <h2><span class="num">09</span>أسئلة SOC Analyst سريعة — إجابات قصيرة واثقة</h2>
+  <p class="lead">دي أسئلة التسخين اللي بتتقال في أول 10 دقائق. جاوب في سطرين تلاتة واربط بمثال، ما تحاضرش.</p>
+
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-01</span>إيه الفرق بين Event وAlert وIncident؟</summary><div class="body"><p><b>Event:</b> أي حدث مسجل في لوج. <b>Alert:</b> حدث أو نمط طابق قاعدة كشف ويستحق نظر. <b>Incident:</b> Alert اتأكد إنه نشاط خبيث أو خرق سياسة بيهدد أصول وبيتطلب استجابة منظمة.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-02</span>True Positive وFalse Positive وFalse Negative؟</summary><div class="body"><p><b>TP:</b> تنبيه على هجوم حقيقي. <b>FP:</b> تنبيه على نشاط شرعي — بيهدر وقت وبيعمل Alert Fatigue. <b>FN:</b> هجوم حقيقي ما اتكشفش — أخطرهم. شغل الـ Tuning توازن بين تقليل FP من غير فتح FN.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-03</span>أهم Windows Event IDs؟</summary><div class="body"><p>4624 نجاح Login، 4625 فشل Login، 4688 إنشاء Process، 4720 إنشاء مستخدم، 4698 إنشاء Scheduled Task، 1102 مسح Audit Log (علامة حمرا)، 4104 PowerShell Script Block.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-04</span>أهم Sysmon Event IDs؟</summary><div class="body"><p>1 إنشاء Process (بالـ Parent والـ Command Line)، 3 اتصال شبكي، 7 تحميل Image/DLL، 11 إنشاء ملف، 13 تعديل Registry، 22 DNS Query. قوة Sysmon في سياق الـ Parent-Child والهاشات.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-05</span>Windows Logon Types المهمة؟</summary><div class="body"><p>Type 2 تفاعلي قدام الجهاز، Type 3 شبكي (SMB/Share)، Type 7 فتح قفل، Type 8 NetworkCleartext، Type 9 NewCredentials، Type 10 RDP، Type 11 Cached. مثال: 4624 Type 3 من سيرفر لعشر أجهزة في دقيقة = Lateral Movement محتمل.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-06</span>IDS ولا IPS ولا Firewall ولا WAF؟</summary><div class="body"><p><b>Firewall:</b> بيفرض سياسة سماح/حظر على الترافيك. <b>IDS:</b> بيكشف وينبّه بس. <b>IPS:</b> بيكشف وبيحظر في الخط. <b>WAF:</b> فايروول متخصص طبقة 7 قدام تطبيقات الويب ضد SQLi وXSS وOWASP Top 10 — طبقة إضافية مش بديل كود آمن.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-07</span>AV ولا EDR ولا XDR؟</summary><div class="body"><p><b>AV:</b> توقيعات ملفات معروفة أساسًا. <b>EDR:</b> مراقبة سلوك Endpoint كاملة (Processes، شبكة، Registry) مع تحقيق واحتواء عن بُعد. <b>XDR:</b> توسيع الرؤية عبر Endpoint وEmail وCloud وهوية في منصة واحدة.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-08</span>Kerberoasting وLSASS Dumping باختصار؟</summary><div class="body"><p><b>Kerberoasting:</b> طلب تذاكر خدمة Kerberos وكسرها أوفلاين لاستخراج كلمات سر حسابات خدمة (راقب Event 4769 بتشفير ضعيف RC4). <b>LSASS Dumping:</b> سرقة بيانات اعتماد من ذاكرة LSASS لاستخدامها في Pass-the-Hash (راقب وصول عمليات غريبة لـ lsass.exe — Sysmon 10).</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-09</span>إزاي تفرّق Beaconing وDNS Tunneling؟</summary><div class="body"><p><b>Beaconing:</b> اتصال دوري منتظم كل فترة ثابتة لنفس IP/دومين — ارسمه Timeline هيبان النمط. <b>DNS Tunneling:</b> استعلامات طويلة وSubdomains عشوائية كتير لنفس الدومين بتحمل بيانات مسربة (T1071.004). وراقب كمان Proxy: User-Agent غريب، Upload أكبر من Download، دومينات جديدة.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-10</span>TCP ولا UDP؟ و3-Way Handshake؟</summary><div class="body"><p><b>TCP:</b> بيأكد الوصول ويرتّب (مكالمة). <b>UDP:</b> سريع من غير تأكيد (بث مباشر) — DNS غالبًا UDP، وHTTP/HTTPS على TCP. الـ Handshake: SYN ← SYN-ACK ← ACK؛ وSYN كتير من غير ACK ممكن يكون Scan أو DoS.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-11</span>أوامر تحقيق Linux سريعة؟</summary><div class="body"><p><code>grep</code>/<code>tail -f</code> للوجز، <code>ps aux</code>/<code>top</code> للعمليات، <code>ss -tulpn</code> للاتصالات والبورتات، <code>ls -la</code> للملفات والصلاحيات، و<code>/var/log/auth.log</code> لمحاولات الدخول.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-12</span>Threat Hunting يفرق إيه عن الـ Detection؟</summary><div class="body"><p><b>Detection:</b> قواعد آلية بتنبّه على أنماط معروفة. <b>Hunting:</b> بحث استباقي بفرضية (Hypothesis) عن تهديد ما أطلقش تنبيه — تبدأ بسؤال MITRE، تدوّر في الـ Telemetry، ولو لقيت حاجة تحوّلها لقاعدة Detection دائمة.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-13</span>IOC ولا IOA؟</summary><div class="body"><p><b>IOC:</b> مؤشر اختراق حصل (Hash، IP، دومين خبيث معروف) — بيتغير بسرعة. <b>IOA:</b> مؤشر هجوم سلوكي (Office بيولّد PowerShell) — أصعب على المهاجم يغيّره. الـ Detection القوية سلوكية أولًا وIOC كطبقة إضافية.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-14</span>أول 15 دقيقة في أي Alert تعمل إيه؟</summary><div class="body"><p>أتحقق TP/FP، أحدد الأصل والمستخدم والخطورة، أبص على السياق الزمني قبل وبعد الحدث، أدوّر على نفس الـ IOC في البيئة كلها، وأقرر احتواء أو تصعيد — وكل ده موثق في Ticket بـ Timestamps.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-15</span>إمتى تصعّد لTier 2 / IR؟</summary><div class="body"><p>لما يتأكد اختراق، أو النطاق يكبر عن جهاز واحد، أو الاحتواء المطلوب بره صلاحياتي، أو فيه بيانات حساسة/تنفيذيين متأثرين، أو محتاج Forensics عميق. التصعيد المبكر بمعلومات مرتبة قوة مش ضعف.</p></div></details>
+  <details class="qa searchable" data-cat="analyst"><summary><span class="qnum">A-16</span>Sigma وYARA بيستخدموا في إيه؟</summary><div class="body"><p><b>Sigma:</b> صيغة قواعد Detection محايدة للأداة بتتحول لاستعلامات أي SIEM. <b>YARA:</b> قواعد مطابقة أنماط في ملفات/ذاكرة لاصطياد عائلات مالوير. واحدة للوجز وواحدة للملفات.</p></div></details>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="cheat" data-cat="all">
+  <h2><span class="num">10</span>Cheat Sheets — مراجعة آخر ساعة</h2>
+
+  <h3>بورتات وبروتوكولات لازم تبقى في جيبك</h3>
+  <div class="kv">
+    <div class="card searchable"><b class="num">22</b> SSH</div>
+    <div class="card searchable"><b class="num">53</b> DNS</div>
+    <div class="card searchable"><b class="num">80 / 443</b> HTTP / HTTPS</div>
+    <div class="card searchable"><b class="num">25</b> SMTP</div>
+    <div class="card searchable"><b class="num">88</b> Kerberos</div>
+    <div class="card searchable"><b class="num">389 / 636</b> LDAP / LDAPS</div>
+    <div class="card searchable"><b class="num">445</b> SMB — Lateral Movement</div>
+    <div class="card searchable"><b class="num">3389</b> RDP</div>
+    <div class="card searchable"><b class="num">135</b> RPC</div>
+    <div class="card searchable"><b class="num">5985/6</b> WinRM</div>
+    <div class="card searchable"><b class="num">514</b> Syslog (UDP/TCP)</div>
+    <div class="card searchable"><b class="num">9997</b> Splunk Forwarder</div>
+  </div>
+
+  <h3>Event IDs في سطر واحد</h3>
+  <div class="kv">
+    <div class="card searchable"><b class="num">4624 / 4625</b> Login ناجح / فاشل</div>
+    <div class="card searchable"><b class="num">4688</b> Process جديد</div>
+    <div class="card searchable"><b class="num">4720</b> مستخدم جديد</div>
+    <div class="card searchable"><b class="num">4698</b> Scheduled Task</div>
+    <div class="card searchable"><b class="num">4104</b> PowerShell Script Block</div>
+    <div class="card searchable"><b class="num">1102</b> مسح Audit Log</div>
+    <div class="card searchable"><b class="num">Sysmon 1 / 3</b> Process / Network</div>
+    <div class="card searchable"><b class="num">Sysmon 11 / 13 / 22</b> File / Registry / DNS</div>
+  </div>
+
+  <h3>Checklist أول استجابة — أي سيناريو</h3>
+  <ul class="checklist">
+    <li>تحقق: True Positive ولا False؟ وهل الهجوم نجح ولا مجرد محاولة؟</li>
+    <li>نطاق: أنهي أجهزة ومستخدمين وIOCs؟ دوّر على نفس المؤشر في البيئة كلها.</li>
+    <li>احتواء بأقل ضرر: عزل جهاز، تعطيل حساب، حظر IP/Domain/Hash — ضمن صلاحياتك.</li>
+    <li>حفظ أدلة قبل التنضيف: لوجز، Memory لو لزم، ونسخ من الملفات المشبوهة بهاشاتها.</li>
+    <li>قضاء على السبب الجذري والـ Persistence، وتغيير بيانات الاعتماد المتأثرة.</li>
+    <li>استعادة من مصدر نضيف ومراقبة إعادة الإصابة.</li>
+    <li>توثيق Timeline كامل وتحديث القاعدة والـ Playbook — Lessons Learned.</li>
+  </ul>
+
+  <div class="callout good">
+    <p><b>جملة الختام في الانترفيو:</b></p>
+    <p class="en" dir="ltr">"I built my home lab from the engineering side — Splunk at the center, Sysmon, nginx with ModSecurity, and Zeek feeding it — simulating attacks, checking what the SIEM sees, and writing detections for what it misses. That is how I connect theory to hands-on SOC practice."</p>
+  </div>
+</section>
+
+<footer>
+  <p>مبني على محتوى المراجعة اللي بعتّه ومرجع <a href="https://0x4de1.duckdns.org/#/qa" target="_blank" rel="noopener">0x4de1 — Interview Q&amp;A / SOC Scenarios</a>، مع فصل أسئلة SOC Engineer مضاف. بالتوفيق في الانترفيو.</p>
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  var input=document.getElementById('search');
+  var count=document.getElementById('count');
+  var chips=document.querySelectorAll('.chip[data-filter]');
+  var expandBtn=document.getElementById('expandBtn');
+  var items=document.querySelectorAll('.searchable');
+  var sections=document.querySelectorAll('section.ch');
+  var filter='all';
+  function apply(){
+    var q=input.value.trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(el){
+      var cat=el.getAttribute('data-cat')||'all';
+      var catOk=(filter==='all'||cat===filter||cat==='all'&&filter==='all');
+      if(filter!=='all'){catOk=(cat===filter);}
+      var textOk=(!q||el.textContent.toLowerCase().indexOf(q)>-1);
+      var show=catOk&&textOk;
+      el.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    sections.forEach(function(sec){
+      var cat=sec.getAttribute('data-cat')||'all';
+      if(filter!=='all'&&cat!==filter){sec.classList.add('hidden');return;}
+      if(!q){sec.classList.remove('hidden');return;}
+      var any=sec.querySelector('.searchable:not(.hidden)');
+      var selfMatch=sec.textContent.toLowerCase().indexOf(q)>-1;
+      sec.classList.toggle('hidden',!(any||selfMatch));
+      if(selfMatch&&!any){
+        sec.querySelectorAll('.searchable').forEach(function(el){el.classList.remove('hidden');});
+      }
+    });
+    count.textContent=(q||filter!=='all')?('ظاهر '+visible+' عنصر مطابق'):'';
+  }
+  input.addEventListener('input',apply);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      filter=chip.getAttribute('data-filter');
+      apply();
+    });
+  });
+  var expanded=false;
+  expandBtn.addEventListener('click',function(){
+    expanded=!expanded;
+    document.querySelectorAll('details.qa').forEach(function(d){d.open=expanded;});
+    expandBtn.textContent=expanded?'اقفل كل الأسئلة':'افتح كل الأسئلة';
+    expandBtn.setAttribute('aria-pressed',expanded?'true':'false');
+  });
+})();
+</script>
+</body>
+</html>
