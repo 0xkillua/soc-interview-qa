@@ -59,8 +59,14 @@ h4{font-size:15.5px;margin:16px 0 6px}
 p{margin:8px 0}
 ul,ol{margin:8px 0;padding-inline-start:22px}
 li{margin:4px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;margin:14px 0}
+.src{display:inline-block;background:var(--amber-soft);color:var(--amber);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:700;margin:2px 0 10px}
+.meta{font-size:13px;color:var(--muted);margin:4px 0}
+.compact{font-size:14.5px}.compact li{margin:3px 0}
+.rule pre{margin:10px 0 2px;font-size:12px}
+.rule .fp{margin-top:8px}
+.status{font-weight:800}.status.proven{color:var(--green)}.status.draft{color:var(--amber)}.status.future{color:var(--red)}
 .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .card h4{margin:0 0 5px;font-size:15.5px}
 .card h4 .en{display:inline}
@@ -76,6 +82,15 @@ li{margin:4px 0}
 .say b{color:var(--teal)}
 .scenario{border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;background:var(--panel)}
 .scenario>h3{margin-top:0}
+.picerl{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:10px}
+.pphase{border:1px solid var(--line);border-radius:12px;padding:13px 16px;background:var(--panel2)}
+.phead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.phead h4{margin:0;font-size:15.5px}
+.pletter{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.pphase ul{font-size:14.5px;margin:4px 0;padding-inline-start:20px}
+.think{margin:8px 0 2px;font-size:14.5px;background:var(--teal-soft);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+.think b{color:var(--teal)}
+
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
 .phase{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
 .phase h4{margin:0 0 6px;font-size:14px}
@@ -116,10 +131,10 @@ footer{color:var(--muted);font-size:13.5px;margin-top:26px;text-align:center}
 <aside>
   <h2>فهرس النوت بوك</h2>
   <nav id="toc">
-    <a href="#lens"><b>00</b> عدسة الـ SOC الموحّدة</a>
+    <a href="#lens"><b>00</b> عدسة الـ SOC — NIST / PICERL</a>
     <a href="#phishing"><b>01</b> أنواع الـ Phishing</a>
     <a href="#email"><b>02</b> SPF / DKIM / DMARC</a>
-    <a href="#scenarios"><b>03</b> سيناريوهات A–E</a>
+    <a href="#scenarios"><b>03</b> سيناريوهات A–E — PICERL</a>
     <a href="#maldocs"><b>04</b> Maldocs وInitial Access</a>
     <a href="#lateral"><b>05</b> Lateral Movement وIR</a>
     <a href="#web"><b>06</b> Web Attacks وFIM</a>
@@ -127,25 +142,38 @@ footer{color:var(--muted);font-size:13.5px;margin-top:26px;text-align:center}
     <a href="#engineer"><b>08</b> أسئلة SOC Engineer</a>
     <a href="#analyst"><b>09</b> أسئلة SOC Analyst سريعة</a>
     <a href="#cheat"><b>10</b> Cheat Sheets</a>
+    <a href="#notion-scenarios"><b>12</b> سيناريوهات Notion S1–S10 — PICERL</a>
+    <a href="#notion-qa"><b>13</b> أسئلة Notion Q1–Q20</a>
+    <a href="#detection-library"><b>14</b> مكتبة Detection: 32 فكرة</a>
+    <a href="#soc-core"><b>15</b> عقلية SOC Core</a>
+    <a href="#dfir"><b>16</b> DFIR Deep Dive</a>
+    <a href="#malware"><b>17</b> Malware Analysis Ladder</a>
+    <a href="#hunting"><b>18</b> Threat Hunting</a>
+    <a href="#ad-chain"><b>19</b> AD Attack Chain</a>
+    <a href="#terminology"><b>20</b> Terminology Cheat Sheets</a>
+    <a href="#detection-engineering"><b>21</b> Detection Engineering</a>
+    <a href="#email-flow"><b>22</b> Email Flow &amp; Investigation</a>
   </nav>
 </aside>
 
 <main>
 <header class="hero">
   <h1>SOC Interview Q&amp;A Notebook</h1>
-  <p>نوت بوك مراجعة موحّدة: كل سؤال وكل سيناريو بيعدّي على نفس العدسة — المهاجم عمل إيه، إيه الـ Telemetry اللي هتفضحه، إزاي تكشفه، وإزاي تحتويه وتقفل السبب الجذري. الشرح بالمصري للفهم، وجملة إنجليزية جاهزة تتقال في الانترفيو تحت كل نقطة تقيلة.</p>
+  <p>نوت بوك مراجعة موحّدة: كل سيناريو (A–E وS1–S10) بيتجاوب بنفس هيكل NIST SP 800-61 / PICERL الست مراحل — Preparation، Identification، Containment، Eradication، Recovery، Lessons Learned — مع سطر تفكير وMITRE Technique في كل مرحلة. الشرح بالمصري للفهم، وجملة إنجليزية جاهزة تتقال في الانترفيو تحت النقاط التقيلة. الفصول 12–14 من تحضير Notion بتاعك، والفصول 15–22 إعادة تنظيم لمحتوى موقع 0x4de1 QA.</p>
   <div class="lens" aria-label="منهجية الإجابة الموحدة">
-    <span>Attack</span><i>←</i><span>Telemetry</span><i>←</i><span>Detection</span><i>←</i><span>Triage</span><i>←</i><span>Containment</span><i>←</i><span>Eradication</span><i>←</i><span>Recovery</span><i>←</i><span>Lessons Learned</span>
+    <span>1 Preparation</span><i>←</i><span>2 Identification</span><i>←</i><span>3 Containment</span><i>←</i><span>4 Eradication</span><i>←</i><span>5 Recovery</span><i>←</i><span>6 Lessons Learned</span>
   </div>
   <div class="stats">
     <div class="stat"><b>14</b> نوع Phishing</div>
     <div class="stat"><b>5</b> سيناريوهات كاملة A–E</div>
+    <div class="stat"><b>10</b> سيناريوهات Notion S1–S10</div>
     <div class="stat"><b>20</b> سؤال SOC Engineer</div>
-    <div class="stat"><b>16</b> سؤال Analyst سريع</div>
-    <div class="stat"><b>11</b> فصل مراجعة</div>
+    <div class="stat"><b>20</b> سؤال Notion Q1–Q20</div>
+    <div class="stat"><b>32</b> فكرة Detection</div>
+    <div class="stat"><b>22</b> فصل مراجعة</div>
   </div>
   <div class="callout warn" style="margin-bottom:0">
-    <p><b>ملحوظة صدق مهمة:</b> فصل Wazuh هنا معرفة عامة للانترفيو من مرجع <a href="https://0x4de1.duckdns.org/#/qa" target="_blank" rel="noopener">0x4de1</a> — لابك الفعلي مبني على <b>Splunk + Zeek + ModSecurity</b>. لو اتسألت عن Wazuh اشرح المفهوم، ولو اتسألت عن لابك اتكلم عن Splunk. الخلط بينهم هو أسرع طريقة تخسر مصداقية.</p>
+    <p><b>ملحوظة صدق مهمة:</b> أجزاء Wazuh هنا معرفة عامة للانترفيو من مرجع <a href="https://0x4de1.duckdns.org/#/qa" target="_blank" rel="noopener">0x4de1</a> — لابك الفعلي مبني على <b>Splunk + Zeek + nginx/ModSecurity</b>. أي ذكر للاب صاحب الموقع (<code>10.10.0.0/16</code>، Wazuh، <code>bluelab.local</code>، Caldera) موسوم صراحة إنه <b>لاب صاحب الموقع</b>، مش لابك. لو اتسألت عن Wazuh اشرح المفهوم، ولو اتسألت عن لابك اتكلم عن Splunk.</p>
   </div>
 </header>
 
@@ -155,28 +183,31 @@ footer{color:var(--muted);font-size:13.5px;margin-top:26px;text-align:center}
   <button class="chip" data-filter="scenario" aria-pressed="false">سيناريوهات</button>
   <button class="chip" data-filter="engineer" aria-pressed="false">SOC Engineer</button>
   <button class="chip" data-filter="analyst" aria-pressed="false">Analyst</button>
+  <button class="chip" data-filter="notion" aria-pressed="false">من Notion</button>
+  <button class="chip" data-filter="detection" aria-pressed="false">Detection</button>
+  <button class="chip" data-filter="dfir" aria-pressed="false">DFIR</button>
   <button class="chip" id="expandBtn" aria-pressed="false">افتح كل الأسئلة</button>
   <span class="count" id="count" role="status"></span>
 </div>
 
 <!-- 00 -->
 <section class="ch" id="lens" data-cat="all">
-  <h2><span class="num">00</span>عدسة الـ SOC الموحّدة — إزاي تجاوب أي سؤال</h2>
+  <h2><span class="num">00</span>عدسة الـ SOC الموحّدة — NIST SP 800-61 / PICERL</h2>
   <p class="lead">الانترفيور مش بيقيس حفظك للتعريفات، بيقيس طريقة تفكيرك تحت ضغط. أي سيناريو — Phishing، Ransomware، Web Shell — جاوبه بنفس الترتيب ده وهتبان مرتب حتى لو السؤال جديد عليك.</p>
   <ol>
-    <li><b>إيه الهجوم؟ (Attack / MITRE)</b> — صنّفه: Initial Access؟ Execution؟ Lateral Movement؟ واذكر الـ Technique ID لو عارفه (Phishing = T1566، PowerShell = T1059.001، SMB = T1021.002).</li>
-    <li><b>إيه الـ Telemetry؟</b> — أنهي لوج هيشوفه: Email Gateway، Proxy، Sysmon، Windows Event، Zeek، WAF، FIM؟ من غير Telemetry مفيش Detection.</li>
-    <li><b>إزاي أكشفه؟ (Detection)</b> — القاعدة أو الـ Query: Event ID + Threshold + Correlation، وإيه الـ False Positive المتوقع وإزاي تفرّقه.</li>
-    <li><b>أتحقق إزاي؟ (Triage)</b> — True Positive ولا False؟ النطاق: أنهي أجهزة ومستخدمين وIOCs؟ فيه نجاح ولا مجرد محاولة؟</li>
-    <li><b>أحتوي إزاي؟ (Containment)</b> — عزل جهاز، تعطيل حساب، حجب IP/Domain/Hash — بأقل ضرر تشغيلي وبسرعة.</li>
-    <li><b>أقضي وأستعيد (Eradication &amp; Recovery)</b> — شيل الـ Persistence والسبب الجذري، غيّر كلمات السر، ارجع من Backup نضيف، وراقب إعادة الإصابة.</li>
-    <li><b>أتعلم إيه؟ (Lessons Learned)</b> — وثّق Timeline وIOCs، ظبّط القاعدة، حدّث الـ Playbook. اللي مش موثّق كأنه محصلش.</li>
+    <li><b>1 Preparation — التحضير:</b> إيه اللي كان لازم يكون جاهز قبل الحادثة؟ لوجز وTelemetry واصلة للـ SIEM، أدوات وصلاحيات عزل وحظر، Playbook، وBackups مختبرة. اذكر MITRE Technique اللي بتستعد لها.</li>
+    <li><b>2 Identification — التحديد والتحقق:</b> صنّف الهجوم بـ MITRE ATT&amp;CK، واتأكد من مصدرين إنه True Positive مش False Positive، وحدد النطاق (أجهزة ومستخدمين وIOCs) وهل نجح ولا محاولة، وقيّم Severity.</li>
+    <li><b>3 Containment — الاحتواء:</b> قصير المدى (عزل جهاز/تعطيل حساب/حظر IP أو دومين) وطويل المدى (Segmentation/Hardening) — وقول إيه اللي <b>مش</b> هتعمله، زي طفي جهاز محتاج Memory Forensics.</li>
+    <li><b>4 Eradication — القضاء:</b> شيل المالوير والـ Persistence (Scheduled Tasks، Registry Run Keys، Services، Web Shells) واقفل السبب الجذري/الثغرة وغيّر بيانات الاعتماد المتأثرة.</li>
+    <li><b>5 Recovery — الاستعادة:</b> أعد بناء/نظّف الأنظمة من مصدر نضيف، ورجّع الخدمة على مراحل، وراقب عن قرب إعادة الإصابة بنفس المؤشرات.</li>
+    <li><b>6 Lessons Learned — الدروس:</b> وثّق Timeline وIOCs، ظبّط قواعد الـ Detection، وحدّث الـ Playbook. اللي مش موثّق كأنه محصلش.</li>
   </ol>
-  <div class="say en" dir="ltr"><b>Say it:</b> "I answer every scenario the same way: classify the attack with MITRE ATT&amp;CK, identify the telemetry that would see it, validate whether it succeeded, contain first, then eradicate the root cause and tune the detection."</div>
+  <p class="lead">وفي كل مرحلة قول جملة <b>تفكير</b> واحدة: «بعمل كده عشان…» — دي اللي بتفرّق اللي حافظ خطوات من اللي بيفكر كـ SOC Engineer. دقة تسمية: PICERL هي الست خطوات العملية؛ NIST SP 800-61 Rev.2 بيجمعها في أربع مراحل، وRev.3 بيربطها بوظائف CSF.</p>
+  <div class="say en" dir="ltr"><b>Say it:</b> "I answer every scenario with NIST SP 800-61 through PICERL: preparation, identification, containment, eradication, recovery, and lessons learned — explaining my thinking and the MITRE technique at each phase."</div>
   <h3>الأطر اللي تربط بيها إجابتك</h3>
   <div class="grid">
     <div class="card"><h4>MITRE ATT&amp;CK</h4><p>بيوصف المهاجم عمل إيه وخطوته الجاية إيه. 14 Tactic من Recon لحد Impact. استخدمه لتصنيف الـ Alert وقياس تغطية الـ Detection.</p></div>
-    <div class="card"><h4>NIST SP 800-61 / PICERL</h4><p>بيوصف انت هترد إزاي وبأي ترتيب: Preparation → Identification → Containment → Eradication → Recovery → Lessons Learned.</p></div>
+    <div class="card"><h4>NIST SP 800-61 / PICERL</h4><p>بيوصف انت هترد إزاي وبأي ترتيب: Preparation → Identification → Containment → Eradication → Recovery → Lessons Learned. Rev.2 بيجمعها في أربع مراحل، وRev.3 بيربطها بوظائف CSF (Detect/Respond/Recover).</p></div>
     <div class="card"><h4>NIST CSF 2.0</h4><p>الصورة الكبيرة للمؤسسة: Govern → Identify → Protect → Detect → Respond → Recover. الـ SOC قلب Detect وRespond.</p></div>
     <div class="card"><h4>CIS Controls v8</h4><p>أنهي ضابط كان لازم يمنع ده من الأول؟ Log Management (8)، Account Management (5)، Malware Defenses (10)، Network Monitoring (13).</p></div>
     <div class="card"><h4>Cyber Kill Chain</h4><p>نموذج خطي أقدم: Recon → Weaponization → Delivery → Exploitation → Installation → C2 → Actions on Objectives. ATT&amp;CK أعمق منه بعد الاختراق.</p></div>
@@ -278,121 +309,77 @@ footer{color:var(--muted);font-size:13.5px;margin-top:26px;text-align:center}
 
 <!-- 03 -->
 <section class="ch" id="scenarios" data-cat="scenario">
-  <h2><span class="num">03</span>سيناريوهات الحوادث A–E — Attack ← Detection ← Mitigation</h2>
-  <p class="lead">الخمسة دول قلب أي انترفيو SOC. احفظ لكل واحد: بيشتغل إزاي، أنهي لوج هيفضحه، وأول 3 خطوات احتواء. وافتكر القواعد اللي ما بتتغيرش: ما تمسحش أدلة، ما تعملش Containment أكبر من صلاحياتك (اعزل واعمل Escalate ووثّق)، وكل خطوة بـ Timestamp وTicket.</p>
+  <h2><span class="num">03</span>سيناريوهات الحوادث A–E — رد موحد بـ NIST SP 800-61 / PICERL</h2>
+  <p class="lead">الخمسة دول قلب أي انترفيو SOC. ما تجاوبش كل سيناريو بشكل مختلف: امشِ بنفس هيكل PICERL الست مراحل، واذكر في كل مرحلة خطواتك وتفكيرك وMITRE Technique. وافتكر القواعد اللي ما بتتغيرش: ما تمسحش أدلة، ما تعملش Containment أكبر من صلاحياتك (اعزل واعمل Escalate ووثّق)، وكل خطوة بـ Timestamp وTicket.</p>
+  <div class="callout"><p><b>الهيكل الموحد لكل سيناريو — NIST SP 800-61 / PICERL:</b> كل إجابة بتمشي بنفس الترتيب الستة: <b>1 Preparation ← 2 Identification ← 3 Containment ← 4 Eradication ← 5 Recovery ← 6 Lessons Learned</b>، وفي كل مرحلة سطر <b>التفكير</b> بيشرح القرار وسببه، وربط بـ MITRE ATT&amp;CK Technique المناسبة. دقة تسمية تنفعك في الانترفيو: PICERL هي الصياغة العملية الست خطوات، وNIST SP 800-61 Rev.2 بيجمعها في Preparation ثم Detection &amp; Analysis ثم Containment/Eradication/Recovery ثم Post-Incident Activity، وRev.3 بيربط الاستجابة بوظائف CSF (Govern/Identify/Protect للتحضير، وDetect/Respond/Recover للتنفيذ). الترتيب واحد، والتسمية بتتقال بثقة.</p></div>
 
-  <article class="scenario searchable" data-cat="scenario">
+  <article class="scenario searchable" id="scenario-a" data-cat="scenario">
     <h3>Scenario A: Phishing Email <span class="tag t">T1566</span></h3>
     <p><b>بيشتغل إزاي:</b> المهاجم بيبعت إيميل مزيّف أو خادع فيه لينك خبيث (Credential Harvesting) أو مرفق مسلّح (مستند Office بماكرو، ISO، LNK) عشان يكسب Initial Access.</p>
-    <div class="phases">
-      <div class="phase det"><h4>Detection — الكشف</h4><ul>
-        <li>هيدرز الإيميل (<code>Return-Path</code>، <code>Received</code> IPs) وفشل <b>SPF/DKIM/DMARC</b>.</li>
-        <li>استخرج URLs والمرفقات وافحص Hashes/Domains في <b>VirusTotal</b> و<b>URLScan.io</b> أو فجّرها بأمان في <b>Any.Run</b>.</li>
-        <li>لوجز SIEM/Proxy: هل حد داخلي ضغط اللينك؟ وSysmon Event ID 1: هل <code>WINWORD.EXE</code>/<code>EXCEL.EXE</code> ولّد <code>cmd.exe</code> أو <code>powershell.exe</code> أو <code>mshta.exe</code>؟</li>
-      </ul></div>
-      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
-        <li>اعزل/امسح الإيميل من كل صناديق المستخدمين (Purge).</li>
-        <li>احظر دومين وIP المرسل والURLs الخبيثة عند Email Gateway والFirewall/Proxy.</li>
-        <li>لو حد ضغط أو نفّذ: اعزل الجهاز (Velociraptor / Wazuh Active Response)، صفّر كلمة سر المستخدم، وألغِ الجلسات النشطة.</li>
-      </ul></div>
-      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
-        <li>كام مستخدم وصلهم؟ وكام واحد ضغط أو فتح المرفق؟</li>
-        <li>هل اتدخلت بيانات اعتماد في صفحة مزيفة؟</li>
-        <li>هل فيه Process غريب أو اتصال خارجي بعد الفتح؟</li>
-      </ul></div>
-    </div>
-    <div class="say en" dir="ltr"><b>Say it:</b> "First I check authentication and headers, detonate the URL or attachment safely, then hunt the proxy and Sysmon logs to see who clicked or executed — containment is purge, block, isolate, and reset credentials."</div>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1566.001/.002 Phishing · T1204 User Execution</span></div><ul><li>لوجز Email Gateway وProxy وSysmon واصلة للـ SIEM، وSPF/DKIM/DMARC مفعّلة بسياسة فرض مش <code>p=none</code> بس.</li><li>صلاحيات وأدوات جاهزة: Purge من كل الصناديق، حظر عند Gateway/Firewall/Proxy، وفحص آمن في VirusTotal وURLScan.io وAny.Run.</li><li>Playbook Phishing وزر Report Phishing للمستخدمين، وقاعدة تنبيه على فشل المصادقة أو مرفقات ماكرو.</li></ul><p class="think"><b>التفكير:</b> المعركة بتتكسب قبل الإيميل: لو مفيش لوجز وصلاحية Purge جاهزة، هتضيع أول ساعة في طلب إذن والمهاجم بيتحرك.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1566 Phishing · T1204.001/.002 User Execution</span></div><ul><li>هيدرز الإيميل (<code>Return-Path</code>، <code>Received</code> IPs) وفشل <b>SPF/DKIM/DMARC</b>.</li><li>استخرج URLs والمرفقات وافحص Hashes/Domains في <b>VirusTotal</b> و<b>URLScan.io</b> أو فجّرها بأمان في <b>Any.Run</b> — ما تفتحش اللينك حي أبدًا.</li><li>لوجز SIEM/Proxy: هل حد داخلي ضغط اللينك؟ وSysmon Event ID 1: هل <code>WINWORD.EXE</code>/<code>EXCEL.EXE</code> ولّد <code>cmd.exe</code> أو <code>powershell.exe</code> أو <code>mshta.exe</code>؟</li><li>حدد النطاق: كام مستخدم وصلهم؟ كام ضغط أو فتح؟ هل اتدخلت بيانات اعتماد؟ هل فيه Process غريب أو اتصال خارجي بعد الفتح؟</li><li><b>Severity:</b> وصول بس = Low/Medium؛ ضغط وإدخال بيانات أو تنفيذ مرفق = High.</li></ul><p class="think"><b>التفكير:</b> أفرّق بين «الإيميل وصل» و«الهجوم نجح»: مصدر واحد للشك، ومصدر تاني (Proxy أو Sysmon) للتأكيد قبل ما أعلنها حادثة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1078 Valid Accounts · T1059 Command Interpreter</span></div><ul><li><b>قصير المدى:</b> اعزل/امسح الإيميل من كل صناديق المستخدمين (Purge) مع حفظ نسخة أصلية بهيدرزها كدليل.</li><li>احظر دومين وIP المرسل والURLs الخبيثة عند Email Gateway والFirewall/Proxy.</li><li>لو حد ضغط أو نفّذ: اعزل الجهاز (Velociraptor / Wazuh Active Response)، صفّر كلمة سر المستخدم، وألغِ الجلسات النشطة.</li><li><b>ما تعملش:</b> ما تمسحش الإيميل الأصلي قبل حفظه، وما تعزلش أجهزة ما ضغطتش من غير دليل.</li></ul><p class="think"><b>التفكير:</b> أوقف الانتشار الأول (Purge + Block) وبعدين أتعامل مع اللي نجح معاهم الهجوم فعلًا؛ الاحتواء على قد النطاق المثبت مش أكبر منه.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1547 Boot/Logon Persistence · T1059.001 PowerShell</span></div><ul><li>لو المرفق اتنفذ: شيل المالوير وأي Persistence (Scheduled Tasks، Run Keys) من الجهاز المتأثر.</li><li>دوّر على نفس الـ IOCs (Hash/Domain/URL) في البيئة كلها واحظرها، مش عند ضحية واحدة بس.</li><li>عالج السبب الجذري: سياسة DMARC، حظر ماكرو من الإنترنت، أو قاعدة Gateway اللي سمحت بالمرور.</li></ul><p class="think"><b>التفكير:</b> مسح الإيميل مش قضاء على الحادثة؛ لو فيه تنفيذ، المهاجم ممكن يكون ساب باب خلفي يرجع منه بعد ما أقفل الباب الأول.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1078 Valid Accounts (مراقبة إعادة الاستخدام)</span></div><ul><li>رجّع الحساب بكلمة سر جديدة + MFA وجلسات جديدة بعد التأكد من نظافة الجهاز، أو أعد بناءه لو التنفيذ مؤكد.</li><li>راقب تسجيلات الدخول والـ Proxy وSysmon على نفس المستخدم والجهاز لأي إعادة إصابة أو استخدام للبيانات المسروقة.</li></ul><p class="think"><b>التفكير:</b> الاستعادة مش «رجع يشتغل»؛ لازم أثبت إنه رجع نضيف وإن بيانات الاعتماد المسروقة ما بقتش تنفع.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1566 Phishing (قياس التغطية)</span></div><ul><li>وثّق Timeline والـ IOCs وعدد المستلمين واللي ضغطوا ونتيجة كل واحد.</li><li>ظبّط قواعد Gateway والمصادقة، وحدّث Playbook الـ Phishing وتوعية المستخدمين على النمط اللي حصل.</li></ul><p class="think"><b>التفكير:</b> كل Phishing بيعدي هو اختبار مجاني لضوابطي؛ لو ما حوّلتوش لقاعدة وتوعية، هيتكرر بنفس الشكل.</p></li>
+    </ol>
+    <div class="say en" dir="ltr"><b>Say it:</b> "I follow PICERL: I check authentication and headers, detonate the URL or attachment safely, hunt proxy and Sysmon logs to see who clicked or executed — then purge, block, isolate, reset credentials, and tune the gateway rules."</div>
   </article>
 
-  <article class="scenario searchable" data-cat="scenario">
+  <article class="scenario searchable" id="scenario-b" data-cat="scenario">
     <h3>Scenario B: Ransomware <span class="tag r">T1486 Data Encrypted for Impact</span></h3>
     <p><b>بيشتغل إزاي:</b> بعد الدخول وتصعيد الصلاحيات، المهاجم بيتحرك جانبيًا، يعطّل الـ Backups وأدوات الحماية، ويشفّر ملفات الأجهزة والشيرز، ويسيب Ransom Note.</p>
-    <div class="phases">
-      <div class="phase det"><h4>Detection — الكشف</h4><ul>
-        <li><b>FIM:</b> قفزة ضخمة في تعديل/إعادة تسمية ملفات بامتدادات غريبة (<code>.locked</code>، <code>.enc</code>) وإنشاء <code>README.txt</code>.</li>
-        <li><b>Windows/Sysmon:</b> حذف Shadow Copies بأوامر <code>vssadmin delete shadows</code> أو <code>wbadmin</code> أو <code>bcdedit</code> (Event 4688 / Sysmon 1).</li>
-        <li>قفزة ترافيك SMB بتدل على Lateral Movement أو تشفير شيرز الشبكة.</li>
-      </ul></div>
-      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
-        <li><b>احتواء فوري:</b> اعزل الأجهزة المصابة من الشبكة فورًا (افصل/عطّل NIC عبر EDR/Velociraptor) — وما تطفيش الجهاز لو محتاج Volatile Memory Forensics.</li>
-        <li>حدد نقطة الدخول وPatient Zero بتحليل Timeline.</li>
-        <li>احظر C2 IPs/Hashes، عطّل الحسابات المخترقة، اقضِ على المالوير، واسترجع من Offline/Immutable Backups.</li>
-      </ul></div>
-      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
-        <li>التشفير شغال دلوقتي ولا خلص؟ وكام جهاز وشير اتأثر؟</li>
-        <li>الـ Backups سليمة ومعزولة ولا اتلمست؟</li>
-        <li>فيه Data Exfiltration قبل التشفير (Double Extortion)؟</li>
-      </ul></div>
-    </div>
-    <div class="say en" dir="ltr"><b>Say it:</b> "Contain first by isolating hosts without powering them off, preserve volatile evidence, find patient zero, and recover only from clean offline backups after eradication."</div>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1486 Data Encrypted for Impact · T1490 Inhibit System Recovery</span></div><ul><li>Offline/Immutable Backups مختبرة الاستعادة فعليًا، مش موجودة على الورق بس.</li><li>EDR/FIM/Sysmon على الأجهزة والشيرز، وتنبيه على حذف Shadow Copies وتعديل الملفات الجماعي.</li><li>Segmentation لحركة SMB (445) وصلاحية عزل فورية متفق عليها، وجهات اتصال IR وإدارة جاهزة.</li></ul><p class="think"><b>التفكير:</b> في الـ Ransomware سؤال «هنرجع منين؟» لازم يكون متجاوب قبل الحادثة؛ الـ Backup اللي ما اتختبرش مش Backup.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1486 · T1490 · T1021.002 SMB/Windows Admin Shares</span></div><ul><li><b>FIM:</b> قفزة ضخمة في تعديل/إعادة تسمية ملفات بامتدادات غريبة (<code>.locked</code>، <code>.enc</code>) وإنشاء <code>README.txt</code>.</li><li><b>Windows/Sysmon:</b> حذف Shadow Copies بأوامر <code>vssadmin delete shadows</code> أو <code>wbadmin</code> أو <code>bcdedit</code> (Event 4688 / Sysmon 1).</li><li>قفزة ترافيك SMB بتدل على Lateral Movement أو تشفير شيرز الشبكة.</li><li>حدد: التشفير شغال دلوقتي ولا خلص؟ كام جهاز وشير؟ الـ Backups سليمة؟ فيه Data Exfiltration قبل التشفير (Double Extortion)؟</li><li><b>Severity:</b> Critical لو التشفير بينتشر أو الشيرز والـ Backups متأثرة.</li></ul><p class="think"><b>التفكير:</b> الوقت هنا ملفات بتتشفر كل ثانية، فأتحقق بسرعة من مصدرين (FIM + عملية حذف Shadow Copies) وأتحرك، مش أستنى صورة كاملة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1021.002 Lateral Movement · T1486 Impact</span></div><ul><li><b>احتواء فوري:</b> اعزل الأجهزة المصابة من الشبكة فورًا (افصل/عطّل NIC عبر EDR/Velociraptor) واقطع الوصول للشيرز.</li><li>عطّل الحسابات المخترقة واحظر C2 IPs/Hashes.</li><li><b>ما تعملش:</b> ما تطفيش الجهاز لو محتاج Volatile Memory Forensics — العزل من الشبكة بيوقف الانتشار وبيحفظ الذاكرة؛ وما تمسحش الملفات المشفرة ولا الـ Ransom Note.</li></ul><p class="think"><b>التفكير:</b> أول قرار: أوقف النزيف (العزل) من غير ما أدمر الأدلة (الطفي)؛ كل دقيقة تأخير أجهزة وشيرز زيادة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1547 Persistence · T1078 Valid Accounts</span></div><ul><li>حدد نقطة الدخول وPatient Zero بتحليل Timeline قبل أي استعادة.</li><li>اقضِ على المالوير والـ Persistence، ورقّع الثغرة أو أغلق حساب/خدمة الدخول، وغيّر بيانات الاعتماد المتأثرة.</li></ul><p class="think"><b>التفكير:</b> لو استرجعت قبل ما أقضي على نقطة الدخول والـ Persistence، المهاجم هيشفّر النسخة المسترجعة تاني.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1486 (مراقبة إعادة التشفير)</span></div><ul><li>استرجع بيانات نضيفة من Offline/Immutable Backups على أنظمة نظيفة أو معاد بناؤها، وبالتدريج مش كله مرة واحدة.</li><li>راقب FIM وSMB وحذف Shadow Copies عن قرب بعد الرجوع للتأكد إن مفيش إعادة إصابة.</li></ul><p class="think"><b>التفكير:</b> الرجوع على مراحل بيخليني أكتشف إعادة الإصابة على نطاق صغير بدل ما أسلّم الشبكة كلها مرة واحدة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1490 Inhibit System Recovery (قياس التغطية)</span></div><ul><li>وثّق Timeline والـ IOCs ونقطة الدخول وحجم التأثير وقرارات الاحتواء.</li><li>ظبّط كشف <code>vssadmin</code>/FIM، واختبر استعادة الـ Backups، وحدّث Playbook الـ Ransomware واعمل Tabletop.</li></ul><p class="think"><b>التفكير:</b> أهم درس بعد Ransomware: أنهي إشارة ظهرت الأول واتأخرنا قد إيه؟ دي اللي هتقصّر الحادثة الجاية.</p></li>
+    </ol>
+    <div class="say en" dir="ltr"><b>Say it:</b> "Contain first by isolating hosts without powering them off, preserve volatile evidence, find patient zero, eradicate persistence, and recover only from clean offline backups."</div>
   </article>
 
-  <article class="scenario searchable" data-cat="scenario">
+  <article class="scenario searchable" id="scenario-c" data-cat="scenario">
     <h3>Scenario C: Web Shell <span class="tag r">T1505.003</span></h3>
     <p><b>بيشتغل إزاي:</b> المهاجم بيستغل ثغرة ويب (File Upload غير مقيد، SQLi، RCE) ويرفع سكربت خبيث (<code>.php</code>، <code>.asp</code>، <code>.jsp</code>) على السيرفر، فيديله تنفيذ أوامر عن بُعد عبر HTTP.</p>
-    <div class="phases">
-      <div class="phase det"><h4>Detection — الكشف</h4><ul>
-        <li><b>FIM:</b> تنبيه على ملفات سكربت جديدة أو معدّلة جوه Web Root (<code>/var/www/html</code> أو <code>C:\inetpub\wwwroot</code>).</li>
-        <li><b>Web Server Logs:</b> طلبات <code>POST</code> غريبة لملفات لسه منشأة، أو باراميترز مشبوهة (<code>?cmd=whoami</code>)، أو User-Agents عالية العشوائية.</li>
-        <li><b>Process Creation:</b> عملية السيرفر (<code>w3wp.exe</code>، <code>httpd</code>، <code>nginx</code>، <code>php-fpm</code>) بتولّد Shell (<code>cmd.exe</code>، <code>/bin/sh</code>، <code>bash</code>، <code>whoami</code>، <code>net user</code>).</li>
-      </ul></div>
-      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
-        <li>اعزل سيرفر الويب أو حط التطبيق في Maintenance Mode.</li>
-        <li>التقط Memory واحفظ اللوجز وملف الـ Web Shell للفورنزكس، وبعدين شيله.</li>
-        <li>رقّع الثغرة (تحقق صارم من الرفع، منع التنفيذ في مجلدات الرفع) وغيّر كل بيانات اعتماد قواعد البيانات والسيرفر في ملفات الإعدادات.</li>
-      </ul></div>
-      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
-        <li>الملف اترفع إمتى ومن أنهي IP وبأنهي ثغرة؟</li>
-        <li>إيه الأوامر اللي اتنفذت؟ وهل فيه Persistence تانية؟</li>
-        <li>هل اتسربت بيانات من قاعدة البيانات؟</li>
-      </ul></div>
-    </div>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1505.003 Web Shell · T1190 Exploit Public-Facing Application</span></div><ul><li>FIM على Web Root، وWAF قدام التطبيق، وAccess/Error Logs واصلة للـ SIEM.</li><li>Auditd/Sysmon بيراقب عمليات السيرفر، وBackups/Snapshots نضيفة من الكود والإعدادات.</li><li>قيود رفع صارمة ومنع تنفيذ في مجلدات الرفع، وخطة Maintenance Mode وصلاحية عزل السيرفر.</li></ul><p class="think"><b>التفكير:</b> الـ Web Shell بيستخبى كملف شرعي الشكل؛ من غير FIM ولوجز مركزية مش هعرف أصلًا إنه ظهر.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1505.003 Web Shell · T1059 Command Interpreter</span></div><ul><li><b>FIM:</b> تنبيه على ملفات سكربت جديدة أو معدّلة جوه Web Root (<code>/var/www/html</code> أو <code>C:\inetpub\wwwroot</code>).</li><li><b>Web Server Logs:</b> طلبات <code>POST</code> غريبة لملفات لسه منشأة، أو باراميترز مشبوهة (<code>?cmd=whoami</code>)، أو User-Agents عالية العشوائية.</li><li><b>Process Creation:</b> عملية السيرفر (<code>w3wp.exe</code>، <code>httpd</code>، <code>nginx</code>، <code>php-fpm</code>) بتولّد Shell (<code>cmd.exe</code>، <code>/bin/sh</code>، <code>bash</code>، <code>whoami</code>، <code>net user</code>).</li><li>حدد: الملف اترفع إمتى ومن أنهي IP وبأنهي ثغرة؟ إيه الأوامر اللي اتنفذت؟ فيه Persistence تانية؟ اتسربت بيانات من قاعدة البيانات؟</li><li><b>Severity:</b> High، وCritical لو فيه تنفيذ أوامر فعلي أو وصول لبيانات.</li></ul><p class="think"><b>التفكير:</b> ملف جديد لوحده شك؛ ملف جديد + POST عليه + السيرفر بيولّد Shell = حادثة مؤكدة. أجمع التلاتة قبل الحكم.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1505.003 Web Shell · T1071.001 Web Protocols (C2)</span></div><ul><li>اعزل سيرفر الويب أو حط التطبيق في Maintenance Mode، واحظر IP المهاجم عند WAF/Firewall.</li><li>التقط Memory واحفظ اللوجز وملف الـ Web Shell بهاشه للفورنزكس قبل أي حذف.</li><li><b>ما تعملش:</b> ما تمسحش الملف وترجع تشغّل التطبيق على طول — كده دمرت الدليل وسيبت الثغرة مفتوحة.</li></ul><p class="think"><b>التفكير:</b> أقفل باب التحكم الأول وأحفظ الدليل؛ الحذف السريع بيخفي حجم الاختراق الحقيقي.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application (السبب الجذري)</span></div><ul><li>شيل الـ Web Shell وأي Persistence أو حسابات/ملفات تانية زرعها المهاجم.</li><li>رقّع الثغرة (تحقق صارم من الرفع، منع التنفيذ في مجلدات الرفع) وغيّر كل بيانات اعتماد قواعد البيانات والسيرفر في ملفات الإعدادات.</li></ul><p class="think"><b>التفكير:</b> الملف عرض مش مرض؛ لو ما قفلتش ثغرة الرفع وغيّرت الأسرار، المهاجم هيرفع واحد تاني في دقائق.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1505.003 (مراقبة عودة الـ Shell)</span></div><ul><li>استرجع كود نضيف من مصدر موثوق وقارن سلامة ملفات Web Root قبل إعادة التشغيل.</li><li>راقب FIM وطلبات POST وعمليات السيرفر بعد الرجوع للتأكد إن مفيش Shell جديد.</li></ul><p class="think"><b>التفكير:</b> الرجوع للخدمة لازم يكون من نسخة أنا واثق فيها، مع عين مفتوحة على نفس المؤشرات اللي فضحت الهجوم.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1190 (قياس التغطية)</span></div><ul><li>وثّق Timeline والـ IOCs والثغرة والأوامر المنفذة وحجم البيانات المتأثرة.</li><li>ظبّط قواعد WAF/FIM على رفع السكربتات وعمليات السيرفر الشاذة، وحدّث Playbook ومراجعة كود الرفع.</li></ul><p class="think"><b>التفكير:</b> الدرس مش «مسحنا ملف»؛ الدرس أنهي ضابط كان لازم يمنع الرفع أو يكشفه لحظة ما حصل.</p></li>
+    </ol>
     <div class="say en" dir="ltr"><b>Say it:</b> "A web shell shows up as a new script in the web root, POSTs to it, and the web server process spawning a shell. I isolate, preserve evidence, remove it, patch the upload flaw, and rotate secrets."</div>
   </article>
 
-  <article class="scenario searchable" data-cat="scenario">
+  <article class="scenario searchable" id="scenario-d" data-cat="scenario">
     <h3>Scenario D: Brute Force Attack <span class="tag a">T1110</span></h3>
     <p><b>بيشتغل إزاي:</b> المهاجم بيستخدم أدوات آلية (زي Hydra) لتخمين كلمات السر بسرعة ضد خدمات مكشوفة (RDP، SSH، VPN، بوابات Login).</p>
-    <div class="phases">
-      <div class="phase det"><h4>Detection — الكشف</h4><ul>
-        <li><b>Windows:</b> حجم عالٍ من <b>Event ID 4625</b> (Failed Logon) من IP واحد أو ضد حسابات كتير (Password Spraying)، واحتمال يتبعه <b>4624</b> (Successful Logon).</li>
-        <li><b>Linux:</b> تكرار <code>Failed password for...</code> في <code>/var/log/auth.log</code> يتبعه <code>Accepted password</code>.</li>
-        <li><b>Wazuh:</b> قواعد Correlation مدمجة بتطلق على فشل مصادقة متكرر في وقت قصير.</li>
-      </ul></div>
-      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
-        <li>احظر IP المصدر عند Perimeter Firewall/WAF (أو آليًا بـ Wazuh Active Response).</li>
-        <li>لو Login نجح بعد محاولات فاشلة: اعزل الجهاز، افرض تغيير كلمة سر فوري، وراجع كل اللي اتعمل في الجلسة.</li>
-        <li>طويل المدى: MFA، سياسات Account Lockout، ومنع كشف RDP/SSH مباشرة للإنترنت (خلف VPN).</li>
-      </ul></div>
-      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
-        <li>Brute Force على حساب واحد ولا Spraying على حسابات كتير؟</li>
-        <li>هل فيه نجاح واحد على الأقل (4624 بعد 4625)؟</li>
-        <li>المصدر داخلي ولا خارجي؟ وحساب خدمة ولا مستخدم؟</li>
-      </ul></div>
-    </div>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1110.001 Password Guessing · T1110.003 Password Spraying</span></div><ul><li>MFA وسياسات Account Lockout، وRDP/SSH مش مكشوفين مباشرة للإنترنت (خلف VPN).</li><li>لوجز المصادقة واصلة للـ SIEM (Windows 4625/4624 وLinux <code>auth.log</code>) مع Baseline للحسابات الخدمية.</li><li>صلاحية حظر IP عند Perimeter Firewall/WAF وقاعدة تنبيه بعتبة فشل واضحة.</li></ul><p class="think"><b>التفكير:</b> الـ Brute Force بيكسب بالوقت والتكرار؛ MFA وLockout وعدم كشف الخدمة بيقللوا فرصته قبل ما يبدأ.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1110 Brute Force · T1078 Valid Accounts (عند النجاح)</span></div><ul><li><b>Windows:</b> حجم عالٍ من <b>Event ID 4625</b> (Failed Logon) من IP واحد أو ضد حسابات كتير (Password Spraying)، واحتمال يتبعه <b>4624</b> (Successful Logon).</li><li><b>Linux:</b> تكرار <code>Failed password for...</code> في <code>/var/log/auth.log</code> يتبعه <code>Accepted password</code>.</li><li><b>Wazuh:</b> قواعد Correlation مدمجة بتطلق على فشل مصادقة متكرر في وقت قصير.</li><li>حدد: Brute Force على حساب واحد ولا Spraying على حسابات كتير؟ فيه نجاح واحد على الأقل؟ المصدر داخلي ولا خارجي؟ حساب خدمة ولا مستخدم؟</li><li><b>Severity:</b> محاولات بس = Medium؛ نجاح بعد فشل = High، وCritical لو حساب بصلاحيات عالية.</li></ul><p class="think"><b>التفكير:</b> السؤال الحاسم مش «كام محاولة؟» لكن «هل واحدة نجحت؟» — نجاح واحد بيحوّلها من محاولة لاختراق مؤكد.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1110 Brute Force · T1078 Valid Accounts</span></div><ul><li><b>قصير المدى:</b> احظر IP المصدر عند Perimeter Firewall/WAF (أو آليًا بـ Wazuh Active Response).</li><li>لو Login نجح بعد محاولات فاشلة: اعزل الجهاز، افرض تغيير كلمة سر فوري، وألغِ الجلسة، وراجع كل اللي اتعمل فيها.</li><li><b>طويل المدى:</b> MFA، سياسات Account Lockout، ومنع كشف RDP/SSH مباشرة للإنترنت (خلف VPN).</li><li><b>ما تعملش:</b> ما تقفلش حسابات كتير عشوائيًا فتعمل DoS بنفسك، واتأكد إن الـ IP مش NAT مشترك شرعي قبل الحظر الواسع.</li></ul><p class="think"><b>التفكير:</b> أوقف مصدر التخمين الأول، ولو فيه نجاح أتعامل مع الحساب كأنه مخترق لحد ما يثبت العكس.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1133 External Remote Services · T1547 Persistence</span></div><ul><li>شيل أي Persistence أو جلسات أو مفاتيح زرعها المهاجم في الجلسة الناجحة.</li><li>عالج السبب الجذري: كلمات سر ضعيفة، خدمة مكشوفة، أو غياب MFA/Lockout.</li></ul><p class="think"><b>التفكير:</b> حظر الـ IP بيوقف المحاولة دي بس؛ الخدمة المكشوفة وكلمة السر الضعيفة هيدعوا المحاولة الجاية.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1078 Valid Accounts (مراقبة إعادة الدخول)</span></div><ul><li>رجّع الحساب بكلمة سر قوية + MFA بعد مراجعة نشاط الجلسة المخترقة.</li><li>راقب 4624/4625 ونمط الدخول (وقت ومكان وجهاز) لأي محاولة إعادة استخدام.</li></ul><p class="think"><b>التفكير:</b> أرجّع المستخدم لشغله بسرعة بس ببيانات اعتماد جديدة ومراقبة، مش بنفس الباب اللي اتكسر.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1110.003 Password Spraying (قياس التغطية)</span></div><ul><li>وثّق Timeline والمصدر والحسابات المستهدفة وهل حصل نجاح.</li><li>ظبّط عتبات الكشف لتفرّق Brute Force عن Spraying وعن أخطاء مستخدم شرعي، وحدّث Playbook.</li></ul><p class="think"><b>التفكير:</b> العتبة الغلط يا إما بتغرقني False Positives يا إما بتفوّت Spraying بطيء؛ الحادثة دي بيانات لضبطها.</p></li>
+    </ol>
     <div class="say en" dir="ltr"><b>Say it:</b> "I look for a burst of 4625s from one source, then check whether any 4624 followed — a success after failures turns a brute-force attempt into a confirmed compromise."</div>
   </article>
 
-  <article class="scenario searchable" data-cat="scenario">
+  <article class="scenario searchable" id="scenario-e" data-cat="scenario">
     <h3>Scenario E: Suspicious PowerShell / Malware Execution <span class="tag r">T1059.001</span></h3>
     <p><b>بيشتغل إزاي:</b> المهاجمين بيستخدموا PowerShell مشفّر أو مموه (<code>-enc</code>، <code>-nop</code>، <code>-w hidden</code>) لتنزيل وتنفيذ Payloads في الذاكرة مباشرة (Fileless Malware) للهروب من الأنتي فيرس التقليدي.</p>
-    <div class="phases">
-      <div class="phase det"><h4>Detection — الكشف</h4><ul>
-        <li><b>Event ID 4104</b> (Script Block Logging): سكربتات مفكوكة التمويه، <code>IEX</code>، <code>DownloadString</code>، سلاسل Base64.</li>
-        <li><b>Sysmon 1:</b> علاقات Parent-Child شاذة (<code>explorer.exe</code> أو Office بيولّدوا <code>powershell.exe</code>)، و<b>Sysmon 3:</b> اتصال شبكي من PowerShell لـ IP خارجي.</li>
-        <li><b>Sysmon 22:</b> DNS Query لدومينات مشبوهة أو لسه مسجلة حديثًا.</li>
-      </ul></div>
-      <div class="phase mit"><h4>Mitigation — الاحتواء والمعالجة</h4><ul>
-        <li>اقتل العملية الخبيثة واعزل الجهاز.</li>
-        <li>فك تشفير Base64 لاستخراج IOCs (C2 URLs، دومينات، Hashes) واحظرها في البيئة كلها.</li>
-        <li>افحص الـ Persistence (Scheduled Tasks — Event 4698، Registry Run Keys — Sysmon 13) وشيلها.</li>
-      </ul></div>
-      <div class="phase atk"><h4>Triage — أسئلة التحقق</h4><ul>
-        <li>مين الـ Parent Process؟ ومين المستخدم؟</li>
-        <li>السكربت نزّل إيه واتصل بمين؟</li>
-        <li>هل ده نشاط IT شرعي (SCCM/سكربت إدارة) ولا هجوم؟</li>
-      </ul></div>
-    </div>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1059.001 PowerShell · T1027 Obfuscated Files or Information</span></div><ul><li>PowerShell Script Block Logging (4104) وSysmon مفعّلين وواصلين للـ SIEM، مع AMSI/EDR.</li><li>ASR Rules وقيود تنفيذ السكربتات، وBaseline لسكربتات IT الشرعية (مسار وموقّع وحساب).</li><li>صلاحية عزل جهاز وقتل عملية وحظر IOCs على مستوى البيئة.</li></ul><p class="think"><b>التفكير:</b> الـ Fileless بيهرب من فحص الملفات؛ اللي هيكشفه هو Telemetry السلوك والسكربت، فلازم تكون شغالة قبل الحادثة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1059.001 PowerShell · T1140 Deobfuscate/Decode · T1071.001 Web Protocols</span></div><ul><li><b>Event ID 4104</b> (Script Block Logging): سكربتات مفكوكة التمويه، <code>IEX</code>، <code>DownloadString</code>، سلاسل Base64.</li><li><b>Sysmon 1:</b> علاقات Parent-Child شاذة (<code>explorer.exe</code> أو Office بيولّدوا <code>powershell.exe</code>)، و<b>Sysmon 3:</b> اتصال شبكي من PowerShell لـ IP خارجي.</li><li><b>Sysmon 22:</b> DNS Query لدومينات مشبوهة أو لسه مسجلة حديثًا.</li><li>حدد: مين الـ Parent Process والمستخدم؟ السكربت نزّل إيه واتصل بمين؟ هل ده نشاط IT شرعي (SCCM/سكربت إدارة) ولا هجوم؟</li><li><b>Severity:</b> High لو Encoded + Hidden Window + اتصال خارجي من Parent شاذ.</li></ul><p class="think"><b>التفكير:</b> PowerShell لوحده مش إدانة؛ السياق (Parent + ترميز + شبكة) هو اللي بيفرّق إدارة شرعية من Fileless Malware.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1059.001 PowerShell · T1105 Ingress Tool Transfer</span></div><ul><li>اعزل الجهاز، والتقط بيانات العملية والـ Command Line والاتصالات والذاكرة لو متاحة قبل قتل العملية.</li><li>اقتل العملية الخبيثة واحظر IOCs المستخرجة في البيئة كلها.</li><li><b>ما تعملش:</b> ما تقتلش العملية أو تعيد التشغيل قبل حفظ الأدلة المتطايرة لو الوضع يسمح — الـ Payload في الذاكرة وهيضيع.</li></ul><p class="think"><b>التفكير:</b> أوقف التنفيذ والاتصال، بس بعد ما آخد لقطة من الذاكرة والعملية؛ الترتيب هنا بيحفظ أو يدمر الدليل.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1547.001 Registry Run Keys · T1053.005 Scheduled Task</span></div><ul><li>فك تشفير Base64 لاستخراج IOCs (C2 URLs، دومينات، Hashes) واحظرها في البيئة كلها ودوّر عليها في أجهزة تانية.</li><li>افحص الـ Persistence (Scheduled Tasks — Event 4698، Registry Run Keys — Sysmon 13) وشيلها.</li><li>عالج نقطة الدخول (ماكرو Office، ملف منزّل، حساب مخترق) وغيّر بيانات الاعتماد المتأثرة.</li></ul><p class="think"><b>التفكير:</b> قتل العملية بيوقف اللحظة دي؛ الـ Persistence ونقطة الدخول هما اللي هيرجعوا المهاجم بكرة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1059.001 (مراقبة إعادة التنفيذ)</span></div><ul><li>نضّف الجهاز أو أعد بناءه لو الشك في بقايا Fileless عالي، ورجّعه بعد التحقق.</li><li>راقب 4104 وDNS واتصالات PowerShell على الجهاز والمستخدم لأي إعادة تنفيذ.</li></ul><p class="think"><b>التفكير:</b> مع Fileless، «ما لقيناش ملف» مش دليل نظافة؛ المراقبة بعد الرجوع جزء من إثبات الاستعادة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1027 Obfuscated Files or Information (قياس التغطية)</span></div><ul><li>وثّق Timeline والسكربت المفكوك والـ IOCs وسلسلة الـ Parent-Child.</li><li>ظبّط قواعد كشف Encoded PowerShell وASR، واعمل Allowlist لنشاط IT بالمسار والموقّع مش باسم PowerShell وحده، وحدّث Playbook.</li></ul><p class="think"><b>التفكير:</b> أحوّل السكربت المفكوك لقاعدة كشف؛ الحادثة الجاية لازم تتكشف من أول سطر مش من أول اتصال C2.</p></li>
+    </ol>
     <div class="say en" dir="ltr"><b>Say it:</b> "Encoded PowerShell with a hidden window, an Office parent process, and an outbound connection is a classic fileless chain — Script Block Logging 4104 gives me the de-obfuscated code to extract IOCs."</div>
   </article>
 </section>
@@ -446,10 +433,10 @@ peepdf -i suspicious.pdf       # interactive object inspection</code></pre>
   </div>
 
   <h3>Investigation &amp; Analysis Process — Incident Response Flow (PICERL)</h3>
-  <div class="flow"><span>1 Preparation &amp; Triage</span><i>←</i><span>2 Identification</span><i>←</i><span>3 Containment</span><i>←</i><span>4 Eradication</span><i>←</i><span>5 Recovery</span><i>←</i><span>6 Lessons Learned</span></div>
+  <div class="flow"><span>1 Preparation</span><i>←</i><span>2 Identification</span><i>←</i><span>3 Containment</span><i>←</i><span>4 Eradication</span><i>←</i><span>5 Recovery</span><i>←</i><span>6 Lessons Learned</span></div>
   <ol>
-    <li><b>Preparation &amp; Triage:</b> تحقق من الـ Alert، فرّق False Positive من True Positive، وقيّم الخطورة والنطاق.</li>
-    <li><b>Identification:</b> حدد الأصول والمستخدمين والـ IPs والـ Hashes والـ Timeline وتقنيات MITRE ATT&amp;CK المتأثرة.</li>
+    <li><b>Preparation:</b> قبل الحادثة — لوجز وأدوات وصلاحيات وPlaybooks وBackups جاهزة ومختبرة.</li>
+    <li><b>Identification:</b> تحقق من الـ Alert وفرّق False Positive من True Positive، وقيّم الخطورة، وحدد الأصول والمستخدمين والـ IPs والـ Hashes والـ Timeline وتقنيات MITRE ATT&amp;CK المتأثرة.</li>
     <li><b>Containment:</b> قصير المدى (عزل جهاز/تعطيل حساب/حظر IP أو دومين) وطويل المدى (Segmentation/Hardening).</li>
     <li><b>Eradication:</b> شيل المالوير والـ Persistence (Scheduled Tasks، Registry Run Keys، Services، Web Shells) والسبب الجذري/الثغرة.</li>
     <li><b>Recovery:</b> أعد بناء/نظّف الأنظمة، غيّر بيانات الاعتماد، وراقب عن قرب إعادة الإصابة.</li>
@@ -551,7 +538,7 @@ tail -f /var/ossec/logs/ossec.log
     <div class="say en" dir="ltr"><b>Say it:</b> "Silent log sources are my biggest fear, so sensor health gets its own detections: last-seen per host, volume deviation, and ingestion delay."</div></div></details>
 
   <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-04</span>اشرح دورة حياة قاعدة Detection من الفكرة للإنتاج</summary><div class="body">
-    <p>(1) <b>فرضية:</b> تقنية MITRE أو Threat Intel أو حادث سابق. (2) <b>بيانات:</b> أتأكد الـ Telemetry موجودة ومفكوكة صح. (3) <b>كتابة:</b> Query بأضيق نطاق ممكن مع استثناءات موثقة. (4) <b>اختبار:</b> على بيانات تاريخية + محاكاة هجوم (Atomic Red Team / Caldera) للتأكد إنها بتطلق على الحقيقي. (5) <b>قياس الضوضاء:</b> فترة مراقبة قبل التفعيل كتنبيه. (6) <b>نشر:</b> بتوثيق ومالك وRunbook. (7) <b>Tuning دوري:</b> مراجعة False Positives وتقاعد القواعد الميتة.</p></div></details>
+    <p>(1) <b>فرضية:</b> تقنية MITRE أو Threat Intel أو حادث سابق. (2) <b>بيانات:</b> أتأكد الـ Telemetry موجودة ومفكوكة صح. (3) <b>كتابة:</b> Query بأضيق نطاق ممكن مع استثناءات موثقة. (4) <b>اختبار:</b> على بيانات تاريخية + محاكاة هجوم (Atomic Red Team / Caldera — أمثلة Caldera من لاب صاحب الموقع، مش لابك) للتأكد إنها بتطلق على الحقيقي. (5) <b>قياس الضوضاء:</b> فترة مراقبة قبل التفعيل كتنبيه. (6) <b>نشر:</b> بتوثيق ومالك وRunbook. (7) <b>Tuning دوري:</b> مراجعة False Positives وتقاعد القواعد الميتة.</p></div></details>
 
   <details class="qa searchable" data-cat="engineer"><summary><span class="qnum">E-05</span>قاعدة بتطلع False Positives كتير — تعمل إيه؟</summary><div class="body">
     <p>ما بطفيهاش على طول. أولًا أصنّف الـ FPs: هل هي نشاط شرعي متكرر (حساب خدمة، سكربت إدارة، Scanner مجدول)؟ بعدين أضيّق: استثناءات محددة بالحساب/الجهاز/المسار، رفع Threshold، إضافة سياق (Parent Process، وقت العمل، نجاح بعد فشل)، أو تحويلها لـ Risk-Based Alerting بدل تنبيه فوري. كل استثناء بيتوثق بسبب وتاريخ مراجعة — الاستثناءات المنسية ثقوب أمنية.</p></div></details>
@@ -660,15 +647,16 @@ tail -f /var/ossec/logs/ossec.log
     <div class="card searchable"><b class="num">Sysmon 11 / 13 / 22</b> File / Registry / DNS</div>
   </div>
 
-  <h3>Checklist أول استجابة — أي سيناريو</h3>
+  <h3>Checklist أول استجابة — أي سيناريو (PICERL)</h3>
   <ul class="checklist">
-    <li>تحقق: True Positive ولا False؟ وهل الهجوم نجح ولا مجرد محاولة؟</li>
-    <li>نطاق: أنهي أجهزة ومستخدمين وIOCs؟ دوّر على نفس المؤشر في البيئة كلها.</li>
-    <li>احتواء بأقل ضرر: عزل جهاز، تعطيل حساب، حظر IP/Domain/Hash — ضمن صلاحياتك.</li>
+    <li><b>Preparation:</b> اللوجز والأدوات والصلاحيات والـ Playbook جاهزة؟ لو لأ، وثّق الفجوة واشتغل بالمتاح.</li>
+    <li><b>Identification:</b> تحقق: True Positive ولا False؟ وهل الهجوم نجح ولا مجرد محاولة؟</li>
+    <li><b>Identification — نطاق:</b> أنهي أجهزة ومستخدمين وIOCs؟ دوّر على نفس المؤشر في البيئة كلها وقيّم Severity.</li>
+    <li><b>Containment:</b> احتواء بأقل ضرر: عزل جهاز، تعطيل حساب، حظر IP/Domain/Hash — ضمن صلاحياتك، ومن غير طفي جهاز محتاج Memory Forensics.</li>
     <li>حفظ أدلة قبل التنضيف: لوجز، Memory لو لزم، ونسخ من الملفات المشبوهة بهاشاتها.</li>
-    <li>قضاء على السبب الجذري والـ Persistence، وتغيير بيانات الاعتماد المتأثرة.</li>
-    <li>استعادة من مصدر نضيف ومراقبة إعادة الإصابة.</li>
-    <li>توثيق Timeline كامل وتحديث القاعدة والـ Playbook — Lessons Learned.</li>
+    <li><b>Eradication:</b> قضاء على السبب الجذري والـ Persistence، وتغيير بيانات الاعتماد المتأثرة.</li>
+    <li><b>Recovery:</b> استعادة من مصدر نضيف ومراقبة إعادة الإصابة.</li>
+    <li><b>Lessons Learned:</b> توثيق Timeline وIOCs وتحديث قاعدة الـ Detection والـ Playbook.</li>
   </ul>
 
   <div class="callout good">
@@ -677,8 +665,971 @@ tail -f /var/ossec/logs/ossec.log
   </div>
 </section>
 
+<!-- 12 -->
+<section class="ch" id="notion-scenarios" data-cat="scenario notion">
+  <h2><span class="num">12</span>سيناريوهات Notion S1–S10 — من لابك نفسه، بنفس هيكل PICERL</h2>
+  <span class="src">المصدر: from his Notion prep — صفحة 07</span>
+  <p class="lead">دي سيناريوهات مبنية على لابك الفعلي، مش أمثلة كتاب، وكلها بتتجاوب بنفس هيكل NIST SP 800-61 / PICERL الست مراحل مع سطر تفكير وMITRE في كل مرحلة. الأرقام الحالية: Splunk وصل <code>101,600</code> حدث/24 ساعة؛ <code>ubntu = 192.168.1.6</code> بعد الـ Restart (و<code>192.168.1.9</code> عنوان ما قبل الـ Restart)، Splunk على <code>192.168.1.4</code>، Zeek على <code>192.168.1.13</code>، Windows 10 على <code>192.168.1.7</code>، وDC01 مطفي حاليًا فمفيش AD Logs واصلة.</p>
+  <div class="flow"><span>1 Preparation</span><i>←</i><span>2 Identification</span><i>←</i><span>3 Containment</span><i>←</i><span>4 Eradication</span><i>←</i><span>5 Recovery</span><i>←</i><span>6 Lessons Learned</span></div>
+
+  <article class="scenario searchable" id="s1" data-cat="scenario notion">
+    <h3>S1 — SQL Injection اتحظر، Score 8 <span class="tag r">T1190</span> <span class="tag g">Proven</span></h3>
+    <p><b>Trigger:</b> ModSecurity رد <code>403</code> بالقاعدة <code>949110</code> على <code>/lab/sqli.php?id=1' OR '1'='1</code>.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application</span></div><ul><li>ModSecurity بـ OWASP CRS في وضع On، و<code>error.log</code> واصل Splunk مع استخراج Score/URI بـ <code>rex</code>.</li><li>Zeek <code>http.log</code> كمصدر تاني، وتنبيه على القاعدة <code>949110</code>.</li></ul><p class="think"><b>التفكير:</b> الحظر وحده مش كفاية؛ لازم اللوج يوصلني في Splunk عشان أشوف المحاولة وأربطها بمصدر تاني.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application</span></div><ul><li>راجع <code>error.log</code> وكلمات SQL في الـ Payload.</li><li>النطاق: مصدر واحد <code>192.168.1.2</code> وهدف واحد، والـ IP داخلي من بيئة اللاب فالسياق اختبار معروف مش مهاجم خارجي.</li><li><b>Severity:</b> Low/Medium — محاولة محظورة، وترتفع لو المصدر خارجي أو المحاولات متكررة.</li></ul><p class="think"><b>التفكير:</b> أفرّق بين محاولة اتحظرت واختراق نجح، وبين اختبار لاب معروف وهجوم خارجي؛ السياق بيغيّر الحكم.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application</span></div><ul><li>الـ WAF حظر أصلًا؛ مفيش احتواء إضافي مطلوب في سياق الاختبار ده.</li><li>اتأكد إن مفيش طلب سابق عدّى لنفس الـ URI؛ ولو مصدر خارجي متكرر، احظر الـ IP أو اعمل Rate Limit.</li><li><b>ما تعملش:</b> ما تدّعيش اختراق ناجح لمجرد إن الـ Payload ظهر.</li></ul><p class="think"><b>التفكير:</b> الاحتواء حصل عند الـ WAF؛ شغلي أتحقق إن مفيش محاولة أبكر عدّت من غير ما أبالغ في رد الفعل.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application (السبب الجذري)</span></div><ul><li>الإصلاح الجذري المطلوب في الكود: Parameterized Queries وتحقق من المدخلات، مش الاعتماد على WAF وحده.</li><li>اتأكد إن مفيش تغيير في قاعدة البيانات أو ملفات اتزرعت من محاولات سابقة.</li></ul><p class="think"><b>التفكير:</b> الـ WAF شبكة أمان؛ السبب الجذري استعلام بيتبني بمدخل مستخدم، وده اللي لازم يتقفل.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1190 (مراقبة إعادة المحاولة)</span></div><ul><li>اتأكد إن الصفحة شغالة بطلب شرعي، وراقب نفس الـ URI والمصدر في Splunk وZeek لأي إعادة محاولة.</li></ul><p class="think"><b>التفكير:</b> أثبت إن الخدمة سليمة والمحاولة ما اتكررتش بشكل يعدي، مش بس إنها اتحظرت مرة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1190 (قياس التغطية)</span></div><ul><li>وثّق الـ Score والقاعدة والوقت والـ URI والمصدر.</li><li>دي محاولة محظورة، مش اختراق ناجح — وظبّط تنبيه 949110 على النمط ده.</li></ul><p class="think"><b>التفكير:</b> أوثّقها كدليل إن الـ Detection شغال، من غير ما أضخّمها لاختراق ما حصلش.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s2" data-cat="scenario notion">
+    <h3>S2 — XSS اتحظر، Score 23 <span class="tag r">T1190</span> <span class="tag g">Proven</span></h3>
+    <p><b>Trigger:</b> ModSecurity رد <code>403</code> على Reflected XSS في <code>/lab/xss.php?name=&lt;script&gt;alert(1)&lt;/script&gt;</code>.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application</span></div><ul><li>ModSecurity/CRS في وضع On ولوجز الحظر واصلة Splunk، وZeek HTTP كمصدر تأكيد.</li><li>تنبيه على 949110 مع Score والـ URI والمصدر.</li></ul><p class="think"><b>التفكير:</b> نفس تجهيز S1: حظر من غير رؤية في SIEM مش Detection مكتمل.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application</span></div><ul><li>الـ Payload فيه <code>&lt;script&gt;</code> صراحة، وScore <code>23</code> أعلى بكتير من العتبة فمش False Positive معقول.</li><li>قارنه بـ S1 صاحب Score 8: الـ XSS هنا أوضح وأقوى إشارة.</li><li><b>Severity:</b> Medium كمحاولة محظورة واضحة؛ ترتفع لو وصلت لمتصفح ضحية فعلًا.</li></ul><p class="think"><b>التفكير:</b> وضوح الـ Payload وقوة الـ Score بيرفعوا ثقتي إنه هجوم حقيقي، لكن الحظر بيخلي الأثر صفر لحد ما أثبت العكس.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application</span></div><ul><li>الحظر تم عند الـ WAF قبل التنفيذ في المتصفح؛ راجع أي طلبات سابقة لنفس الصفحة من نفس المصدر.</li><li><b>ما تعملش:</b> ما تعتبرش Score العالي دليل نجاح — هو دليل قوة إشارة الحظر.</li></ul><p class="think"><b>التفكير:</b> أتحقق من محاولات سابقة عدّت بدل ما أركز على الرقم الكبير بس.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application (السبب الجذري)</span></div><ul><li>الإصلاح الجذري المطلوب: Output Encoding لأي مدخل بيتعرض في الصفحة، وContent Security Policy كطبقة إضافية.</li><li>اتأكد إن مفيش Payload مخزّن (Stored XSS) وصل لمستخدمين تانيين.</li></ul><p class="think"><b>التفكير:</b> الـ Reflected اتحظر، بس لازم أستبعد الـ Stored لأنه بيضرب كل زائر بعد كده.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1190 (مراقبة إعادة المحاولة)</span></div><ul><li>اتأكد إن الصفحة بتعرض المدخل الشرعي بأمان، وراقب نفس الـ URI والمصدر في Splunk وZeek.</li></ul><p class="think"><b>التفكير:</b> الاستعادة هنا إثبات إن العرض بقى آمن والمحاولات بتتحظر.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1190 (قياس التغطية)</span></div><ul><li>سجّل أعلى Score موثق عندك: <code>23</code>، واذكر الفرق بين وضوح الـ Payload وقوة الـ Score.</li><li>ظبّط التنبيه يفرّق بين Score عالٍ محظور وبين تنفيذ فعلي في متصفح.</li></ul><p class="think"><b>التفكير:</b> أوثّق الرقم والسياق مع بعض؛ الرقم لوحده من غير سياق بيضلل اللي هيقرأ بعدي.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s3" data-cat="scenario notion">
+    <h3>S3 — Command Injection اتحظر، Score 13 <span class="tag r">T1190</span> <span class="tag g">Proven</span></h3>
+    <p><b>Trigger:</b> ModSecurity رد <code>403</code> على Payload فيه فواصل أوامر زي <code>;</code> أو <code>|</code> أو <code>$(...)</code>.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application · T1059 Command Interpreter</span></div><ul><li>ModSecurity/CRS في وضع On ولوجز الحظر في Splunk، ومراقبة عمليات السيرفر (Auditd) لأي Shell بيولد من عملية الويب.</li></ul><p class="think"><b>التفكير:</b> لو الـ Payload ده عدى، النتيجة تنفيذ أوامر؛ فلازم أراقب الحظر والتنفيذ مع بعض.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1190 · T1059 Command Interpreter</span></div><ul><li>لو كان نفّذ، النتيجة RCE على السيرفر — راجع <code>access.log</code> عن محاولات أبكر واتأكد إنه مفيش Web Shell اترفع.</li><li><b>Severity:</b> Medium/High كمحاولة محظورة؛ Critical فورًا لو أي محاولة سابقة نجحت.</li></ul><p class="think"><b>التفكير:</b> ده أخطر التلاتة لو نجح رغم إن Score 13 أقل من XSS؛ الخطورة بالأثر المحتمل مش بالرقم.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1190 · T1505.003 Web Shell</span></div><ul><li>الـ WAF منع التنفيذ، فالاحتواء قائم؛ لو ظهر أي نجاح سابق: اعزل الـ Host وابدأ IR كامل.</li><li><b>ما تعملش:</b> ما تكتفيش بالحظر الحالي قبل فحص المحاولات الأبكر.</li></ul><p class="think"><b>التفكير:</b> قراري مشروط بنتيجة الفحص الرجعي: نظيف = مراقبة، نجاح سابق = عزل وIR كامل.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application (السبب الجذري)</span></div><ul><li>الإصلاح الجذري المطلوب: تجنّب تمرير مدخل مستخدم لـ Shell أصلًا، أو Allowlist صارمة لقيم متوقعة.</li><li>دوّر على Persistence أو ملفات جديدة لو أي تنفيذ سابق اتأكد.</li></ul><p class="think"><b>التفكير:</b> أقفل باب تنفيذ الأوامر من الكود؛ الـ WAF لوحده مش إصلاح.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1059 Command Interpreter (مراقبة التنفيذ)</span></div><ul><li>اتأكد إن الخدمة شغالة طبيعي، وراقب عمليات السيرفر وطلبات نفس الـ URI لأي محاولة تنفيذ جديدة.</li></ul><p class="think"><b>التفكير:</b> أراقب مؤشر التنفيذ نفسه (Shell من عملية ويب) مش الحظر بس.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1190 (قياس التغطية)</span></div><ul><li>وثّق إن ده أخطر التلاتة لو كان نجح، رغم إن Score 13 أقل من XSS.</li><li>الخطورة = الأثر المحتمل × نجاح التنفيذ، مش الرقم لوحده — وظبّط التنبيه على الأساس ده.</li></ul><p class="think"><b>التفكير:</b> أعلّم نفسي والفريق إن ترتيب الخطورة بالأثر، مش بترتيب الـ Scores.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s4" data-cat="scenario notion">
+    <h3>S4 — Audit Log فاضي: 0 Bytes <span class="tag a">Logging Problem</span></h3>
+    <p><b>Trigger:</b> ملف <code>/var/log/nginx/modsec_audit.log</code> فضل <code>0 bytes</code> رغم وجود Blocks مؤكدة، بعد تجربة Serial وConcurrent وOn وRelevantOnly.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1562.002 Disable Windows Event Logging / T1070.002 Clear Linux Logs — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>التحقق الدوري إن كل مصدر لوج بيكتب وبيوصل فعلًا، وتنبيه على مصدر صامت أو ملف 0 bytes.</li><li>مصدر بديل جاهز (<code>error.log</code>) وخطة استخراج الحقول منه.</li></ul><p class="think"><b>التفكير:</b> أفترض إن أي لوج ممكن يصمت؛ فأجهّز بديل وتنبيه صمت قبل ما أحتاجه وقت حادثة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1562 Impair Defenses — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>دي مشكلة Logging، مش مشكلة حماية: الـ 403 حصل فعلًا والمصدر الشغال هو <code>/var/log/nginx/error.log</code>.</li><li>استخرجت الـ Blocks إلى <code>/home/killua/modsec_blocks.log</code>.</li><li><b>Severity:</b> Medium/High كفجوة رؤية — الحماية شغالة بس الدليل ناقص.</li></ul><p class="think"><b>التفكير:</b> أفرّق بين «الحماية فشلت» و«التسجيل فشل»؛ الخلط بينهم بيودي لإصلاح غلط وذعر غلط.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1562 Impair Defenses — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>احتوِ أثر الفجوة: ابعت <code>error.log</code> إلى Splunk عبر Universal Forwarder واستخرج Score وURI بـ <code>rex</code> بدل انتظار Audit Log صامت.</li><li><b>ما تعملش:</b> ما تعيدش تشغيل الخدمات عشوائيًا أو تمسح إعدادات قبل ما توثّق الحالة الحالية.</li></ul><p class="think"><b>التفكير:</b> أستعيد الرؤية من المصدر الشغال الأول، وبعدين أصلّح المصدر الصامت على مهل.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1070.002 Clear Linux Logs — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>عالج سبب صمت الـ Audit Log (إعدادات/صلاحيات/مسار) واختبر بحظر تجريبي إنه بيكتب فعلًا، أو اعتمد <code>error.log</code> رسميًا كمصدر.</li></ul><p class="think"><b>التفكير:</b> القضاء هنا على سبب الصمت أو اعتماد البديل بوعي، مش ترك مصدر ميت في التصميم.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1562 Impair Defenses — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>اتأكد إن أحداث الحظر بتوصل Splunk وبتظهر في البحث والتنبيهات بعد الإصلاح أو اعتماد البديل.</li></ul><p class="think"><b>التفكير:</b> الاستعادة تثبت بحدث حظر جديد ظاهر في Splunk، مش بافتراض إن الإعداد صح.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1562 Impair Defenses — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>الدرس: تحقق من مصدر اللوج نفسه، ما تفترضش إنه شغال — وغياب اللوج مش دليل غياب الهجوم.</li><li>ضيف Health Check دوري على حجم الملف وآخر حدث واصل لكل مصدر.</li></ul><p class="think"><b>التفكير:</b> أحوّل الصمت نفسه لتنبيه؛ أخطر لوج هو اللي ساكت وانت فاكره شغال.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s5" data-cat="scenario notion">
+    <h3>S5 — قفزة 403: Scan ولا هجوم موجه؟ <span class="tag r">T1190 / T1595</span></h3>
+    <p><b>Trigger:</b> زيادة مفاجئة في ردود <code>403</code> من ModSecurity.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1595 Active Scanning · T1190 Exploit Public-Facing Application</span></div><ul><li>Baseline لعدد 403 الطبيعي، وDashboard بيقسمها حسب URI وIP وUser-Agent في Splunk.</li><li>Zeek <code>conn.log</code>/<code>http.log</code> جاهز للمقارنة بنفس المصدر والوقت.</li></ul><p class="think"><b>التفكير:</b> من غير Baseline، أي قفزة هتبان هجوم؛ المقارنة بالطبيعي هي اللي بتديني حكم.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1595 Active Scanning · T1190 Exploit Public-Facing Application</span></div><ul><li>URIs متنوعة وكتيرة = Scan غالبًا؛ تركيز على URI واحد = هجوم موجه.</li><li>IP واحد = مهاجم واحد؛ IPs كتيرة = نشاط موزع — وقارن مع Zeek <code>conn.log</code> لنفس المصدر والوقت.</li><li><b>Severity:</b> Low/Medium لو Scan عام محظور؛ High لو تركيز موجه أو أي طلب عدى.</li></ul><p class="think"><b>التفكير:</b> النمط هو الحكم: تنوع الـ URIs والمصادر بيفرّق الاستطلاع من الهجوم الموجه.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1595 Active Scanning · T1190 Exploit Public-Facing Application</span></div><ul><li>لو موجه: احظر الـ IP واعمل Rate Limit؛ لو Scan عام: راقب ووثّق قبل الحظر العشوائي.</li><li><b>ما تعملش:</b> ما تحظرش نطاقات واسعة على Scan عام فتقطع مستخدمين شرعيين.</li></ul><p class="think"><b>التفكير:</b> الاحتواء على قد النية المثبتة: موجه يتحظر، واستطلاع عام يتراقب ويتوثق.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1190 Exploit Public-Facing Application (السبب الجذري)</span></div><ul><li>لو التركيز على URI بعينه: رقّع الثغرة أو أغلق المسار المكشوف اللي بيستهدفه، ودوّر على أي نجاح سابق.</li></ul><p class="think"><b>التفكير:</b> الحظر بيوقف المصدر ده؛ إغلاق المسار المستهدف بيوقف اللي بعده.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1595 Active Scanning (مراقبة النمط)</span></div><ul><li>اتأكد إن الترافيك الشرعي مش بيتحظر، وراقب نمط 403 بعد الحظر أو الترقيع.</li></ul><p class="think"><b>التفكير:</b> أتحقق إن علاجي ما عملش ضرر جانبي على مستخدمين حقيقيين.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1595 Active Scanning (قياس التغطية)</span></div><ul><li>سجّل نمط الـ URIs وعدد المصادر ونتيجة مقارنة Zeek، وظبّط عتبة تنبيه قفزة 403.</li></ul><p class="think"><b>التفكير:</b> أوثّق النمط عشان القفزة الجاية تتقارن بسابقة معروفة مش بانطباع.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s6" data-cat="scenario notion">
+    <h3>S6 — Brute Force على DC01 بـ Event 4625 <span class="tag r">T1110.001</span> <span class="tag a">Planned Test</span></h3>
+    <p><b>الحالة بصراحة:</b> اختبار مخطط ولم يُنفذ بعد؛ DC01 مطفي حاليًا ومفيش AD Logs واصلة. المراحل دي خطة الرد عند تنفيذ الاختبار أو حدوثه فعليًا.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1110.001 Password Guessing</span></div><ul><li>DC01 شغال وUF بيبعت WinEventLog Security (4625/4624) إلى Splunk، مع حساب اختبار وعتبة تنبيه متفق عليها.</li><li>صلاحية حظر IP وقفل حساب مؤقتًا جاهزة قبل الاختبار.</li></ul><p class="think"><b>التفكير:</b> أجهّز الرؤية والعتبة قبل الاختبار، وإلا مش هعرف أقيس نجاح الكشف أصلًا.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1110.001 Password Guessing · T1078 Valid Accounts</span></div><ul><li>عدّ 4625 لكل <code>src_ip</code>؛ أكتر من 10 في 5 دقائق = Brute Force.</li><li>دور على 4624 بعدها: لو موجود، المحاولة نجحت.</li><li><b>Severity:</b> Medium للمحاولات؛ High لو نجاح على حساب دومين.</li></ul><p class="think"><b>التفكير:</b> أحكم بالعتبة وبوجود نجاح، مش بانطباع إن المحاولات كتيرة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1110.001 Password Guessing · T1078 Valid Accounts</span></div><ul><li>احظر الـ IP واقفل الحساب مؤقتًا، ولو فيه نجاح ألغِ الجلسة وراجع نشاطها.</li></ul><p class="think"><b>التفكير:</b> أوقف التخمين وأقفل الحساب المستهدف مؤقتًا قبل ما محاولة تنجح.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1078 Valid Accounts · T1547 Persistence</span></div><ul><li>غيّر كلمات السر الضعيفة وراجع الجلسة الناجحة إن وجدت، وشيل أي Persistence اتزرع.</li></ul><p class="think"><b>التفكير:</b> القضاء على كلمة السر الضعيفة وأي أثر للجلسة، مش الحظر وحده.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1078 Valid Accounts (مراقبة إعادة الدخول)</span></div><ul><li>رجّع الحساب بكلمة سر قوية وراقب 4625/4624 على DC01 بعد الاختبار أو الحادثة.</li></ul><p class="think"><b>التفكير:</b> أرجّع الحساب للخدمة ببيانات جديدة ومراقبة، وأقارن بالعتبة اللي اختبرتها.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1110.001 Password Guessing (قياس التغطية)</span></div><ul><li>ما تدّعيش نتيجة اختبار لسه ما اتعملش؛ وثّق تصميم الاختبار، وبعد تنفيذه وثّق العتبة والنتيجة وظبّط القاعدة.</li></ul><p class="think"><b>التفكير:</b> الصدق في حالة الاختبار جزء من المصداقية؛ المخطط ما يتقالش كأنه منفذ.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s7" data-cat="scenario notion">
+    <h3>S7 — Sysmon Logs وقفت عن الوصول <span class="tag a">Visibility</span></h3>
+    <p><b>Trigger:</b> مفيش أحداث Sysmon جديدة في Splunk.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1562.001 Disable or Modify Tools — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>تنبيه Last-Seen لكل Host/Sourcetype عشان صمت أي مصدر يبان فورًا.</li><li>مراقبة خدمتي Sysmon وUniversal Forwarder وحالتهما.</li></ul><p class="think"><b>التفكير:</b> أجهّز كشف الصمت نفسه؛ مصدر بيقف من غير تنبيه يعني عمى صامت.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1562.001 Disable or Modify Tools — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>اتأكد إن Universal Forwarder شغال بـ <code>splunk status</code> وإن خدمة Sysmon نفسها شغالة.</li><li>النطاق جهاز واحد ولا الكل؟ راجع <code>splunkd.log</code>.</li><li><b>Severity:</b> High كمشكلة رؤية — من غير Telemetry مفيش Detection.</li></ul><p class="think"><b>التفكير:</b> أحدد النطاق الأول (جهاز ولا الكل) عشان أعرف العطل في المصدر ولا في خط النقل.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1562 Impair Defenses — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>دي مشكلة رؤية عالية الأولوية: عامل الجهاز كأنه في نقطة عمياء لحد ما الرؤية ترجع، واحفظ اللوجز المحلية من الضياع.</li><li><b>ما تعملش:</b> ما تفترضش إن غياب الأحداث معناه غياب الهجوم.</li></ul><p class="think"><b>التفكير:</b> الاحتواء هنا احتواء عمى: أقلل الاعتماد على جهاز مش شايفه وأحفظ أدلته المحلية.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1562.001 Disable or Modify Tools — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>أعد تشغيل UF/Sysmon وراجع الإعدادات وعالج سبب التوقف الجذري.</li></ul><p class="think"><b>التفكير:</b> أصلّح سبب التوقف مش بس أعيد التشغيل، وإلا هيقف تاني وقت حادثة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1562 Impair Defenses — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>اتأكد إن أحداث Sysmon جديدة بتوصل Splunk، وقيّم الفجوة الزمنية وهل فيه Backfill ممكن من اللوجز المحلية.</li></ul><p class="think"><b>التفكير:</b> الاستعادة بحدث جديد ظاهر، مع حساب ما ضاع في الفجوة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1562 Impair Defenses — خطر مرتبط، غير ملحوظ هنا</span></div><ul><li>وثّق مدة الانقطاع والفجوة الزمنية في الأدلة، وضيف تنبيه Last-Seen دائم.</li></ul><p class="think"><b>التفكير:</b> أوثّق الفجوة عشان أي تحقيق بعد كده يعرف حدود الأدلة المتاحة.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s8" data-cat="scenario notion">
+    <h3>S8 — الديسك امتلأ: 18G إلى 58G <span class="tag a">Sensor Health</span></h3>
+    <p><b>Trigger:</b> الديسك امتلأ والـ Indexer وقف.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1499 Endpoint Denial of Service — خطر تشغيلي مرتبط، غير ملحوظ كهجوم هنا</span></div><ul><li>مراقبة مساحة الديسك بعتبات تنبيه قبل الامتلاء، وRetention Policy لحجم اللوجز ومدة الاحتفاظ.</li></ul><p class="think"><b>التفكير:</b> الـ SIEM اللي بيقف من الديسك بيعميني وقت الحادثة؛ السعة جزء من التحضير مش رفاهية.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1499 Endpoint Denial of Service — خطر تشغيلي مرتبط، غير ملحوظ كهجوم هنا</span></div><ul><li>اتأكد بـ <code>df -h</code>؛ LVM كان <code>18G</code> واتوسع إلى <code>58G</code> مع <code>39G</code> فاضية.</li><li><b>Severity:</b> High تشغيليًا لأن الـ Indexer وقف والرؤية اتقطعت.</li></ul><p class="think"><b>التفكير:</b> أتحقق بالقياس وأحدد أثره على الرؤية، مش أتعامل معاه كمشكلة IT عادية.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1499 Endpoint Denial of Service — خطر تشغيلي مرتبط، غير ملحوظ كهجوم هنا</span></div><ul><li>احذف لوجز قديمة مؤقتًا لاستعادة الخدمة، بعد أرشفة أي أدلة لازمة لو متاح.</li><li><b>ما تعملش:</b> ما تمسحش لوجز حديثة ممكن تكون دليل حادثة جارية من غير مراجعة.</li></ul><p class="think"><b>التفكير:</b> أستعيد الخدمة بسرعة بس من غير ما أدمر أدلة ممكن أحتاجها.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1499 Endpoint Denial of Service — خطر تشغيلي مرتبط، غير ملحوظ كهجوم هنا</span></div><ul><li>وسّع LVM وحط Retention Policy تعالج سبب الامتلاء الجذري.</li></ul><p class="think"><b>التفكير:</b> الحذف المؤقت مسكّن؛ التوسعة والاحتفاظ المنضبط هما العلاج.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1499 Endpoint Denial of Service — خطر تشغيلي مرتبط، غير ملحوظ كهجوم هنا</span></div><ul><li>اتأكد إن الـ Indexer رجع بيستقبل وبيفهرس وإن البحث شغال على بيانات جديدة.</li></ul><p class="think"><b>التفكير:</b> الاستعادة ببيانات جديدة قابلة للبحث، مش بمساحة فاضية بس.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1499 Endpoint Denial of Service — خطر تشغيلي مرتبط، غير ملحوظ كهجوم هنا</span></div><ul><li>الدرس: راقب الديسك قبل ما يمتلئ ويوقف الـ SIEM، وضيف تنبيهات سعة بعتبات مبكرة.</li></ul><p class="think"><b>التفكير:</b> أحوّل العطل لتنبيه مبكر؛ الامتلاء المفاجئ كان قابل للتنبؤ.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s9" data-cat="scenario notion">
+    <h3>S9 — Zeek Beaconing <span class="tag r">T1071.001</span> <span class="tag a">Needs Verification</span></h3>
+    <p><b>Trigger:</b> اتصال دوري منتظم ظاهر في Zeek <code>conn.log</code>. Zeek منشور، لكن السيناريو محتاج تحقق.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1071.001 Web Protocols · T1573 Encrypted Channel</span></div><ul><li>Zeek <code>conn.log</code>/<code>dns.log</code>/<code>ssl.log</code> واصلة Splunk، مع Baseline لخدمات التحديث الدورية الشرعية.</li><li>JA3 وبيانات الشهادات متاحة للمقارنة (Z-05 وZ-04 في فصل 14).</li></ul><p class="think"><b>التفكير:</b> الانتظام وحده مش إدانة؛ لازم Baseline شرعي أقارن بيه قبل ما أتهم اتصال.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1071.001 Web Protocols · T1573 Encrypted Channel</span></div><ul><li>فاصل ثابت زي كل 60 ثانية = Beaconing محتمل؛ قارن JA3 والشهادة عبر Z-05 وZ-04 في فصل 14.</li><li>فرّق بين C2 وبين تحديثات شرعية دورية، وحدد الجهاز والعملية والوجهة وحجم البيانات.</li><li><b>Severity:</b> Medium للاشتباه؛ High لو وجهة مجهولة وعملية شاذة وحجم بيانات متغير.</li></ul><p class="think"><b>التفكير:</b> أجمع الانتظام مع هوية الوجهة والعملية؛ تحديث شرعي منتظم شكله زي Beaconing من بعيد.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1071.001 Web Protocols (C2)</span></div><ul><li>لو تأكد: اعزل الجهاز واحظر وجهة C2.</li><li><b>ما تعملش:</b> ما تحظرش خدمة تحديث شرعية قبل تحديد هوية الوجهة والعملية.</li></ul><p class="think"><b>التفكير:</b> الاحتواء بعد التأكيد، عشان ما أعطلش خدمة شرعية وأنا فاكرها C2.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1547 Persistence · T1071.001 Web Protocols</span></div><ul><li>شيل المالوير والـ Persistence اللي بيولّد الـ Beacon، وعالج نقطة دخوله، ودوّر على نفس الوجهة/JA3 في أجهزة تانية.</li></ul><p class="think"><b>التفكير:</b> حظر الوجهة بيقطع القناة؛ إزالة المصدر والـ Persistence بتمنع قناة جديدة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1071.001 Web Protocols (مراقبة عودة الـ Beacon)</span></div><ul><li>رجّع الجهاز بعد التنظيف وراقب <code>conn.log</code> لنفس الفاصل والوجهة لأي عودة.</li></ul><p class="think"><b>التفكير:</b> أراقب نفس النمط الزمني اللي فضحه؛ غيابه دليل الاستعادة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1071.001 Web Protocols (قياس التغطية)</span></div><ul><li>وثّق الفاصل والوجهة وJA3 والشهادة وحجم البيانات، وظبّط كشف Beaconing يتحمل Jitter بسيط.</li></ul><p class="think"><b>التفكير:</b> أوثّق بصمة النمط عشان الكشف الجاي يبقى أسرع وأدق.</p></li>
+    </ol>
+  </article>
+
+  <article class="scenario searchable" id="s10" data-cat="scenario notion">
+    <h3>S10 — MISP IOC Hit <span class="tag r">Threat Intel</span> <span class="tag a">Future</span></h3>
+    <p><b>الحالة بصراحة:</b> MISP غير منشور بعد؛ ده سيناريو مستقبلي، والمراحل خطة الرد عند نشره.</p>
+    <ol class="picerl">
+      <li class="pphase"><div class="phead"><span class="pletter">P</span><h4>Preparation — التحضير — قبل الحادثة</h4><span class="tag t">MITRE: T1071 Application Layer Protocol / T1105 Ingress Tool Transfer — حسب نوع الـ IOC</span></div><ul><li>عند النشر: MISP بمصادر IOC موثوقة مع Confidence وتاريخ انتهاء، وربطه بـ Splunk وRetention كافية للـ Retro-Hunt.</li></ul><p class="think"><b>التفكير:</b> قيمة الـ IOC في حداثته وثقته؛ مؤشر قديم من غير انتهاء هيعمل False Positives.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">I</span><h4>Identification — التحديد والتحقق</h4><span class="tag t">MITRE: T1071 Application Layer Protocol / T1105 Ingress Tool Transfer — حسب نوع الـ IOC</span></div><ul><li>اتأكد إن IOC لسه نشط ومش False Positive، وكام جهاز اتأثر ومن إمتى.</li><li>اعمل Retro-Hunt في اللوجز القديمة عن نفس المؤشر.</li><li><b>Severity:</b> حسب نوع الـ IOC وعدد الأجهزة وحداثة النشاط.</li></ul><p class="think"><b>التفكير:</b> Hit في Threat Intel بداية تحقيق مش حكم نهائي؛ أتحقق من النشاط والنطاق الأول.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">C</span><h4>Containment — الاحتواء</h4><span class="tag t">MITRE: T1071 Application Layer Protocol (C2) / T1105 Ingress Tool Transfer</span></div><ul><li>احظر IOC واعزل الأجهزة المتأثرة المؤكدة.</li></ul><p class="think"><b>التفكير:</b> أقطع المؤشر الخبيث وأعزل المتأثر فعليًا، مش كل جهاز لمس المؤشر صدفة.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">E</span><h4>Eradication — القضاء على السبب</h4><span class="tag t">MITRE: T1547 Persistence · T1078 Valid Accounts</span></div><ul><li>شيل المالوير والـ Persistence وعالج نقطة الدخول وبيانات الاعتماد المتأثرة على الأجهزة المؤكدة.</li></ul><p class="think"><b>التفكير:</b> حظر المؤشر بيوقف عنوان؛ القضاء على المصدر بيوقف المهاجم.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">R</span><h4>Recovery — الاستعادة والمراقبة</h4><span class="tag t">MITRE: T1071 Application Layer Protocol (مراقبة إعادة الظهور)</span></div><ul><li>رجّع الأجهزة النظيفة وراقب ظهور نفس الـ IOC أو مؤشرات مرتبطة بيه.</li></ul><p class="think"><b>التفكير:</b> أراقب عودة المؤشر وأقاربه، لأن المهاجم بيبدّل العناوين.</p></li>
+      <li class="pphase"><div class="phead"><span class="pletter">L</span><h4>Lessons Learned — الدروس المستفادة</h4><span class="tag t">MITRE: T1071 / T1105 — حسب نوع الـ IOC (قياس التغطية)</span></div><ul><li>سجّل Sighting في MISP لما يتنشر، ووثّق Timeline والنطاق.</li><li>ما تقدمش MISP كأداة شغالة في لابك الحالي.</li></ul><p class="think"><b>التفكير:</b> أوثّق المشاهدة لمشاركة القيمة، وأفضل صريح إن الأداة مستقبلية لحد ما تتنشر.</p></li>
+    </ol>
+  </article>
+  <div class="say en" dir="ltr"><b>Say it:</b> "For every scenario I follow NIST SP 800-61 through PICERL: preparation, identification, containment, eradication, recovery, and lessons learned — and I can explain the thinking and the MITRE technique behind each phase."</div>
+</section>
+
+<!-- 13 -->
+<section class="ch" id="notion-qa" data-cat="engineer analyst notion">
+  <h2><span class="num">13</span>أسئلة Notion Q1–Q20 — إجابة إنجليزية وملحوظة مصرية</h2>
+  <span class="src">المصدر: from his Notion prep — صفحة 08</span>
+  <p class="lead">كل سؤال له إجابة نموذجية بالإنجليزية تتقال كما هي، وملحوظة مصرية تقولك إيه اللي تركز عليه وإيه اللي ما تدّعيهوش.</p>
+
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q1</span>عرّف بلابك في جملة واحدة</summary><div class="body"><p class="en" dir="ltr">"I built two separate home labs: Lab A is a Splunk SIEM with Active Directory and Sysmon, and Lab B is nginx with ModSecurity. I also deployed Zeek for network monitoring feeding into Splunk."</p><p><b>ملحوظة:</b> ابدأ بالصورة الكبيرة وما تخلطش اللابين. DC01 مطفي حاليًا، فلو سأل عن AD Logs قول التصميم والحالة بصراحة.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q2</span>اشرح SIEM Flow من الجمع للتنبيه</summary><div class="body"><p class="en" dir="ltr">"Collection, Parsing, Normalization, Aggregation, Enrichment, Indexing, Correlation, Alerting, Retention."</p><p><b>ملحوظة:</b> اربط كل مرحلة بحاجة عملتها؛ Universal Forwarder مثلًا مسؤول عن Collection.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q3</span>Universal Forwarder ولا Heavy Forwarder؟</summary><div class="body"><p class="en" dir="ltr">"The Universal Forwarder is lightweight and just forwards data. The Heavy Forwarder can parse and filter before forwarding, but uses more resources."</p><p><b>ملحوظة:</b> انت بتستخدم UF.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q4</span>Index وSourcetype وSource وHost</summary><div class="body"><p class="en" dir="ltr">"Index is where data is stored, sourcetype is the data format, source is the file or input, host is the machine it came from."</p><p><b>ملحوظة:</b> ادّي مثال من لابك لو طلب تفاصيل.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q5</span>إيه Sysmon وإعدادك له؟</summary><div class="body"><p class="en" dir="ltr">"Sysmon logs detailed endpoint activity — process creation, network connections, registry changes. I use v15.22 with Olaf Hartong's modular Balanced config."</p><p><b>ملحوظة:</b> اذكر الإصدار والإعداد بدقة.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q6</span>Windows Logs بتوصل Splunk إزاي؟</summary><div class="body"><p class="en" dir="ltr">"The UF on DC01 forwards WinEventLog Security and System to the indexer on 192.168.1.4:9997."</p><p><b>ملحوظة:</b> DC01 مطفي حاليًا ومفيش AD Logs واصلة؛ اشرح التصميم واعترف بالحالة.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q7</span>Linux Logs بتوصل Splunk إزاي؟</summary><div class="body"><p class="en" dir="ltr">"The UF monitors /var/log/syslog and /var/log/auth.log, and nginx error and access logs from ubntu are also forwarded to Splunk."</p><p><b>ملحوظة:</b> ubntu حاليًا <code>192.168.1.6</code>؛ عنوان <code>192.168.1.9</code> كان قبل الـ Restart.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q8</span>ادّي مثال SPL لكشف Brute Force</summary><div class="body"><pre><code>index=wineventlog EventCode=4625
+| stats count by src_ip
+| where count &gt; 10</code></pre><p><b>ملحوظة:</b> ده Draft ومحتاج Tuning على بيانات حقيقية؛ ما تقدموش كقاعدة إنتاج مضبوطة.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q9</span>Brute Force ولا Password Spraying؟</summary><div class="body"><p class="en" dir="ltr">"Brute force is many passwords against one account. Spraying is one password against many accounts, to avoid lockouts."</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q10</span>WAF ولا Network Firewall؟</summary><div class="body"><p class="en" dir="ltr">"A network firewall filters by IP and port. A WAF inspects HTTP content — it understands SQLi, XSS, and CRS rules."</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q11</span>احكي هجوم حقيقي اتحظر عندك</summary><div class="body"><p class="en" dir="ltr">"ModSecurity blocked SQLi with score 8, XSS with score 23, and command injection with score 13 — all HTTP 403, rule 949110."</p><p><b>ملحوظة:</b> دي أقوى قصة عندك لأنها بأرقام حقيقية، حوالين 03:37–03:38 و12:22 EET.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q12</span>إيه قصة Audit Log الفاضي؟</summary><div class="body"><p class="en" dir="ltr">"The audit log stayed 0 bytes in Serial and Concurrent. I found the blocks in error.log instead and extracted them — the lesson is to verify your logging source, not assume it works."</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q13</span>True Positive ولا False Positive؟</summary><div class="body"><p class="en" dir="ltr">"A true positive is a real attack. A false positive is benign activity matching a rule. I validate by checking the raw log and correlating with a second source."</p><p><b>قاعدة Triage:</b> مصدر واحد = Hunt؛ مصدران = Incident.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q14</span>Phishing Triage في خمس خطوات</summary><div class="body"><p class="en" dir="ltr">"Validate the email, check who clicked, reset passwords for clickers, block the sender and URL, and document."</p><p><b>ملحوظة:</b> امشِ على خطوات Triage الخمسة من فصل 15.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q15</span>Persistence عبر Scheduled Tasks وEvent 4698</summary><div class="body"><p class="en" dir="ltr">"Scheduled tasks are a persistence technique. I hunt with EventCode 4698 and correlate with the process that created it."</p><p><b>ملحوظة:</b> 4698 + Sysmon 1 بيدوك القصة كاملة: المهمة ومين عملها.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q16</span>Kerberoasting وEvent 4769 بقيمة 0x17</summary><div class="body"><p class="en" dir="ltr">"Kerberoasting is requesting service tickets with RC4 encryption — Event 4769 with ticket encryption type 0x17. I also check Zeek kerberos.log for rc4-hmac."</p><p><b>ملحوظة:</b> اربط Windows Telemetry بـ Zeek.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q17</span>Zeek عندك منشور ولا مجرد خطة؟</summary><div class="body"><p class="en" dir="ltr">"I deployed Zeek from OBS to /opt/zeek, enabled JSON logs, and forward to Splunk on 192.168.1.4:9997 in index=zeek. I use conn.log and notice.log — including Scan::Address_Scan and SSH::Password_Guessing."</p><p><b>ملحوظة:</b> قول Deployed بوضوح، واعترف إن Detections Z-01 إلى Z-12 لسه محتاجة تحقق ضد <code>notice.log</code>.</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q18</span>MISP عندك منشور؟</summary><div class="body"><p class="en" dir="ltr">"MISP is not deployed yet — it is a planned future Threat Intelligence addition. I compared the options and MISP is my first choice because it closes the loop with Zeek via intel.dat and with Splunk via misp42splunk."</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q19</span>درس امتلاء الديسك</summary><div class="body"><p class="en" dir="ltr">"The disk filled up and Splunk stopped. I expanded LVM from 18G to 58G. The lesson: monitor disk before the indexer stops, and set retention."</p></div></details>
+  <details class="qa searchable" data-cat="engineer analyst notion"><summary><span class="qnum">Q20</span>لو ما تعرفش الإجابة؟</summary><div class="body"><p class="en" dir="ltr">"I haven't faced this in production, but in my lab I…"</p><p><b>ملحوظة:</b> ما تخترعش إجابة. الصدق مع منهجية واضحة أقوى من ادعاء خبرة مش موجودة.</p></div></details>
+
+  <h3>ملحق Threat Intelligence — مستقبلي فقط</h3>
+  <div class="grid2">
+    <div class="card searchable" data-cat="engineer analyst notion"><h4>MISP — الاختيار الأول مستقبلًا</h4><p>Warning Lists وSightings وFeeds وAPI. يربط Zeek عبر <code>intel.dat</code> وSplunk عبر <code>misp42splunk</code>. غير منشور بعد.</p></div>
+    <div class="card searchable" data-cat="engineer analyst notion"><h4>OpenCTI</h4><p>تقيل على اللاب لأنه محتاج Elasticsearch وRedis وRabbitMQ.</p></div>
+    <div class="card searchable" data-cat="engineer analyst notion"><h4>AlienVault OTX وAbuse.ch</h4><p>Feeds تدخل جوه MISP؛ Abuse.ch يشمل ThreatFox وURLhaus وFeodo.</p></div>
+    <div class="card searchable" data-cat="engineer analyst notion"><h4>VirusTotal وGreyNoise</h4><p>Manual Enrichment فقط، مش بديل منصة Threat Intelligence.</p></div>
+  </div>
+</section>
+<!-- 14 -->
+<section class="ch" id="detection-library" data-cat="engineer detection notion">
+  <h2><span class="num">14</span>مكتبة Detection — 32 فكرة قابلة للبناء والاختبار</h2>
+  <span class="src">المصدر: from his Notion prep — صفحة 04</span>
+  <p class="lead">كل صياغات SPL في المكتبة <span class="status draft">DRAFT / UNTESTED</span> ما لم تُوسم صراحة <span class="status proven">PROVEN</span> في قسم النتائج الحية أسفل الفصل. أسماء الـ Indexes والحقول محتاجة مطابقة مع بيئتك قبل الجدولة. قاعدة Triage: <b>مصدر واحد = Hunt؛ مصدران = Incident؛ ثلاثة = Escalate</b>.</p>
+
+  <h3>الأفكار الأصلية 1–20</h3>
+  <div class="grid2">
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>1 — SQLi عبر CRS 949110 <span class="tag r">High · T1190</span></h4><p><b>المصدر:</b> ModSecurity في nginx <code>error.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=* sourcetype=nginx:error "949110"
+| rex "score (?&lt;score&gt;\d+).*?uri (?&lt;uri&gt;\S+)"
+| stats count max(score) AS max_score BY src_ip uri</code></pre><p class="fp"><b>FP:</b> اختبارات لاب أو Scanner مصرّح به.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>2 — XSS محظور <span class="tag r">High · T1190</span></h4><p><b>المصدر:</b> ModSecurity <code>error.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=* sourcetype=nginx:error "949110" ("XSS" OR "&lt;script")
+| stats count BY src_ip uri</code></pre><p class="fp"><b>FP:</b> محتوى شرعي فيه وسوم أو اختبار أمني معروف.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>3 — Command Injection <span class="tag r">High · T1190</span></h4><p><b>المصدر:</b> ModSecurity <code>error.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=* sourcetype=nginx:error "949110"
+("command injection" OR "$(" OR "|whoami" OR ";id")
+| stats count BY src_ip uri</code></pre><p class="fp"><b>FP:</b> أوامر إدارة شرعية أو Payload اختبار.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>4 — WAF Anomaly Spike <span class="tag a">Medium · T1190</span></h4><p><b>المصدر:</b> ردود 403 في nginx logs. <span class="status draft">DRAFT</span></p><pre><code>index=* sourcetype=nginx:access status=403
+| bin _time span=5m
+| stats count BY _time src_ip
+| where count &gt; 50</code></pre><p class="fp"><b>FP:</b> Scanner داخلي أو إعداد WAF جديد صارم.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>5 — Web Shell POST <span class="tag r">High · T1505.003</span></h4><p><b>المصدر:</b> nginx <code>access.log</code> + Zeek <code>http.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=* (sourcetype=nginx:access OR sourcetype=zeek:json)
+method=POST uri IN ("*.php","*.asp","*.aspx","*.jsp")
+| stats count dc(uri) AS uris BY src_ip dest_ip</code></pre><p class="fp"><b>FP:</b> رفع ملفات أو Admin Panel شرعي.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>6 — C2 Beaconing <span class="tag r">High · T1071.001</span></h4><p><b>المصدر:</b> Zeek <code>conn.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json conn
+| bin _time span=1m
+| stats count BY src_ip dest_ip dest_port _time
+| stats dc(_time) AS active_minutes BY src_ip dest_ip dest_port
+| where active_minutes &gt; 30</code></pre><p class="fp"><b>FP:</b> تحديثات أو Telemetry دورية شرعية.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>7 — DNS Tunnelling <span class="tag r">High · T1071.004</span></h4><p><b>المصدر:</b> Zeek <code>dns.log</code> + Sysmon 22. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json dns
+| eval qlen=len(query)
+| stats count avg(qlen) AS avg_len dc(query) AS subdomains BY src_ip domain
+| where avg_len &gt; 50 AND subdomains &gt; 50</code></pre><p class="fp"><b>FP:</b> CDN أو خدمات DNS شرعية بأسماء طويلة.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>8 — DGA / NXDOMAIN Burst <span class="tag a">Medium · T1568.002</span></h4><p><b>المصدر:</b> Zeek <code>dns.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json dns rcode_name=NXDOMAIN
+| stats count dc(query) AS domains BY src_ip
+| where count &gt; 50</code></pre><p class="fp"><b>FP:</b> تطبيق مكسور أو DNS داخلي مضبوط غلط.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>9 — Long Connection <span class="tag a">Medium · T1071 / T1041</span></h4><p><b>المصدر:</b> Zeek <code>conn.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json conn duration&gt;3600
+| table _time src_ip dest_ip dest_port duration orig_bytes resp_bytes</code></pre><p class="fp"><b>FP:</b> VPN أو Backup أو Streaming طويل.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>10 — Rare JA3/JA4 <span class="tag a">Medium · T1071.001</span></h4><p><b>المصدر:</b> Zeek <code>ssl.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json ssl
+| stats count dc(src_ip) AS hosts BY ja3 ja4 server_name
+| where count &lt; 3</code></pre><p class="fp"><b>FP:</b> تطبيق نادر أو أداة إدارة جديدة.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>11 — Self-Signed / Invalid Cert <span class="tag a">Medium · T1071.001</span></h4><p><b>المصدر:</b> Zeek <code>ssl.log</code> + <code>x509.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json
+(ssl validation_status!="ok" OR x509 self_signed=true)
+| stats count BY src_ip dest_ip server_name validation_status</code></pre><p class="fp"><b>FP:</b> خدمات داخلية بشهادات ذاتية معروفة.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>12 — Port Scan <span class="tag a">Medium · T1595</span></h4><p><b>المصدر:</b> Zeek <code>conn.log</code> + Notice <code>Scan::Address_Scan</code>. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json conn
+| stats dc(dest_port) AS ports dc(dest_ip) AS hosts BY src_ip
+| where ports &gt; 20 OR hosts &gt; 20</code></pre><p class="fp"><b>FP:</b> Vulnerability Scanner أو Asset Discovery مصرّح به.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>13 — SMB Lateral Movement / BZAR <span class="tag r">High · T1021.002</span></h4><p><b>المصدر:</b> Zeek <code>smb.log</code> وحزم BZAR. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json smb
+| stats count dc(dest_ip) AS targets BY src_ip user
+| where targets &gt; 5</code></pre><p class="fp"><b>FP:</b> إدارة ملفات أو Backup عبر SMB.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>14 — SSH Brute Force <span class="tag a">Medium · T1110.001</span></h4><p><b>المصدر:</b> Linux <code>auth.log</code> + Zeek <code>ssh.log</code>. <span class="status draft">DRAFT</span></p><pre><code>index=* ("Failed password" OR sourcetype=zeek:json ssh auth_success=false)
+| stats count dc(user) AS users BY src_ip dest_ip
+| where count &gt; 10</code></pre><p class="fp"><b>FP:</b> مستخدم ناسي كلمة السر أو Automation بمفتاح قديم.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>15 — Malicious File Hash <span class="tag r">High · T1105</span></h4><p><b>المصدر:</b> Zeek <code>files.log</code> وحقل SHA-256. <span class="status draft">DRAFT</span></p><pre><code>index=zeek sourcetype=zeek:json files sha256=*
+| lookup known_bad_hashes sha256 OUTPUT verdict
+| where verdict="malicious"</code></pre><p class="fp"><b>FP:</b> Hash قديم أعيد تصنيفه أو Lookup غير محدث.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>16 — Windows/Linux Password Attack <span class="tag r">High · T1110.001 / T1110.003</span></h4><p><b>المصدر:</b> Windows 4625 وLinux auth. <span class="status draft">DRAFT</span></p><pre><code>index=wineventlog EventCode=4625
+| stats count dc(user) AS users BY src_ip
+| where count &gt; 10</code></pre><p class="fp"><b>FP:</b> خدمة ببيانات اعتماد قديمة؛ Spraying يظهر بعدد مستخدمين كبير ومحاولات قليلة لكل واحد.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>17 — Logon After Brute Force <span class="tag r">Critical · T1078</span></h4><p><b>المصدر:</b> 4625 ثم 4624 لنفس المصدر/الحساب. <span class="status draft">DRAFT</span></p><pre><code>index=wineventlog EventCode IN (4624,4625)
+| transaction src_ip user maxspan=10m
+| search EventCode=4624
+| table _time src_ip user eventcount</code></pre><p class="fp"><b>FP:</b> مستخدم أخطأ ثم تذكر كلمة السر؛ راجع المصدر والوقت.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>18 — LOLBin / PowerShell -enc <span class="tag r">High · T1059.001</span></h4><p><b>المصدر:</b> Sysmon 1 + 3. <span class="status draft">DRAFT</span></p><pre><code>index=* sourcetype=sysmon EventCode=1
+(Image="*powershell.exe" OR Image="*certutil.exe" OR Image="*mshta.exe")
+(CommandLine="*-enc*" OR CommandLine="*DownloadString*" OR CommandLine="*urlcache*")
+| table _time host user ParentImage Image CommandLine</code></pre><p class="fp"><b>FP:</b> سكربتات إدارة شرعية؛ قارن Parent والوجهة.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>19 — New Privileged User <span class="tag r">High · T1136 / T1078.002</span></h4><p><b>المصدر:</b> Windows 4720 و4732 و4756 و4672. <span class="status draft">DRAFT</span></p><pre><code>index=wineventlog EventCode IN (4720,4732,4756,4672)
+| stats values(EventCode) AS events BY user src_ip host
+| where mvcount(events) &gt; 1</code></pre><p class="fp"><b>FP:</b> Onboarding أو تغيير إداري معتمد خارج Change Window.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>20 — MISP IOC Hit + Retro-Hunt <span class="tag a">Future · Threat Intel</span></h4><p><b>المصدر:</b> MISP مستقبلًا. <span class="status future">NOT DEPLOYED</span></p><pre><code>index=* [| inputlookup misp_iocs | fields indicator]
+| stats count earliest(_time) AS first_seen BY indicator host</code></pre><p class="fp"><b>FP:</b> IOC منتهي أو بنية تحتية أعيد استخدامها شرعيًا.</p></div>
+  </div>
+  <h3>Zeek Use Cases Z-01 إلى Z-12</h3>
+  <p>Zeek منشور، لكن الحالات دي محتاجة تحقق ضد <code>notice.log</code> واللوجز الفعلية قبل اعتبارها Detections مثبتة. كل SPL هنا <span class="status draft">DRAFT / UNTESTED</span>.</p>
+  <div class="grid2">
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-01 — HTTP SQL Injection Notice <span class="tag r">High · T1190</span></h4><p><b>Notice:</b> <code>HTTP::SQL_Injection_Attacker</code> من <code>protocols/http/detect-sql-injection</code>.</p><pre><code>index=zeek sourcetype=zeek:json notice note="HTTP::SQL_Injection_Attacker"
+| stats count BY src_ip dest_ip uri</code></pre><p class="fp"><b>TP/FP:</b> Payload SQL واضح مقابل بحث شرعي فيه كلمات SQL.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-02 — SSH Password Guessing <span class="tag a">Medium · T1110.001</span></h4><p><b>Notice:</b> <code>SSH::Password_Guessing</code>.</p><pre><code>index=zeek sourcetype=zeek:json notice note="SSH::Password_Guessing"
+| stats count BY src_ip dest_ip</code></pre><p class="fp"><b>TP/FP:</b> محاولات كثيرة مقابل Automation بمفتاح/كلمة سر قديمة.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-03 — FTP Bruteforcing <span class="tag a">Medium · T1110.001</span></h4><p><b>Log/Script:</b> <code>ftp.log</code> وFTP detect-bruteforcing عند تفعيله.</p><pre><code>index=zeek sourcetype=zeek:json ftp reply_code=530
+| stats count dc(user) AS users BY src_ip dest_ip
+| where count &gt; 10</code></pre><p class="fp"><b>TP/FP:</b> تخمين كلمات سر مقابل عميل FTP بإعداد قديم.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-04 — Invalid Server Certificate <span class="tag a">Medium · T1071.001</span></h4><p><b>Notice:</b> <code>SSL::Invalid_Server_Cert</code>.</p><pre><code>index=zeek sourcetype=zeek:json notice note="SSL::Invalid_Server_Cert"
+| stats count BY src_ip dest_ip server_name</code></pre><p class="fp"><b>TP/FP:</b> C2 بشهادة رديئة مقابل خدمة داخلية ذاتية التوقيع.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-05 — Rare JA3/JA4 <span class="tag a">Medium · T1071.001</span></h4><p><b>Log:</b> <code>ssl.log</code>.</p><pre><code>index=zeek sourcetype=zeek:json ssl
+| stats count dc(src_ip) AS hosts BY ja3 ja4
+| where hosts=1 AND count&lt;3</code></pre><p class="fp"><b>TP/FP:</b> عميل C2 نادر مقابل تطبيق متخصص جديد.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-06 — Long Connection <span class="tag a">Medium · T1071 / T1041</span></h4><p><b>Log:</b> <code>conn.log</code> وحقل duration.</p><pre><code>index=zeek sourcetype=zeek:json conn duration&gt;3600
+| stats count sum(orig_bytes) AS sent BY src_ip dest_ip</code></pre><p class="fp"><b>TP/FP:</b> قناة C2/Exfiltration مقابل VPN أو Backup.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-07 — First-Seen Host/Service <span class="tag a">Low-Medium · T1595 / T1078</span></h4><p><b>Logs:</b> <code>known-hosts</code> و<code>known-services</code>.</p><pre><code>index=zeek sourcetype=zeek:json (known_hosts OR known_services)
+| stats earliest(_time) AS first_seen BY host service</code></pre><p class="fp"><b>TP/FP:</b> جهاز/خدمة غريبة مقابل نشر شرعي جديد.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-08 — Protocol on Non-Standard Port <span class="tag a">Medium · T1071.001 / T1571</span></h4><p><b>Mechanism:</b> Dynamic Protocol Detection (DPD).</p><pre><code>index=zeek sourcetype=zeek:json conn service=*
+| where (service="http" AND dest_port!=80)
+     OR (service="ssl" AND dest_port!=443)
+| stats count BY src_ip dest_ip dest_port service</code></pre><p class="fp"><b>TP/FP:</b> C2 مخفي مقابل خدمة شرعية على بورت بديل.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-09 — Weird / Tunnel / QUIC <span class="tag a">Medium · T1071.004 / T1572</span></h4><p><b>Logs:</b> <code>weird.log</code> و<code>tunnel.log</code>.</p><pre><code>index=zeek sourcetype=zeek:json (weird OR tunnel)
+| stats count BY src_ip dest_ip name
+| where count &gt; 20</code></pre><p class="fp"><b>TP/FP:</b> Tunnelling مقابل أخطاء شبكة؛ ما تنبّهش على اسم واحد لوحده.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-10 — Kerberoasting RC4 <span class="tag r">High · T1558.003</span></h4><p><b>Logs:</b> Zeek <code>kerberos.log</code> + Windows 4769 بقيمة <code>0x17</code>.</p><pre><code>index=* ((sourcetype=zeek:json kerberos cipher="rc4-hmac")
+ OR (EventCode=4769 TicketEncryptionType="0x17"))
+| stats count dc(service) AS services BY src_ip user</code></pre><p class="fp"><b>TP/FP:</b> طلبات TGS كثيرة مقابل تطبيق قديم يستخدم RC4.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-11 — NTLM Pass-the-Hash <span class="tag r">High · T1550.002</span></h4><p><b>Logs:</b> Zeek <code>ntlm.log</code> + Windows 4776 و4624 Type 3.</p><pre><code>index=* ((sourcetype=zeek:json ntlm success=true)
+ OR (EventCode=4624 LogonType=3))
+| stats count dc(dest_ip) AS targets BY src_ip user
+| where targets &gt; 5</code></pre><p class="fp"><b>TP/FP:</b> تنقل جانبي بالهاش مقابل إدارة شرعية واسعة.</p></div>
+    <div class="card rule searchable" data-cat="engineer detection notion"><h4>Z-12 — BZAR Lateral Movement / DCSync <span class="tag r">High · T1021.002 / T1003.006</span></h4><p><b>Logs:</b> SMB + DCE-RPC + مؤشرات DCSync.</p><pre><code>index=zeek sourcetype=zeek:json (smb OR dce_rpc)
+| stats count dc(dest_ip) AS targets values(operation) AS ops BY src_ip user
+| where targets &gt; 3</code></pre><p class="fp"><b>TP/FP:</b> حركة جانبية وسرقة Hashes مقابل أدوات إدارة/نسخ احتياطي.</p></div>
+  </div>
+
+  <h3>Correlation Ideas</h3>
+  <div class="grid">
+    <div class="card searchable" data-cat="engineer detection notion"><h4>Zeek + ModSecurity</h4><p><code>conn.log</code> و403 من نفس <code>src_ip</code> في نفس الدقيقة = هجوم ويب مؤكد بمصدرين.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>Zeek + Windows 4625</h4><p>اتصال شبكي وفشل دخول متزامنان = Brute Force قادم من الخارج غالبًا.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>Zeek Notice + Sysmon 1</h4><p>تنبيه شبكي وعملية مشبوهة على نفس الجهاز = اختراق محتمل يستحق Escalation.</p></div>
+  </div>
+
+  <h3>Proven في لابك الحي</h3>
+  <div class="grid2">
+    <div class="card searchable" data-cat="engineer detection notion"><h4>D-01 — ModSecurity 949110 <span class="tag g">PROVEN</span></h4><p><b>23 حدثًا</b> وأعلى Score <b>23</b>. البحث يستخرج Score وURI من <code>nginx:error</code> بـ <code>rex</code>.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>D-04 — Zeek HTTP SQLi Pattern <span class="tag g">PROVEN</span></h4><p><b>207 أحداث في 24 ساعة</b>. استبعد واجهة بحث Splunk نفسها على <code>192.168.1.4:8000/en-US/*</code> قبل الجدولة.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>D-05 — Failed Logons 4625 <span class="tag g">PROVEN</span></h4><p><b>16 حدثًا</b> على <code>DESKTOP-9S490FE</code> فوق عتبة <code>&gt;=5</code>.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>D-06 — Suspicious PowerShell <span class="tag g">PROVEN SEARCH</span></h4><p><b>حدثان</b> من اختبارك الشخصي: <code>Invoke-WebRequest</code> إلى ubntu ورجع <code>403</code>. البحث شغال، وTriage قال Benign/Self-Test.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>Capture-Loss Health Rule <span class="tag g">PROVEN</span></h4><p>قاعدة <code>percent_lost &gt; 0.1</code> أطلقت عند فقد <b>29–36%</b>. لو أطلقت، باقي Detections ممكن تكون ناقصة.</p></div>
+  </div>
+
+  <h3>Demo Rules R-01 إلى R-08 — Draft</h3>
+  <div class="grid">
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-01 — 403 Spike</h4><p>T1190. عدّ 403 في نافذة قصيرة وقارن بالـ Baseline.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-02 — SQLi Score 8</h4><p>T1190. مثال S1 على <code>/lab/sqli.php</code>.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-03 — XSS Score 23</h4><p>T1189 في تصنيف Demo. مثال S2 على <code>/lab/xss.php</code>.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-04 — Command Injection Score 13</h4><p>T1059.004 في تصنيف Demo. أخطرهم لو نفّذ.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-05 — Zeek SSH Password_Guessing</h4><p>T1110.001. Notice جاهز من Zeek.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-06 — Zeek Scan Ports &gt; 10</h4><p>T1046. عدّ بورتات مميزة لكل مصدر.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-07 — Windows Brute Force 4625</h4><p>T1110.001. Threshold وSuccess Correlation.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4>R-08 — Zeek Weird Burst</h4><p>T1572. تحذير: <code>bad_TCP_checksum</code> شائع؛ ما تنبّهش على اسم واحد لوحده.</p></div>
+  </div>
+
+  <h3>SPL Cheat Sheet</h3>
+  <div class="grid">
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>stats</code></h4><p><code>| stats count BY src_ip</code> للتجميع والعد.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>table</code></h4><p><code>| table _time src_ip uri</code> لاختيار الأعمدة.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>sort</code></h4><p><code>| sort -count</code> لترتيب الأعلى أولًا.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>rename</code></h4><p><code>| rename src_ip AS attacker_ip</code> لتسمية أوضح.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>where</code></h4><p><code>| where count &gt; 10</code> لتطبيق Threshold.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>rex</code></h4><p><code>| rex "score (?&lt;score&gt;\d+)"</code> لاستخراج حقل من نص.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>eval</code></h4><p><code>| eval risk=count*score</code> لحقل محسوب.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>dedup</code></h4><p><code>| dedup src_ip uri</code> لإزالة التكرار.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>timechart</code></h4><p><code>| timechart span=5m count BY status</code> لاتجاه زمني.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>transaction</code></h4><p><code>| transaction src_ip user maxspan=10m</code> لربط أحداث جلسة.</p></div>
+    <div class="card searchable" data-cat="engineer detection notion"><h4><code>iplocation</code></h4><p><code>| iplocation src_ip</code> لإثراء جغرافي عند الحاجة.</p></div>
+  </div>
+  <h3>Alert Recipe</h3>
+  <div class="flow"><span>Search</span><i>←</i><span>Confirm Result</span><i>←</i><span>Save As Alert</span><i>←</i><span>Results &gt; 0</span><i>←</i><span>Every 5 Minutes</span><i>←</i><span>Test the Attack</span></div>
+
+</section>
+<!-- 15 -->
+<section class="ch" id="soc-core" data-cat="analyst engineer">
+  <h2><span class="num">15</span>SOC Core — طريقة التفكير قبل الأدوات</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead">الفصل ده بيعمّق عدسة فصل 00: Triage منظم، Severity محسوبة، قياس نجاح، تحليل لوج بمنهج، Timeline، Volatility، وأطر تربط بيها الإجابة.</p>
+
+  <h3>Triage في خمس خطوات</h3>
+  <div class="flow"><span>Receive</span><i>←</i><span>Validate</span><i>←</i><span>Enrich</span><i>←</i><span>Decide</span><i>←</i><span>Report</span></div>
+  <div class="grid">
+    <div class="card searchable"><h4>Receive</h4><p>استلم Alert وافهم مصدره ووقته والأصل المتأثر.</p></div>
+    <div class="card searchable"><h4>Validate</h4><p>TP ولا FP؟ راجع Raw Log، مش عنوان التنبيه بس.</p></div>
+    <div class="card searchable"><h4>Enrich</h4><p>أنهي جهاز ومستخدم وIP؟ معروف؟ أهمية الأصل إيه؟</p></div>
+    <div class="card searchable"><h4>Decide</h4><p>اقفل، افتح Incident، أو صعّد.</p></div>
+    <div class="card searchable"><h4>Report</h4><p>إيه حصل، الدليل، الأثر، والتوصية.</p></div>
+    <div class="card searchable"><h4>Tier 1 Authority</h4><p>يحقق ويوثق ويصعّد؛ العزل أو قفل الحساب حسب Playbook فقط.</p></div>
+  </div>
+
+  <h3>Severity = Impact × Spread × Confidence</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>P1 — Critical <span class="tag r">Immediate</span></h4><p>ضرر شغال دلوقتي، Crown Jewels، Ransomware بينتشر، Domain Compromise، أو تسريب بيانات مؤكد. War Room فورًا.</p></div>
+    <div class="card searchable"><h4>P2 — High <span class="tag a">&lt; 1 Hour</span></h4><p>اختراق محدود مؤكد، LSASS Dump، Admin مسروق، أو C2 نشط على جهاز واحد.</p></div>
+    <div class="card searchable"><h4>P3 — Medium <span class="tag t">Same Shift</span></h4><p>هجوم اتحظر أو شبهة قوية غير مؤكدة.</p></div>
+    <div class="card searchable"><h4>P4 — Low <span class="tag g">Queue</span></h4><p>مخالفة سياسة أو محاولات دخول قليلة وقفت.</p></div>
+  </div>
+
+  <h3>SOC KPIs وتصنيف Detection</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>MTTD</h4><p>Mean Time to Detect: من بدء الهجوم لاكتشافه.</p></div>
+    <div class="card searchable"><h4>MTTA</h4><p>Mean Time to Acknowledge: من التنبيه لبدء التعامل.</p></div>
+    <div class="card searchable"><h4>MTTR</h4><p>Mean Time to Respond/Contain: للاحتواء والاستجابة.</p></div>
+    <div class="card searchable"><h4>False Positive Rate</h4><p>نسبة التنبيهات الكاذبة؛ بتقيس ضوضاء القواعد.</p></div>
+    <div class="card searchable"><h4>Escalation Rate</h4><p>نسبة ما يصعد من Tier 1؛ تكشف جودة Triage والصلاحيات.</p></div>
+    <div class="card searchable"><h4>TP / TN / FP / FN</h4><p>FP بيهدر وقت SOC، وFN أخطرهم: هجوم حقيقي من غير Alert.</p></div>
+  </div>
+  <div class="say en" dir="ltr"><b>Say it:</b> "I measure SOC success with MTTD, MTTA, MTTR, false-positive rate, and escalation rate — speed matters, but only with accurate triage."</div>
+
+  <h3>منهجية تحليل اللوجز — 7 خطوات ثابتة</h3>
+  <ol class="searchable">
+    <li><b>ابدأ بسؤال، مش Search:</b> عايز تثبت أو تنفي إيه؟</li>
+    <li><b>Source Map:</b> Endpoint وDC وNetwork وIdentity وApp وCloud — إيه موجود وإيه ناقص وليه؟</li>
+    <li><b>وحّد الوقت على UTC:</b> Clock Skew ممكن يقلب السبب والنتيجة.</li>
+    <li><b>Baseline قبل Hunting:</b> حجم الدخول الطبيعي وساعات العمل والخدمات المعتادة.</li>
+    <li><b>Search + Pivot:</b> أقوى IOC ثم IP ثم User ثم Host ثم Process.</li>
+    <li><b>Correlate + Timeline:</b> أحداث من 3 مصادر أقوى من 30 حدثًا من مصدر واحد.</li>
+    <li><b>استخرج ووثّق:</b> IOCs وفجوات اللوجز نفسها.</li>
+  </ol>
+
+  <h3>بناء Timeline وMACB</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Timeline Workflow</h4><ul class="compact"><li>حدد نافذة الحادث من أول Alert وارجع 48 ساعة لاحتمال Dwell Time.</li><li>حوّل كل المصادر إلى UTC قبل الدمج.</li><li>ادمج ورتب EVTX وSysmon وEDR وZeek/Proxy وEmail Gateway.</li><li>اقرأ القصة ودور على الفجوات؛ فجوة مفاجئة غالبًا 1102 أو توقف خدمة.</li><li>اربط كل حدث مهم بـ ATT&amp;CK وكل استنتاج بدليل قابل لإعادة الفحص.</li></ul></div>
+    <div class="card searchable"><h4>MACB</h4><p><b>M</b> Modified، <b>A</b> Accessed، <b>C</b> Changed لسجل MFT، <b>B</b> Born/Created. ما تخلطش M بـ C.</p></div>
+  </div>
+
+  <h3>Order of Volatility — RFC 3227</h3>
+  <div class="flow"><span>CPU Registers/Cache</span><i>←</i><span>RAM</span><i>←</i><span>Network State</span><i>←</i><span>Running Processes</span><i>←</i><span>Temp Files</span><i>←</i><span>Disk</span><i>←</i><span>Remote Logs</span><i>←</i><span>Backups</span></div>
+  <p class="searchable">عشان كده ما تطفيش جهاز مخترق قبل تصوير الذاكرة. القواعد: Image قبل التنضيف، اشتغل على نسخة، SHA-256 عند الجمع والتحليل، Chain of Custody، وWrite Blocker للأقراص الفيزيائية.</p>
+
+  <h3>Frameworks — الجديد فوق فصل 00</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>MITRE ATT&amp;CK TTPs</h4><p>14 Tactic من Recon إلى Impact. Tactic = ليه، Technique = إزاي، Procedure = التنفيذ الدقيق.</p></div>
+    <div class="card searchable"><h4>NIST CSF 2.0</h4><p>Govern → Identify → Protect → Detect → Respond → Recover. SOC يعيش في Detect وRespond.</p></div>
+    <div class="card searchable"><h4>PICERL</h4><p>Preparation، Identification، Containment، Eradication، Recovery، Lessons Learned.</p></div>
+    <div class="card searchable"><h4>Kill Chains</h4><p>Cyber Kill Chain سبع مراحل؛ Unified Kill Chain ثمانية عشر مرحلة وأعمق بعد الاختراق.</p></div>
+    <div class="card searchable"><h4>Diamond Model</h4><p>Adversary، Capability، Infrastructure، Victim — وPivot بينهم.</p></div>
+    <div class="card searchable"><h4>Pyramid of Pain</h4><p>Hash ثم IP ثم Domain ثم Artifacts ثم Tools ثم TTPs. اصطد من القمة.</p></div>
+    <div class="card searchable"><h4>CIS Controls v8</h4><p>18 ضابطًا عمليًا؛ اربط الحادث بالضابط اللي كان لازم يمنعه أو يكشفه.</p></div>
+    <div class="card searchable"><h4>ISO 27001 وPCI DSS</h4><p>PCI DSS يهم SOC خصوصًا في Requirement 10 للوجز و12.10 للاستجابة.</p></div>
+    <div class="card searchable"><h4>Zero Trust</h4><p>NIST SP 800-207: Never Trust, Always Verify.</p></div>
+  </div>
+
+  <h3>Risk وأدوار IR</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Risk</h4><p><code>Risk = Impact × Likelihood</code>. المعالجة: Avoidance، Acceptance، Mitigation، Transfer. ويرتبط بـ Threat Modelling وBCP وGRC: Governance وRisk وCompliance.</p></div>
+    <div class="card searchable"><h4>IR Roles</h4><ul class="compact"><li>Tier 1: Triage وتصعيد موثق.</li><li>Tier 2/IR: تحقيق عميق وScoping.</li><li>Incident Commander: قرارات وتنسيق.</li><li>DFIR: Imaging وMemory بالتوازي.</li><li>Legal/Comms/Management: إخطار GDPR خلال 72 ساعة وقرار الفدية؛ المحلل يقدم حقائق.</li></ul></div>
+  </div>
+
+  <div class="callout good searchable">
+    <p><b>قواعد تفكير تتقال في الانترفيو:</b></p>
+    <ul class="compact">
+      <li>جاوب «عرفت إزاي؟» بصيغة Signs → Meaning → Action.</li>
+      <li>لسؤال «ده هجوم؟» ابدأ بـ «Not necessarily» واشرح الآلية الشرعية الأول.</li>
+      <li>ما تسردش Event IDs لوحدها؛ اربط كل ID بسؤال بيجاوبه.</li>
+      <li>اصطد من قمة Pyramid of Pain.</li>
+      <li>قبل أي Hunt، اعرف البيانات اللي بتوصل فعلًا.</li>
+      <li>احتوِ كل النطاق مرة واحدة.</li>
+      <li>Patching مش معناه الحادث خلص.</li>
+      <li>فجوة اللوج دليل، ما تتجاهلهاش.</li>
+    </ul>
+  </div>
+</section>
+<!-- 16 -->
+<section class="ch" id="dfir" data-cat="analyst dfir">
+  <h2><span class="num">16</span>DFIR Deep Dive — أدلة، ذاكرة، وTimeline</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead"><b>Digital Forensics</b> جمع وتحليل علمي قابل للدفاع قانونيًا؛ <b>Incident Response</b> إيقاف الضرر والاستعادة. IR سرعة بالدقائق والساعات، وForensics دقة وصرامة قانونية بالساعات والأيام وBit-by-Bit Imaging من غير لمس الأصل.</p>
+
+  <h3>DFIR Rapid-Fire — 12 سؤالًا</h3>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-01</span>جهاز مخترق وشغال: أول خطوة؟</summary><div class="body"><p>ما تطفيهوش. التقط Memory وNetwork State حسب Order of Volatility، واعزله عبر EDR أو Switch.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-02</span>تكشف Timestomping إزاي؟</summary><div class="body"><p>قارن <code>$STANDARD_INFORMATION</code> بـ <code>$FILE_NAME</code> في MFT باستخدام MFTECmd. لو $SI أقدم بكتير من $FN أو ثوانيه صفر بشكل مريب، ده عبث محتمل T1070.006.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-03</span>إيه $UsnJrnl؟</summary><div class="body"><p>Journal لتغييرات الملفات: إنشاء وحذف وإعادة تسمية بـ Timestamps، ويثبت نشاطًا حتى بعد حذف الملف.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-04</span>pslist ولا psscan؟</summary><div class="body"><p><code>pslist</code> يمشي على Linked List وممكن يخفي عنه DKOM؛ <code>psscan</code> يمسح Pool Tags ويلاقي عمليات مخفية أو منتهية. الفرق بينهم مؤشر Rootkit.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-05</span>Plugin الكود المحقون؟</summary><div class="body"><p><code>windows.malfind</code>: مناطق تنفيذية RWX غير مدعومة بملف؛ فرّغ المنطقة وحللها.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-06</span>Prefetch يثبت إيه وما يثبتش إيه؟</summary><div class="body"><p>يثبت تنفيذ ملف وعدد مرات التشغيل وآخر 8 أوقات؛ ما يثبتش أنهي مستخدم شغّله.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-07</span>تثبت USB معين اتوصل إزاي؟</summary><div class="body"><p><code>USBSTOR</code> للنوع والSerial، و<code>setupapi.dev.log</code> لأول تثبيت، و<code>MountedDevices</code> لحرف الدرايف، و<code>MountPoints2</code> للمستخدم.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-08</span>الجهاز مطفي قبل وصولك؟</summary><div class="body"><p>Dead-Box Forensics: Disk Image عبر Write Blocker، وبقايا ذاكرة في <code>pagefile.sys</code> و<code>hiberfil.sys</code> و<code>Memory.dmp</code>.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-09</span>Chain of Custody ليه؟</summary><div class="body"><p>سجل موثق: مين جمع إيه وإمتى وإزاي واتخزن فين ومين استلمه. من غيره الدليل ممكن يترفض قانونيًا.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-10</span>ليه نشتغل على Image؟</summary><div class="body"><p>أي لمس بيغير Timestamps وHashes؛ Image متحقق بهاشه يخلي التحليل قابلًا للتكرار.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-11</span>Event 1102 معناه إيه؟</summary><div class="body"><p>Security Log اتمسح، والحدث نفسه بيحمل اسم الحساب اللي مسحه. IOC شبه مؤكد T1070.001.</p></div></details>
+  <details class="qa searchable" data-cat="analyst dfir"><summary><span class="qnum">DFIR-12</span>Super-Timeline يتبني إزاي؟</summary><div class="body"><p>Plaso/log2timeline من كل المصادر أو Zimmerman CSVs في Timeline Explorer، كله UTC ومفلتر لنافذة الحادث ومربوط بـ ATT&amp;CK.</p></div></details>
+
+  <h3>NTFS Forensics</h3>
+  <div class="grid2">
+    <div class="card searchable" data-cat="analyst dfir"><h4>ملفات NTFS الأساسية</h4><ul class="compact"><li><code>$MFT</code>: سجل 1024 بايت لكل ملف؛ أسماء وتواريخ وأحجام محذوفة قد تعيش.</li><li><code>$MFTMirr</code> و<code>$LogFile</code>: نسخة/عمليات حديثة لإعادة بناء آخر نشاط.</li><li><code>$UsnJrnl:$J</code>: كل تغيير مع Reason Codes وTimestamps.</li><li><code>$Bitmap</code>: مساحة غير مخصصة، أرض Carving.</li><li><code>$Boot</code> و<code>$Secure</code> و<code>$Extend</code>.</li><li><code>$I30</code>: أسماء محذوفة في Index Slack.</li></ul></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Attributes وADS</h4><ul class="compact"><li><code>$STANDARD_INFORMATION 0x10</code>: Timestamps ظاهرة وقابلة للتغيير بـ User-Mode APIs؛ هدف Timestomping.</li><li><code>$FILE_NAME 0x30</code>: Timestamps ثانية Kernel-Only؛ $SI أقدم بكتير من $FN يعني عبث.</li><li><code>$DATA 0x80</code>: Resident لو أقل من ~700 بايت، وإلا Clusters + Runlist.</li><li>ADS Streams إضافية مخفية عن Explorer؛ <code>Zone.Identifier</code> وZoneId=3 يعني Internet.</li><li>افحص بـ <code>dir /r</code> و<code>Get-Item -Stream *</code>.</li></ul></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>FAT32 وexFAT</h4><p>FAT32 عند الحذف يستبدل أول بايت بـ <code>0xE5</code> وتبقى بقية الاسم والحجم وStart Cluster. exFAT بلا Journal وTimestamps مع UTC Offset، وأغلب USB Sticks exFAT.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>المحذوف يعيش فين؟</h4><p>Unallocated Space وFile Slack وCarving بأدوات PhotoRec وScalpel وforemost وbulk_extractor، و<code>pagefile.sys</code> و<code>hiberfil.sys</code> وVSS و<code>Memory.dmp</code>. Ransomware يحذف VSS أولًا؛ <code>vssadmin delete shadows</code> في 4688 إنذار أحمر.</p></div>
+  </div>
+  <div class="flow searchable" data-cat="analyst dfir"><span>FTK Imager E01 + SHA-256</span><i>←</i><span>MFTECmd: $MFT + $J</span><i>←</i><span>Autopsy</span><i>←</i><span>Carve Unallocated</span></div>
+  <p class="searchable" data-cat="analyst dfir"><b>قاعدة:</b> Deleted ≠ Gone.</p>
+
+  <h3>Registry Hives وKeys</h3>
+  <div class="grid">
+    <div class="card searchable" data-cat="analyst dfir"><h4>SYSTEM</h4><p>Services/Drivers وUSBSTOR وMountedDevices وShimcache وBAM وTimezone وHostname.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>SOFTWARE</h4><p>برامج مثبتة وMachine Run Keys وPolicies.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>SAM وSECURITY</h4><p>SAM للحسابات المحلية وRIDs وآخر دخول؛ SECURITY لأسرار LSA وCached Credentials.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>NTUSER.DAT</h4><p>UserAssist وRecentDocs وTypedPaths وRun وMountPoints2 وShellbags.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>UsrClass.dat وAmcache.hve</h4><p>Shellbags؛ وAmcache لجرد البرامج ومساراتها وSHA-1 وأوقاتها.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Keys مهمة</h4><p>USB: USBSTOR وEnum\USB وMountedDevices وMountPoints2 وsetupapi.dev.log. Persistence: Run/RunOnce وService ImagePath وWinlogon Shell/Userinit.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>User Activity</h4><p>UserAssist ROT13 وRun Count، MUICache، Shellbags لمجلدات حتى لو اتحذفت، RecentDocs وTypedPaths وWordWheelQuery، NetworkList لتاريخ Wi-Fi/LAN.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Time وExecution</h4><p>TimeZoneInformation وComputerName افحصهم أولًا وإلا Timeline يتحرك. BAM/DAM لبرامج اتنفذت لكل مستخدم على Win10+.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>أدوات Registry</h4><p>Registry Explorer/RECmd وRegRipper وKAPE. اجمع Hives مع <code>.LOG1/.LOG2</code>؛ أحدث Keys ممكن تعيش في Transaction Logs فقط.</p></div>
+  </div>
+
+  <h3>Execution &amp; User Artefacts</h3>
+  <div class="grid2">
+    <div class="card searchable" data-cat="analyst dfir"><h4>Prefetch وAmcache وShimcache</h4><p>Prefetch في <code>C:\Windows\Prefetch\*.pf</code>: Run Count وآخر 8 أوقات وملفات لمسها، بـ PECmd. Amcache مسارات وSHA-1 وأحجام وTimestamps بـ AmcacheParser. Shimcache يثبت ملفًا وُجد، مش بالضرورة اتنفذ، بـ AppCompatCacheParser.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>SRUM وLNK وJump Lists</h4><p>SRUM في <code>SruDb.dat</code>: Network Bytes لكل تطبيق كل ساعة لمدة ~30–60 يومًا بـ SrumECmd. LNK مسار هدف وMACB وVolume Serial بـ LECmd. Jump Lists ملفات اتفتحت لكل تطبيق بـ JLECmd.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Recycle Bin وHistory</h4><p><code>$I</code> Files فيها مسار أصلي ووقت حذف وUser SID بـ RBCmd. كمان Windows Timeline وPowerShell History في <code>ConsoleHost_history.txt</code> وRDP Bitmap Cache.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Browser وPersistence Files</h4><p>History وCookies وLogin Data وCache بـ Hindsight وBrowsingHistoryView؛ Zone.Identifier يؤكد أصل الإنترنت. Persistence في Task XMLs وService ImagePath مع 7045 وWMI Subscriptions في <code>OBJECTS.DATA</code>. فحص سريع: Autoruns.</p></div>
+  </div>
+  <h3>Memory Forensics</h3>
+  <div class="grid2">
+    <div class="card searchable" data-cat="analyst dfir"><h4>إيه يعيش في RAM؟</h4><p>عمليات مخفية/منتهية، كود محقون، Network State، Credentials/Keys من LSASS وDPAPI Master Keys، Registry في الذاكرة، Command Lines وClipboard وHandles وDLLs.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Acquisition</h4><p>WinPmem وDumpIt وFTK Imager وMagnet RAM Capture وLiME/AVML على Linux وVMware <code>.vmem</code>/Suspend. الأداة تحمل Driver؛ وثّق الأداة والوقت. Smearing يعني الصورة «لحظة ممتدة» مش Snapshot لحظي تمامًا.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Volatility 3 Plugin Map</h4><p><code>windows.info</code> أولًا؛ <code>pslist</code> ضد <code>psscan</code>؛ <code>pstree</code> و<code>cmdline</code> و<code>envars</code> و<code>dlllist</code> و<code>ldrmodules</code>؛ <code>handles</code> و<code>filescan/dumpfiles</code>؛ <code>netscan/netstat</code> لربط PID بـ C2؛ <code>malfind</code> و<code>vadinfo</code>؛ <code>svcscan</code> و<code>modules/modscan/driverscan</code> و<code>callbacks</code>؛ Registry <code>hivelist/printkey/userassist</code>؛ <code>hashdump/lsadump/cachedump</code> و<code>getsids/privileges</code> و<code>yarascan</code> و<code>mftscan/shellbags</code>.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>منهجية 7 خطوات</h4><ol class="compact"><li>Verify + Identify.</li><li>Processes: pstree وpslist ضد psscan.</li><li>Context: cmdline وdlllist.</li><li>Network: netscan.</li><li>Injection: malfind وldrmodules.</li><li>Secrets + Identity.</li><li>Extract وقارن مع Disk/Logs.</li></ol><p>أدوات أخرى: MemProcFS وRedline وRekall وVolatility Workbench وbulk_extractor. Red Flags: Orphan svchost وRWX VAD بهيدر MZ وParent Anomalies.</p></div>
+  </div>
+
+  <h3>Log Analysis وNetwork Forensics</h3>
+  <div class="grid2">
+    <div class="card searchable" data-cat="analyst dfir"><h4>مصادر اللوجز</h4><p>Windows EVTX؛ Linux <code>auth.log</code> و<code>secure</code> وsyslog/messages وjournalctl وwtmp/btmp وauditd؛ Web access/error؛ DNS Resolver وSysmon 22 وZeek dns؛ Proxy/Firewall/NetFlow؛ Email Gateway؛ Cloud مثل M365 وEntra وCloudTrail؛ DHCP/VPN لربط IP بجهاز ومستخدم.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Log-Only Fingerprints</h4><ul class="compact"><li>Brute Force ضد Spraying من نمط 4625.</li><li>Beaconing بفواصل ثابتة وTime Buckets.</li><li>Log Clearing: 1102 و104 وفجوات و6006 من غير 1074.</li><li>Off-Hours وتركيبات مستحيلة.</li><li>Golden/Silver Ticket: 4769 من غير 4768 مقابل أو عمر تذكرة شاذ.</li><li>Anti-Forensics: <code>fsutil usn deletejournal</code> و<code>wevtutil cl</code> و<code>sdelete</code> في 4688/Sysmon 1 = T1070.</li></ul></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Anti-Tamper</h4><p>اشحن اللوجز خارج الجهاز لحظيًا لنسخة SIEM ما يقدرش المهاجم يمسحها، Retention حسب CIS 8 وPCI DSS Requirement 10، EDR Tamper Protection، وتنبيه على 1102 وتوقف Agent.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Network Evidence</h4><p>Full Packet Capture ضد Flow Records ضد Protocol Logs. التشفير يخفي المحتوى، مش Metadata. Wireshark Filters: <code>ip.addr==</code> و<code>dns.qry.name contains</code> و<code>http.request.method=="POST"</code> و<code>tcp.flags.syn==1 &amp;&amp; tcp.flags.ack==0</code> و<code>tls.handshake.extensions_server_name</code>. تابع Streams وصدّر Objects، واستخدم tcpdump/tshark وZeek وSuricata EVE/JA3/JA3S وNetFlow/IPFIX. أدوات: NetworkMiner وArkime وSecurity Onion وBrim.</p></div>
+  </div>
+
+  <h3>DFIR Scenarios من الموقع</h3>
+  <div class="grid">
+    <div class="card searchable" data-cat="analyst dfir"><h4>«الجهاز ده عمل إيه بالضبط؟»</h4><p>RAM Image أولًا، KAPE Triage، Full Disk Image بهاش وChain of Custody. malfind يلاقي كودًا محقونًا، netscan يلاقي C2 مش في أي لوج، Prefetch يثبت HTA قبل PowerShell بدقيقتين، Jump Lists تربط فاتورة بالإيميل، SRUM يقيس Network Bytes، وZeek dns يثبت نفس C2 واستعلامات TXT للتسريب. التقرير Timeline من 5 مصادر وIOCs وATT&amp;CK وتوصيات.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Ransomware Patient Zero</h4><p>اثبت النطاق أولًا بـ Velociraptor/EDR بحثًا عن Ransom Note/Extension/Processes على كل الأجهزة. حدد لحظة الدخول على أقدم جهاز بـ Prefetch/Amcache وBrowser History و4624 Type 10/3. وثّق التحضير: vssadmin وbcdedit وwevtutil في 4688/Sysmon 1. قيّم التسريب بـ SRUM وZeek/Proxy Upload كبير قبل التشفير؛ Double Extortion يغير الإخطارات القانونية. Reimage بعد ختم Images/Memories/Logs بالهاش فقط.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Fileless: مفيش ملف على الديسك</h4><p>الديسك نضيف لكن EDR شايف PowerShell بيكلم بره: صوّر RAM فورًا. malfind يلاقي RWX Region بهيدر PE جوه explorer.exe؛ فرّغه، وStrings+YARA يطلعوا C2 Domain وFamily. 4104 يبين سكربت Self-Injecting، وPrefetch يؤكد السلسلة، ثم Reverse Hunt للـ IOCs على كل الأجهزة بـ SIEM/Velociraptor.</p></div>
+  </div>
+
+  <h3>IR Scenario — LSASS Access / Credential Theft</h3>
+  <ol class="searchable" data-cat="analyst dfir">
+    <li><b>02:14 Detection:</b> تنبيه LSASS Access على جهاز محاسب؛ Tier 1 يتحقق بـ Sysmon 10 وParent من Temp ويصعّد P2 خلال 10 دقائق بتوثيق كامل.</li>
+    <li><b>02:30 Declaration &amp; Scoping:</b> Tier 2 يفتح Case؛ Domain Admin كان دخل الجهاز، فتتحول P1 لاحتمال Domain Compromise.</li>
+    <li><b>02:45 Containment:</b> عزل الجهاز، تعطيل حساب المهاجم، Reset منظم لكل حساب لمس الجهاز، اتصالات Out-of-Band، وDFIR يصوّر Memory بالتوازي.</li>
+    <li><b>اليوم التالي:</b> إغلاق نقطة الدخول Phishing، Reimage، ومراقبة 7 أيام بـ Hunts مخصصة لنفس IOCs/TTPs.</li>
+    <li><b>بعد أسبوع:</b> السبب الجذري دخول Domain Admin على Workstations؛ الإصلاح Tiered Admin وCredential Guard وDetection دائم مختبر بـ Atomic.</li>
+  </ol>
+
+  <h3>Playbooks — أول 3 خطوات وأسوأ غلطة</h3>
+  <div class="grid2">
+    <div class="card searchable" data-cat="analyst dfir"><h4>Malware على Endpoint</h4><p>EDR Isolate ثم Hash وSpread ثم Persistence. أسوأ غلطة: حذف الملف قبل جمع الدليل والهاش.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Account Compromise</h4><p>Disable/Reset ثم Kill Sessions/Tokens ثم Review Activity. أسوأ غلطة: تغيير كلمة السر وترك جلسات حية.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Ransomware</h4><p>Mass Isolation ثم حماية Backups ثم P1 وWar Room. أسوأ غلطة: Reboot يضيّع Memory ويساعد التشفير يكمل.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Wide Phishing</h4><p>اسحب الرسالة من كل Inboxes، احظر اللينكات، حدد Clickers. أسوأ غلطة: معالجة أول مبلغ وتجاهل الحملة.</p></div>
+  </div>
+
+  <h3>IR Tools — كل أداة بتشتغل إزاي</h3>
+  <div class="grid">
+    <div class="card searchable" data-cat="analyst dfir"><h4>Velociraptor</h4><p>جمع أدلة عن بُعد وVQL Hunts عبر أجهزة كثيرة.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>KAPE</h4><p>Triage في دقائق: <code>kape.exe --tsource C: --target !SANS_Triage --tdest D:\case1</code>.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>EDR Console</h4><p>Process Tree واحتواء شبكي وKill/Quarantine وRetro Hunt.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>TheHive + Cortex/SOAR</h4><p>Case Management وAuto-Enrichment واحتواء معتمد.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Sigma + Atomic/Caldera</h4><p>شغّل نفس Technique في لاب، تأكد Alert أطلق، ظبّط القاعدة، ووثّق التغطية في ATT&amp;CK Navigator. أمثلة Caldera من لاب صاحب الموقع، مش لابك.</p></div>
+    <div class="card searchable" data-cat="analyst dfir"><h4>Comms &amp; Ticketing</h4><p>Out-of-Band؛ لو الإيميل مخترق ما تخططش الاستجابة على إيميل مخترق.</p></div>
+  </div>
+
+</section>
+<!-- 17 -->
+<section class="ch" id="malware" data-cat="analyst dfir">
+  <h2><span class="num">17</span>Malware Analysis — سلم الأربع خطوات</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead">السلم تصعيد، مش قائمة اختيارات: ابدأ بالأسرع والأأمن، وصعّد على قد ما العينة تستحق. شغل SOC غالبًا يقف عند الخطوتين 1–2؛ معرفة الأربعة تقولك إمتى تصعّد.</p>
+  <div class="grid2">
+    <div class="card searchable"><h4>1 — Basic Static</h4><p>من غير تنفيذ: معروف؟ قدراته إيه؟ دقائق.</p></div>
+    <div class="card searchable"><h4>2 — Basic Dynamic</h4><p>Sandbox: بيعمل إيه وبيكلم مين؟ دقائق إلى ساعة.</p></div>
+    <div class="card searchable"><h4>3 — Advanced Static</h4><p>Reverse Engineering لمنطق الكود والتشفير وConfig مخفي؛ ساعات إلى أيام.</p></div>
+    <div class="card searchable"><h4>4 — Advanced Dynamic</h4><p>Debugger لحظة بلحظة في الذاكرة وUnpacking؛ ساعات إلى أيام.</p></div>
+  </div>
+  <div class="callout warn searchable"><p><b>قواعد أمان:</b> ما تشغّلش عينة بره بيئة معزولة: VM مخصصة وHost-Only/No Network وSnapshot قبل التشغيل. «الإنترنت» داخل اللاب محاكاة فقط بـ INetSim/FakeNet-NG. العينات تتنقل وتتخزن في Zip محمي بكلمة <code>infected</code>، واشتغل على نسخة واحتفظ بالأصل وهاشه.</p></div>
+
+  <h3>أربعة أسئلة انترفيو بإجابات نموذجية</h3>
+  <details class="qa searchable"><summary><span class="qnum">MA-01</span>Static ولا Dynamic؟</summary><div class="body"><p class="en" dir="ltr">"Static examines the file without executing it — hashes, strings, imports, disassembled code. Dynamic runs it in a controlled environment and observes behavior: processes, files, registry, network. Static is safer; dynamic is faster for behavior and IOCs but the sample may hide if it detects the sandbox. In practice I combine both."</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">MA-02</span>العينة ما عملتش حاجة في Sandbox: نضيفة؟</summary><div class="body"><p class="en" dir="ltr">"Not at all. It may check for VMs/debuggers, sleep longer than the sandbox timeout, wait for user interaction, or target a specific country/language. Check statically for those checks, make the environment look real, patch checks under a debugger. 'No behavior' is a finding that needs an explanation, not a verdict of clean."</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">MA-03</span>تعرف Packed إزاي وتعمل إيه؟</summary><div class="body"><p class="en" dir="ltr">"Signs: high entropy ~7.5+, very few imports, sections with zero raw size but large virtual size, DIE naming a packer. Real code exists only in memory, so let it unpack itself: run under x64dbg with breakpoints on VirtualAlloc and VirtualProtect, follow the jump to the original entry point, dump with Scylla and fix imports."</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">MA-04</span>امشِ في تحليل مرفق إيميل مشبوه</summary><div class="body"><p>Hash ثم VirusTotal/Intel داخلي ثم Basic Static: Magic Bytes وStrings وImports ثم Detonation في Sandbox معزول مع ProcMon وRegshot وFakeNet ثم IOCs مؤكدة. لو Packed/Evasive صعّد، وسلّم SOC IOCs للحظر وHunt Queries وتقرير قصير مربوط بـ MITRE.</p></div></details>
+
+  <h3>Basic Static — مصطلحات وأدوات</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Hashing / Fingerprint</h4><p>MD5 وSHA-256. دور في VirusTotal بالهاش؛ ما ترفعش عينات حساسة لأن الرفع مشاركة عامة.</p></div>
+    <div class="card searchable"><h4>Magic Bytes</h4><p>EXE يبدأ <code>MZ</code> = <code>4D 5A</code> مهما الامتداد ادعى.</p></div>
+    <div class="card searchable"><h4>Strings</h4><p>URLs وIPs وPaths وRegistry Keys وأوامر.</p></div>
+    <div class="card searchable"><h4>PE Header &amp; Sections</h4><p><code>.text</code> كود، <code>.rdata</code> Imports/Data، <code>.rsrc</code> Resources. Raw Size صفر وVirtual Size كبير = Packing.</p></div>
+    <div class="card searchable"><h4>Imports / IAT</h4><p>WinINet شبكة، CryptEncrypt تشفير، CreateRemoteThread حقن.</p></div>
+    <div class="card searchable"><h4>Entropy &amp; Packing</h4><p>من 0 إلى 8؛ Packed حوالين 7.5+.</p></div>
+    <div class="card searchable"><h4>Metadata وSignature</h4><p>Timestamp غالبًا مزور. Signature سريعة ودقيقة لكن عمياء عن غير المعروف.</p></div>
+    <div class="card searchable"><h4>أدوات</h4><p>VirusTotal وPEStudio وDIE وCFF Explorer وStrings + FLOSS وcapa لقدرات مربوطة بـ MITRE وHxD.</p></div>
+  </div>
+
+  <h3>Basic Dynamic — مصطلحات وأدوات</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Sandbox / Detonation</h4><p>تشغيل مضبوط وBehavioral Analysis.</p></div>
+    <div class="card searchable"><h4>Process Tree</h4><p>Word يولّد PowerShell = عيلة مستحيلة.</p></div>
+    <div class="card searchable"><h4>Persistence</h4><p>Run Keys وScheduled Tasks وServices: T1547 وT1053.</p></div>
+    <div class="card searchable"><h4>Mutex</h4><p>اسم فريد = Host IOC ممتاز.</p></div>
+    <div class="card searchable"><h4>C2 Beaconing</h4><p>Check-ins دورية منتظمة، غالبًا مع Jitter.</p></div>
+    <div class="card searchable"><h4>Host vs Network IOCs</h4><p>ملفات وRegistry وMutex مقابل Domains وIPs وURLs.</p></div>
+    <div class="card searchable"><h4>أدوات</h4><p>ProcMon وProcess Explorer/Hacker وRegshot وFakeNet-NG/INetSim وWireshark وSysmon وANY.RUN وJoe Sandbox وCAPE.</p></div>
+  </div>
+
+  <h3>Advanced Static وAdvanced Dynamic</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Advanced Static</h4><p>Disassembly بـ IDA/Ghidra، Decompilation بـ Hex-Rays/Ghidra Pseudocode مع تحقق ضد Assembly. أساسيات Assembly: Registers وStack وCMP وقفزات شرطية وMOV/CALL/CMP/JE/JNE. Entry Point وControl Flow Graph وXrefs أسرع طريق من String مهم للمنطق. Obfuscation: Strings مشفرة وJunk Instructions وControl-Flow Flattening. Config Extraction: C2 ومفاتيح وCampaign IDs مخفية.</p></div>
+    <div class="card searchable"><h4>Advanced Dynamic</h4><p>Debugger زي x64dbg وWinDbg؛ Breakpoints برمجية INT3 وHardware وMemory؛ Stepping وRegisters وStack؛ Unpacking عند Original Entry Point وDump بـ Scylla؛ Memory Dumping وAPI Monitoring/Hooking؛ Anti-Debugging وPatching لفحوص IsDebuggerPresent وPEB Flags وRDTSC Timing.</p></div>
+  </div>
+
+  <h3>Anti-Analysis — ليه «نضيف» ممكن يكذب</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Packing / Obfuscation</h4><p>Debugger Unpacking أو Memory Dump.</p></div>
+    <div class="card searchable"><h4>Anti-VM</h4><p>Cores قليلة وRAM صغيرة وVMware MAC وغياب حركة Mouse؛ بيئة واقعية وPatch Checks.</p></div>
+    <div class="card searchable"><h4>Anti-Debugging</h4><p>IsDebuggerPresent وPEB BeingDebugged وRDTSC وINT3 Search؛ Breakpoints وPatch وScyllaHide.</p></div>
+    <div class="card searchable"><h4>Sleep / Delayed Execution</h4><p>سرّع الوقت في Debugger، شغّل أطول، أو Patch Sleep.</p></div>
+    <div class="card searchable"><h4>Geofencing</h4><p>يشتغل في بلد/لغة معينة؛ غيّر لغة وTimezone الـ VM أو استخدم VPN/Proxy.</p></div>
+    <div class="card searchable"><h4>القاعدة</h4><p>«ما اشتغلش» ≠ «نضيف».</p></div>
+  </div>
+
+  <h3>أمثلة عملية مختصرة</h3>
+  <ol class="searchable">
+    <li>SHA-256 على VirusTotal بنتيجة 58/72 وEmotet وFirst Seen من 3 أيام: عينة معروفة؛ استخرج IOCs واصطد فورًا.</li>
+    <li>Strings فيها C2 URL وRun Key و<code>cmd.exe /c vssadmin Delete Shadows /all /quiet</code> ونص Ransom Note: C2 وPersistence وRansomware من خطوة واحدة من غير تنفيذ.</li>
+    <li>Imports فيها VirtualAllocEx وWriteProcessMemory وCreateRemoteThread معًا: Process Injection T1055 شبه مؤكد.</li>
+    <li>Packing: <code>.text</code> Raw صفر وVirtual 84KB وEntropy 7.9 و12 Import: الكود الحقيقي مش على الديسك.</li>
+    <li>Config في Overlay: آخر 256 بايت من الملف وفك RC4 يطلع C2 وCampaign ID.</li>
+    <li>Lab-Escape: GetSystemInfo أقل من 4 Cores يخرج، وIsDebuggerPresent يخرج؛ Patch في Debugger.</li>
+    <li>اصطياد Crypto: Breakpoint على CryptEncrypt يبين Plaintext Config والمفتاح في الذاكرة لفك C2 Traffic.</li>
+  </ol>
+
+  <h3>Malware إلى SOC Workflow</h3>
+  <div class="flow"><span>Triage &amp; Hash</span><i>←</i><span>Basic Static</span><i>←</i><span>Detonation</span><i>←</i><span>Escalate If Needed</span><i>←</i><span>Hunt &amp; Block</span><i>←</i><span>Report</span></div>
+  <p class="searchable">عمّم IOCs، احظر عند Firewall/Proxy، اعمل SIEM Hunt، وابنِ YARA/Sigma دائمة. التقرير: Family وTTPs مربوطة بـ MITRE وأثر وتوصيات Containment/Eradication.</p>
+</section>
+<!-- 18 -->
+<section class="ch" id="hunting" data-cat="analyst engineer">
+  <h2><span class="num">18</span>Threat Hunting — افترض الاختراق ودوّر</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead">بحث استباقي بفرضية عن مهاجمين جوه البيئة أصلًا وهربوا من Detections الحالية. Assume Breach، قارن بـ Baseline معروف، وكل نتيجة — إيجابية أو سلبية — تتحول Detection جديدة أو محسنة.</p>
+  <div class="grid">
+    <div class="card searchable"><h4>Hypothesis-Driven</h4><p>الفرضية تحدد Log Source والQuery.</p></div>
+    <div class="card searchable"><h4>Assume Breach</h4><p>غياب Alerts مش دليل أمان.</p></div>
+    <div class="card searchable"><h4>Baseline vs Anomaly</h4><p>مش هتعرف الشاذ من غير ما تعرف الطبيعي.</p></div>
+    <div class="card searchable"><h4>End Goal</h4><p>كل نتيجة تبقى SIEM/Sigma Rule عشان Hunt اليدوي يبقى آلي.</p></div>
+    <div class="card searchable"><h4>Pyramid وDiamond</h4><p>اصطد TTPs من قمة Pyramid؛ وPivot بين Adversary وCapability وInfrastructure وVictim.</p></div>
+    <div class="card searchable"><h4>Threat Intel</h4><p>Strategic للإدارة، Operational للحملات، Tactical IOCs/TTPs للصيد اليومي.</p></div>
+    <div class="card searchable"><h4>Hunting ضد IR</h4><p>IR يرد على حادث معروف؛ Hunting يفترض اختراق ويدور على المجهول. النتائج تبقى Incidents وDetections.</p></div>
+    <div class="card searchable"><h4>Hunt Process</h4><p>TI Indicator ثم Trace في Sysmon/Zeek ثم Pivot بالهاش لجهاز تانٍ ثم Incident + Detection.</p></div>
+    <div class="card searchable"><h4>Step Zero</h4><p>جرد البيانات اللي بتوصل فعلًا: Indexes وSourcetypes وFields.</p></div>
+  </div>
+
+  <h3>13 سؤال Hunting بإجابات نموذجية</h3>
+  <details class="qa searchable"><summary><span class="qnum">H-01</span>أنهي Windows/Sysmon IDs الأول؟</summary><div class="body"><p>Sysmon 1 Process Creation و11 File Creation في Temp/Startup؛ Security 4688 و4720 و4722 و4732 و4648 و1102؛ وعلى DC: 4769 مع Encryption Type. اربط كل ID بسؤال بيجاوبه.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-02</span>Event 1102 ليه مهم؟</summary><div class="body"><p>مسح Audit Log شرعيًا نادر؛ 1102 غير مفسر يعني مهاجم يدمر أدلة، وحدث المسح نفسه يعيش. Pivot إلى Sysmon/EDR/SIEM Copies.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-03</span>تصطد Scheduled Tasks خبيثة إزاي؟</summary><div class="body"><p><code>schtasks.exe /create</code> مع Parent وTarget Path في AppData/Temp وأسماء عشوائية؛ Event 4698 فيه Task XML كامل، و106 في Task Scheduler Channel لأن GUI Tasks ما تولّدش schtasks.exe، و4702 للمهام المعدلة.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-04</span>Token Elevation Types في 4688</summary><div class="body"><p>Type 1 Full Token لـ Built-in Admin/SYSTEM، Type 2 Elevated بعد موافقة UAC، Type 3 Limited Token اللي Admin يشتغل به افتراضيًا.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-05</span>4697 ولا 7045؟</summary><div class="body"><p>الاتنين خدمة جديدة. 4697 في Security ويحتاج Advanced Audit Policy؛ 7045 في System وشغال افتراضيًا فهو الموثوق. 7036 يبين Start/Stop.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-06</span>إساءة استخدام خدمة موجودة</summary><div class="body"><p>تعديل ImagePath واصطياده بـ Sysmon 13 على Service Registry Key، أو تغيير Failure/Recovery Options عشان Payload يشتغل عند فشل الخدمة؛ دور على <code>sc.exe failure</code> في Process Logs.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-07</span>ليه 4104 قيم؟</summary><div class="body"><p>يسجل الكود كما اتنفذ فعلًا بعد فك التمويه. EncodedCommand والConcatenation يخفوا Cmdline، لكن 4104 يبين Script Block النهائي بنص واضح وURLs وInvoke-Expression. مع 4103 تعرف إيه اشتغل وإزاي.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-08</span>أنماط PowerShell الأول</summary><div class="body"><p>Download Cradles: Invoke-WebRequest وNet.WebClient DownloadString مع Invoke-Expression، وEncodedCommand. دور في 4103/4104 على <code>iex</code> و<code>iwr</code> و<code>DownloadString</code> و<code>enc</code>.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-09</span>LOLBin وcertutil</summary><div class="body"><p>Binary شرعي موقع يُساء استخدامه؛ <code>certutil -urlcache -f</code> للتنزيل. اصطد 4688/Sysmon 1 لـ certutil مع urlcache وURL، واربط Sysmon 3 Network و11 File Written.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-10</span>DLL Hijacking بـ Sysmon 7</summary><div class="body"><p>فلتر <code>SignatureStatus != Valid</code> لـ DLLs غير موقعة/منتهية/معبث بها؛ افحص Process وPath. DLL غير موقعة من مجلد قابل لكتابة المستخدم = Hijacking محتمل.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-11</span>Winlogon Persistence</summary><div class="body"><p>قيم Shell وUserinit تشتغل كل Logon. اصطد Sysmon 13 حيث TargetObject فيه Winlogon، وقارن بـ Baselines: <code>explorer.exe</code> و<code>userinit.exe</code>.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-12</span>Sysmon 22 ضد Firewall</summary><div class="body"><p>Attribution لعملية: Firewall يشوف DNS من جهاز، Sysmon 22 يقول أنهي Image عمله وQueryName وQueryStatus صفر للنجاح وQueryResults. PowerShell أو Binary في Temp يحل دومين نادر = Hunt Lead؛ فشل متكرر = DGA C2 محتمل.</p></div></details>
+  <details class="qa searchable"><summary><span class="qnum">H-13</span>دخولان متزامنان لنفس Admin</summary><div class="body"><p>مش بالضرورة هجوم؛ UAC Split Token يعمل Logon IDs اتنين Low وElevated. افحص Source Workstation وLogon Type: نفس جهاز/جلسة = UAC؛ مصادر مختلفة = قلق.</p></div></details>
+
+  <h3>أسئلة Hunting إضافية</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>MITRE DC0002 — User Account Authentication</h4><p>4625 فشل NTLM، 4771 Kerberos Pre-Auth Failures وقيمة <code>0x18</code> كلمة سر غلط، 4648 Explicit Credentials.</p></div>
+    <div class="card searchable"><h4>BITS Abuse</h4><p>نقل عبر bitsadmin/PowerShell/COM على HTTP/SMB، وNotify Command يشتغل من svchost عند الإكمال = Persistence. اصطد 4688 لـ bitsadmin <code>/SetNotifyCmdLine</code> وBits-Client Events 3 و60 وJobs أقدم من 3 أيام أو أكتر من 20 Retry.</p></div>
+    <div class="card searchable"><h4>PsExec Lateral Movement</h4><p>خدمة 7045 باسم psexesvc وأوامر Parentها psexesvc.exe؛ Shimcache Modification Time يسجل التنفيذ للفورنزك.</p></div>
+    <div class="card searchable"><h4>Impacket</h4><p><code>psexec.py/smbexec.py</code> خدمات 7045؛ <code>wmiexec.py</code> عبر WmiPrvSE؛ <code>atexec.py</code> Scheduled Task 4698؛ <code>secretsdump.py</code> DCSync و4662 من غير DC. الخيط المشترك Network Logon ثم Remote Execution فورًا.</p></div>
+    <div class="card searchable"><h4>Spraying ضد Brute Force</h4><p>Brute Force كلمات كثيرة لحساب واحد ويشغل Lockout؛ Spraying كلمات شائعة قليلة لحسابات كثيرة ومتباعدة. اللوجز: فشل كثير على مستخدم واحد ضد فشل قليل عبر مستخدمين كثير من نفس مصدر. التنبيه الحرج نجاح 4624 جوه النمط.</p></div>
+    <div class="card searchable"><h4>كشف ودفاع Spraying</h4><p>جمّع بالمصدر مش الحساب: مستخدمون مميزون كثير يفشلوا 4625/4771 من IP واحد بمحاولات قليلة لكل واحد. الدفاع MFA في كل مكان وBanned-Password Lists وSmart Lockout يخنق المصدر.</p></div>
+  </div>
+
+  <h3>حالات من الموقع — مش لابك</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Stuxbot Hunt</h4><p>الدخول Sysmon 15 FileStreamCreated لملف <code>invoice.one</code> عبر MSEdge ثم OneNote ثم OneNoteM.exe ثم cmd.exe و<code>invoice.bat</code> ثم PowerShell وتنزيل Pastebin. C2 عبر DNS: Zeek dns يبين إجابات file.io وNgrok إلى <code>18.158.249.75</code> وتغير IP الإجابة بعد أيام. التوسع default.exe إلى payload.exe وVBS ورفع svchost وSharpHound.exe مرتين. Hunt بـ SHA-256 وصل لجهاز مصاب تانٍ PKI.</p></div>
+    <div class="card searchable"><h4>SampleCorp INC2019-0422-022</h4><p>WKST01 Phishing بملف cv.pdf عبر Thunderbird/Adobe Reader ثم cmd وpowershell من wmiprvse.exe كـ Parent-Child مستحيل. HR01 استغلال مباشر Buffer Overflow على Port 31337 وShellcode وCallbacks لنفس C2 <code>192.168.220.66:4444</code>. PowerShell مزدوج التشفير اتفك وبان Metasploit Fingerprint. بنية التقرير: Executive Summary وتحليل تقني وأثر/استجابة ورسوم وملاحق Timeline/IOCs، وخطة اتصالات داخلية وخارجية وقنوات بديلة لو قنوات الشركة مخترقة.</p></div>
+  </div>
+</section>
+<!-- 19 -->
+<section class="ch" id="ad-chain" data-cat="analyst engineer">
+  <h2><span class="num">19</span>Active Directory Attack Chain — احكها كقصة واحدة</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead">اختراق الدومين سلسلة، وشغلك تكسرها عند أبكر Technique مكشوفة. DC01 في لابك مطفي حاليًا، فده فهم انترفيو وتصميم Detection، مش ادعاء AD Logs حية.</p>
+  <div class="flow"><span>Phishing T1566</span><i>←</i><span>PowerShell T1059.001</span><i>←</i><span>BloodHound T1087</span><i>←</i><span>LSASS T1003.001</span><i>←</i><span>Kerberoasting T1558.003</span><i>←</i><span>SMB T1021.002</span><i>←</i><span>DCSync T1003.006</span><i>←</i><span>Golden Ticket T1558.001</span></div>
+  <div class="say en" dir="ltr"><b>Say it:</b> "Domain compromise is a chain — my job is to break it at the earliest detected technique."</div>
+  <div class="grid2">
+    <div class="card searchable"><h4>Detection لكل حلقة</h4><ul class="compact"><li>BloodHound: LDAP Queries ضخمة Event 1644 أو EDR.</li><li>Kerberoasting: 4769 بـ RC4 <code>0x17</code> لحسابات خدمة.</li><li>DCSync: 4662 بـ Replication GUIDs من غير DC.</li><li>Golden Ticket: عمر/تشفير تذكرة شاذ وTGS من غير AS-REQ مقابل.</li><li>بعد اختراق مؤكد: غيّر krbtgt Password مرتين.</li></ul></div>
+    <div class="card searchable"><h4>Kerberoasting T1558.003</h4><p>أي مستخدم يطلب TGS لأي SPN Service؛ التذكرة مشفرة بهاش حساب الخدمة وتتكسر Offline بـ hashcat Mode 13100. الكشف 4769 RC4 وحجم غير معتاد من مصدر واحد. Honeypot: حساب خدمة مزيف بـ SPN وكلمة ضعيفة مزيفة؛ أي طلب TGS له مهاجم مؤكد.</p></div>
+    <div class="card searchable"><h4>AS-REProasting T1558.004</h4><p>حسابات «Do Not Require Kerberos Preauthentication» تسمح طلب AS-REP من غير بيانات اعتماد وكسر الهاش بـ hashcat Mode 18200. الكشف 4768 لتلك الحسابات وجرد دوري لها.</p></div>
+    <div class="card searchable"><h4>GPP Passwords</h4><p>Group Policy قديمة خزنت كلمات سر في SYSVOL XML زي Groups.xml مشفرة بمفتاح AES نشرته Microsoft نفسها؛ أي مستخدم يقرأ SYSVOL ويفكها بـ Get-GPPPassword. الإصلاح حذف الملفات وعدم تخزين أسرار في GPP. الكشف قراءات شاذة لملفات Policy.</p></div>
+    <div class="card searchable"><h4>DCSync T1003.006</h4><p>مهاجم بصلاحية Replication ينتحل DC ويطلب Hashes كل الحسابات بما فيها krbtgt. الكشف 4662 Replication Access من غير DC.</p></div>
+    <div class="card searchable"><h4>Golden Ticket T1558.001</h4><p>هاش krbtgt مسروق يعني TGT مزورة لأي حساب وصلاحيات وعمر سنين. الكشف عمر/تشفير شاذ وTGS من غير AS-REQ.</p></div>
+    <div class="card searchable"><h4>Delegation &amp; Coercion</h4><p>Constrained/Unconstrained Delegation يخلي خدمة مخترقة تتكلم كأي مستخدم؛ Coercion زي Print Spooler يجبر سيرفر يصادق لجهاز المهاجم لسرقة/Relay NTLM. الكشف Auth شاذ من Machine Accounts وطلبات S4U غريبة.</p></div>
+    <div class="card searchable"><h4>Secrets في Shares وProperties</h4><p>كلمات سر في ملفات على Shares مفتوحة أو AD Description Fields. الكشف/المنع جرد آلي دوري يبحث أنماط أسرار.</p></div>
+    <div class="card searchable"><h4>ACLs وPKI ESC1/ESC8</h4><p>ACLs سخية زي GenericAll على مستخدم تسمح الاستيلاء؛ AD CS Template Misconfig ESC1 يخلي أي مستخدم يصدر شهادة كـ Admin. الكشف تغييرات ACL شاذة وطلبات شهادات بقيم SAN غريبة.</p></div>
+    <div class="card searchable"><h4>BloodHound / SharpHound</h4><p>عاصفة LDAP Queries مميزة؛ الكشف LDAP Events وSilkETW/SilkService ETW. نشاط LDAP ضخم من Workstation عادية يعني خريطة Recon بتترسم.</p></div>
+    <div class="card searchable"><h4>Responder Poisoning</h4><p>Hostname مكتوب غلط يخلي الشبكة تسأل بصوت عالٍ عبر LLMNR/NBT-NS/mDNS؛ Responder يرد «أنا هو» ويسرق NTLM Hash. الكشف فشل Name Lookups متكرر وردود من أجهزة غير مصرحة. الإصلاح الجذري تعطيل البروتوكولات؛ Honeypot ينفع هنا أيضًا.</p></div>
+  </div>
+
+  <h3>Kerberos ضد NTLM وPtH ضد PtT</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Kerberos</h4><p>Ticket-Based وMutual Auth وPort 88 وKDC مكوّن AS وTGS. الرحلة Client إلى AS لأخذ TGT، ثم TGS لتذكرة خدمة، ثم Server. SSO يركز التحكم، فـ IdP هدف Crown Jewel. Golden Ticket يستخدم DC Access ومفتاح KRBTGT.</p></div>
+    <div class="card searchable"><h4>NTLM</h4><p>Legacy Challenge-Response ومعرض Relay وPass-the-Hash.</p></div>
+    <div class="card searchable"><h4>Pass-the-Hash</h4><p>هاش NTLM مسروق يصادق من غير كلمة سر: Network Logon Type 3 و4624 ببيانات بديلة وغياب Kerberos Auth متوقع.</p></div>
+    <div class="card searchable"><h4>Pass-the-Ticket</h4><p>تذكرة Kerberos TGT/TGS مسروقة؛ تذاكر تظهر من غير طلبات مقابلة وTGS شاذ. الفكرة واحدة «استخدم المفتاح المسروق بدل كسره» وبروتوكولات مختلفة.</p></div>
+  </div>
+</section>
+<!-- 20 -->
+<section class="ch" id="terminology" data-cat="analyst engineer">
+  <h2><span class="num">20</span>Terminology &amp; Core Concepts — Cheat Sheets</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead">تعريفات قصيرة تتقال بثقة، وبعدها خرائط Event IDs وLog Sources وأدوات EZ. اربط كل مصطلح بأثره على SOC، مش تعريف قاموس بس.</p>
+
+  <h3>CIA وDAD وSOC Tiers</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Confidentiality</h4><p>سرية بالتشفير.</p></div>
+    <div class="card searchable"><h4>Integrity</h4><p>سلامة بالهاش.</p></div>
+    <div class="card searchable"><h4>Availability</h4><p>توافر بـ Redundancy وBackups وLoad Balancer.</p></div>
+    <div class="card searchable"><h4>DAD</h4><p>Disclosure وAlteration وDestruction/Denial. أي هجوم ناجح DAD بيضرب ركن CIA.</p></div>
+    <div class="card searchable"><h4>Tier 1</h4><p>Triage Specialist يراقب SIEM ويفلتر FP ويصعّد.</p></div>
+    <div class="card searchable"><h4>Tier 2</h4><p>Incident Responder ينفذ Playbooks وتحليل أعمق ويصعّد T3.</p></div>
+    <div class="card searchable"><h4>Tier 3</h4><p>Threat Hunter استباقي وPentests وبناء Detections جديدة.</p></div>
+  </div>
+
+  <h3>مصطلحات في سطر</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Encode ضد Cipher</h4><p>Encode تغيير شكل من غير حماية زي Base64؛ Cipher تشفير بمفتاح.</p></div>
+    <div class="card searchable"><h4>Threat Actors</h4><p>APT مدعوم دولة؛ Hacktivists دوافع سياسية.</p></div>
+    <div class="card searchable"><h4>Compliance ضد Policy</h4><p>Compliance قواعد خارجية PCI-DSS وHIPAA وGDPR؛ Policy قواعد المنظمة نفسها.</p></div>
+    <div class="card searchable"><h4>Asset</h4><p>أي شيء له قيمة. مش هتحمي اللي ما تعرفش عندك؛ CIS 1–2 Inventory أولًا.</p></div>
+    <div class="card searchable"><h4>Data / Information / Intelligence</h4><p>خام ثم قيمة وسياق ثم تحليل لقرارات.</p></div>
+    <div class="card searchable"><h4>PII / SPII / PHI</h4><p>PII شخصية؛ SPII مالية/بيومترية/SSN؛ PHI صحية تحت HIPAA.</p></div>
+    <div class="card searchable"><h4>Breach / Intrusion / Vulnerability / Exploit / Threat</h4><p>اختراق/تسلل/ثغرة/استغلال/تهديد، طبيعي أو غير مقصود أو مقصود.</p></div>
+    <div class="card searchable"><h4>Defense in Depth</h4><p>طبقات حماية متعددة لا تعتمد على جدار واحد.</p></div>
+    <div class="card searchable"><h4>Attack Surface</h4><p>كل نقاط الدخول القابلة للهجوم.</p></div>
+    <div class="card searchable"><h4>System Hardening</h4><p>تغيير Defaults وإغلاق بورتات/خدمات غير مستخدمة وPatches وAV وSession Timeout.</p></div>
+    <div class="card searchable"><h4>Vulnerability Assessment</h4><p>Identify ثم Analyse ثم Risk Assess ثم Remediate.</p></div>
+    <div class="card searchable"><h4>Salt</h4><p>قيمة عشوائية تضاف قبل الهاش.</p></div>
+    <div class="card searchable"><h4>PKI</h4><p>RA يتحقق الهوية، CA يصدر الشهادات، VA يتحقق الصلاحية.</p></div>
+    <div class="card searchable"><h4>IAAA</h4><p>Identification وAuthentication وAuthorization وAccountability.</p></div>
+    <div class="card searchable"><h4>DAC / RBAC / MAC</h4><p>المالك يمنح؛ حسب الدور؛ سلطة مركزية للمعلومات المصنفة.</p></div>
+    <div class="card searchable"><h4>SSO</h4><p>دخول واحد مريح وهدف أغنى للمهاجم.</p></div>
+    <div class="card searchable"><h4>Least Privilege وNeed to Know</h4><p>أقل صلاحية ومعرفة على قدر الحاجة فقط.</p></div>
+    <div class="card searchable"><h4>Zero Trust</h4><p>تحقق حتى من الكيانات «الموثوقة».</p></div>
+  </div>
+
+  <h3>Malware Taxonomy</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Virus</h4><p>مش مستقل؛ يحتاج نقرة مستخدم ويحقن نفسه في برنامج.</p></div>
+    <div class="card searchable"><h4>Trojan</h4><p>متنكر ويفتح Backdoor ولا ينسخ نفسه.</p></div>
+    <div class="card searchable"><h4>Worm</h4><p>مستقل وينسخ نفسه عبر الشبكة.</p></div>
+    <div class="card searchable"><h4>Spyware وKeylogger</h4><p>يجمع معلومات وبيانات اعتماد زي Pegasus؛ Keylogger يسجل ضربات المفاتيح.</p></div>
+    <div class="card searchable"><h4>Ransomware</h4><p>يشفر ويطلب مالًا زي WannaCry.</p></div>
+    <div class="card searchable"><h4>Fileless</h4><p>في الذاكرة فقط من غير Executable على الديسك.</p></div>
+    <div class="card searchable"><h4>Rootkit</h4><p>Kernel Mode ومخفي زي Stuxnet وFlame.</p></div>
+    <div class="card searchable"><h4>Beaconing</h4><p>طلبات منتظمة لسيرفر مهاجم لتعليمات أو بيانات.</p></div>
+  </div>
+
+  <h3>Crypto وTLS وHashing وSignature</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Symmetric ضد Asymmetric</h4><p>مفتاح واحد AES/RC4 ضد زوج مفاتيح RSA وDiffie-Hellman وDSA.</p></div>
+    <div class="card searchable"><h4>TLS Handshake</h4><p>TCP ثم السيرفر يبعت شهادة ومفتاحًا عامًا، العميل يولد Session Key ويشفره بالمفتاح العام، السيرفر يفكه بالمفتاح الخاص، ثم جلسة Symmetric.</p></div>
+    <div class="card searchable"><h4>Digital Certificate</h4><p>يثبت أصالة مفتاح عام وتصدره CA. منتهية أو CA غير موثوقة = تحذير أحمر؛ ما تضغطش Proceed.</p></div>
+    <div class="card searchable"><h4>Hashing</h4><p>اتجاه واحد للسلامة وتعريف مالوير وتخزين كلمات سر في Linux <code>/etc/shadow</code> وWindows SAM. MD5 طوله 32 وSHA-1 40 وSHA-256 64 Hex.</p></div>
+    <div class="card searchable"><h4>Digital Signature</h4><p>المرسل يشفر الهاش بمفتاحه الخاص والمستقبل يفكه بالمفتاح العام ويقارن: Authentication وNon-Repudiation وIntegrity، ولا يشفر الرسالة نفسها.</p></div>
+  </div>
+
+  <h3>Networking Cheat Sheet</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Devices وPrivate Ranges</h4><p>Hub L1 يبث للكل، Switch L2 بـ MAC، Router L3 يربط شبكات. Private: <code>10/8</code> و<code>172.16/12</code> و<code>192.168/16</code>. NAT ضد PAT: أجهزة خاصة كثيرة إلى Public IP واحد عبر بورتات.</p></div>
+    <div class="card searchable"><h4>Ports</h4><p>DNS 53 UDP للاستعلام وTCP لـ Zone Transfer؛ SMB 445؛ RDP 3389؛ NFS 2049؛ IMAP 993؛ POP3 995؛ 4444 Metasploit Meterpreter؛ IRC 6660–6669/7000. ظهور 4444 أو IRC في لوجز موظف علامة C2.</p></div>
+    <div class="card searchable"><h4>TCP Flags وDHCP</h4><p>URG وACK وPSH وRST وSYN وFIN. DHCP DORA: Discover وOffer وRequest وAck. DHCP Starvation يعالج بـ Port Security وDHCP Snooping؛ Rogue DHCP يعطي Gateway/DNS مزيفًا لـ MITM.</p></div>
+    <div class="card searchable"><h4>ARP وDNS Attacks</h4><p>ARP Spoofing/Poisoning بـ Gratuitous ARP Reply لـ MITM؛ إصلاح Static MAC وSwitch Packet Filter وAV وتشفير وVPN. DNS Tunnelling بيانات جوه استعلامات ويعالج بـ IPS وDNS Firewall وDLP. DNS Cache Poisoning يعالج بـ DNSSEC وتقييد Zone Transfer وRecursive Queries.</p></div>
+  </div>
+
+  <h3>OWASP Top 10 2021 وهجمات ويب</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>1 Broken Access Control</h4><p>منها IDOR.</p></div>
+    <div class="card searchable"><h4>2 Cryptographic Failures</h4><p>تشفير ضعيف أو بيانات مكشوفة.</p></div>
+    <div class="card searchable"><h4>3 Injection</h4><p>SQLi وغيرها.</p></div>
+    <div class="card searchable"><h4>4 Insecure Design</h4><p>عيب تصميم لا يصلحه Patch سطحي.</p></div>
+    <div class="card searchable"><h4>5 Security Misconfiguration</h4><p>Defaults خطيرة.</p></div>
+    <div class="card searchable"><h4>6 Vulnerable Components</h4><p>مكونات ضعيفة أو قديمة.</p></div>
+    <div class="card searchable"><h4>7 Auth Failures</h4><p>Identification وAuthentication ضعيفة.</p></div>
+    <div class="card searchable"><h4>8 Integrity Failures</h4><p>Software وData Integrity.</p></div>
+    <div class="card searchable"><h4>9 Logging Failures</h4><p>Security Logging وMonitoring ناقصة.</p></div>
+    <div class="card searchable"><h4>10 SSRF</h4><p>السيرفر يطلب وجهة يختارها المهاجم.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card searchable"><h4>SQLi Types</h4><p>In-Band Error/Union-Based؛ Out-of-Band DNS/HTTP Exfiltration ونادر؛ Inferential/Blind Boolean/Time-Based.</p></div>
+    <div class="card searchable"><h4>XSS Types</h4><p>Reflected بلينك مصنوع، Stored في DB ويشتغل لكل زائر، DOM-Based يتلاعب DOM في المتصفح.</p></div>
+    <div class="card searchable"><h4>LFI وRFI وCSRF</h4><p>LFI عبر include/require وقد يصل لتنفيذ كود؛ RFI ملف خارجي ونادر الآن؛ CSRF متصفح ضحية ينفذ طلب مهاجم معد زي تغيير كلمة سر.</p></div>
+    <div class="card searchable"><h4>Fixes</h4><p>IPS وWAF وInput Sanitisation وValidation وEncode Output وCSP.</p></div>
+  </div>
+
+  <h3>Lateral Movement ضد Pivoting وأزواج تتلخبط</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Lateral Movement</h4><p>الرحلة: المهاجم رايح فين؟ PsExec وRDP وWinRM وSMB Shares وPass-the-Hash، MITRE TA0008.</p></div>
+    <div class="card searchable"><h4>Pivoting</h4><p>الطريق/القناة: عبر إزاي لجزء ما كانش شايفه؟ Port Forwarding وSOCKS Proxy وSSH Tunnelling وChisel وLigolo. علامات: 4624 Type 3 بين أجهزة لا يجب أن تتكلم واتصالات داخلية غريبة 445/3389.</p></div>
+  </div>
+  <div class="grid">
+    <div class="card searchable"><h4>PtH × PtT</h4><p>بروتوكولات مختلفة وفكرة واحدة.</p></div>
+    <div class="card searchable"><h4>Virus × Worm × Trojan</h4><p>حقن ونقرة؛ نسخ شبكي؛ تنكر وBackdoor.</p></div>
+    <div class="card searchable"><h4>Encode × Encrypt × Hash</h4><p>شكل قابل للعكس؛ عكس بمفتاح؛ اتجاه واحد.</p></div>
+    <div class="card searchable"><h4>IDS × IPS</h4><p>مراقبة وتنبيه Off-Path على SPAN ضد حظر Inline.</p></div>
+    <div class="card searchable"><h4>Brute Force × Spraying</h4><p>حساب واحد ضد حسابات كثيرة.</p></div>
+    <div class="card searchable"><h4>4697 × 7045</h4><p>خدمة جديدة في Security ضد System.</p></div>
+    <div class="card searchable"><h4>PsExec × WinRM</h4><p>خدمة SMB ضد إدارة PowerShell عن بُعد.</p></div>
+    <div class="card searchable"><h4>Kerberos × NTLM</h4><p>تذاكر حديثة ضد Challenge-Response قديم.</p></div>
+  </div>
+
+  <h3>Data Classification وSIEM وFIM</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Classification وLifecycle</h4><p>Public وصف وظيفة؛ Private محتوى هاتف وEmployee ID؛ Internal IPs ومواقع داخلية؛ Confidential بطاقات وصحة؛ Restricted محمي NDA. Lifecycle: Create وStore وUse وShare وArchive وDestroy.</p></div>
+    <div class="card searchable"><h4>SIEM</h4><p>نقطة مركزية تجمع لوجز وأحداث لحظيًا. فوائد: تاريخ منظم وCorrelation ورؤية وتحليل أسرع وتقارير Compliance وتخزين خام آمن. مكونات: Indexing/Aggregation وCorrelation وNormalization/Parsing. Event فعل محدد بوقت ضد Flow جلسة شبكية ثوانٍ لساعات.</p></div>
+    <div class="card searchable"><h4>ELK وSplunk وQRadar</h4><p>ELK: Beats إلى Logstash إلى Elasticsearch إلى Kibana وKQL. Splunk: Forwarder إلى Indexer إلى Search Head وSPL. QRadar: Syslog وWinCollect وFlow Types زي Network Sweep وDDoS وPort Scan.</p></div>
+    <div class="card searchable"><h4>FIM</h4><p>هاشات «بصمات» ملفات مهمة؛ أي تغيير غير مصرح يرن إنذار. مثال Tripwire، ومهم لكشف Web Shell وDefacement.</p></div>
+  </div>
+  <h3>Log-Source Map</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Windows Security + Sysmon</h4><p>Logons وProcesses وRegistry وFiles.</p></div>
+    <div class="card searchable"><h4>Domain Controller</h4><p>4768/4769 Kerberos و4776 NTLM و4662 Replication/DCSync.</p></div>
+    <div class="card searchable"><h4>Firewall / Proxy / DNS</h4><p>C2 وBeaconing وExfiltration ودومينات خبيثة.</p></div>
+    <div class="card searchable"><h4>EDR Telemetry</h4><p>Process Tree وInjection وMemory Access.</p></div>
+    <div class="card searchable"><h4>Email Gateway</h4><p>Headers وSPF/DKIM/DMARC وAttachments وURL Clicks.</p></div>
+    <div class="card searchable"><h4>Cloud</h4><p>Azure/M365/AWS Sign-ins وImpossible Travel وCloudTrail وOAuth Grants.</p></div>
+  </div>
+
+  <h3>Windows Event IDs حسب السؤال</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>مين دخل؟</h4><p>4624 نجاح، 4625 فشل، 4634/4647 Logoff، 4648 Explicit Credentials، 4672 Special Privileges، 4778/4779 RDP Reconnect/Disconnect. Logon Types: 2 Interactive، 3 Network، 7 Unlock، 9 NewCredentials، 10 RDP، 11 Cached.</p></div>
+    <div class="card searchable"><h4>Brute Force؟</h4><p>4625 متكرر و4740 Lockout و4771 Kerberos Pre-Auth Failed و4776 NTLM. Sub Status في 4625: <code>0xC0000064</code> مستخدم غير موجود، <code>0xC000006A</code> كلمة سر غلط، <code>0xC0000234</code> مقفل.</p></div>
+    <div class="card searchable"><h4>حسابات اتلعب فيها؟</h4><p>4720 Create، 4722 Enable، 4724 Reset، 4725 Disable، 4726 Delete، 4738 Modify، 4728/4732/4756 Add to Group. إضافة Domain Admins بره Change = P1.</p></div>
+    <div class="card searchable"><h4>Kerberos؟</h4><p>4768 TGT، 4769 Service Ticket وRC4 <code>0x17</code> يعني Kerberoasting، 4770 Renewal، 4771 Failure.</p></div>
+    <div class="card searchable"><h4>إيه اشتغل؟</h4><p>4688 Process Creation، 4697 Service Installed، 7045 Service Installed، 7036 State، 7040 Start-Type Change.</p></div>
+    <div class="card searchable"><h4>Scheduled Tasks؟</h4><p>4698 Creation، 4702 Update، Operational 106/140/141.</p></div>
+    <div class="card searchable"><h4>ملفات اتلمست؟</h4><p>4663 Access، 4656 Handle، 4660 Deletion، 5140 Share Access، 5145 Detailed Check ويحتاج Audit Policy.</p></div>
+    <div class="card searchable"><h4>عبث باللوجز؟</h4><p>1102 Security Cleared، 104 System Cleared، 1100 Service Stopped، 4719 Audit Policy Changed، 1108 Error.</p></div>
+    <div class="card searchable"><h4>الجهاز اشتغل/قفل؟</h4><p>6005 Started، 6006 Stopped، 6008 Unexpected Shutdown، 1074 Shutdown By Whom، 6013 Uptime.</p></div>
+    <div class="card searchable"><h4>PowerShell؟</h4><p>4103 Module، 4104 Script Block ويخزن نص السكربت حتى بعد فك التمويه، 400/600 Engine.</p></div>
+    <div class="card searchable"><h4>Replication شاذ؟</h4><p>4662 Directory Service Access؛ من غير DC يعني DCSync.</p></div>
+    <div class="card searchable"><h4>أوامر سريعة</h4><pre><code>Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625}
+wevtutil qe Security /q:"*[System[(EventID=1102)]]" /f:text</code></pre><p><b>قاعدة ذهبية:</b> فجوة الأحداث نفسها دليل.</p></div>
+  </div>
+  <div class="callout searchable"><p><b>Sysmon IDs في النطاق هنا:</b> 1 ProcessCreate، 3 NetworkConnect، 10 ProcessAccess لـ LSASS، 11 FileCreate، 22 DNS Query. جدول Sysmon العميق الكامل في أقسام الموقع الأقدم ولم يُدمج هنا.</p></div>
+
+  <h3>EZ Tools وأدوات مكملة</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>EZ Tools</h4><p>KAPE نقطة بداية Collection + Processing؛ Registry Explorer/RECmd؛ ShellBags Explorer/SBECmd؛ AmcacheParser؛ AppCompatCacheParser؛ PECmd؛ LECmd؛ JLECmd؛ EvtxECmd؛ MFTECmd؛ SrumECmd؛ RBCmd؛ WxTCmd؛ SQLECmd؛ Timeline Explorer؛ bstrings.</p></div>
+    <div class="card searchable"><h4>مكملات</h4><p>FTK Imager وArsenal Image Mounter وAutopsy/Sleuth Kit وX-Ways وMagnet AXIOM وBelkasoft؛ Sysinternals Autoruns وProcess Explorer وProcMon وSigcheck؛ NirSoft USBDeview وLastActivityView وBrowsingHistoryView؛ RegRipper وPlaso/Timesketch وSIFT Workstation وVolatility 2/3 وMemProcFS وRedline وbulk_extractor وWinPmem وDumpIt؛ Hayabusa وChainsaw وZircolite؛ Wireshark/tcpdump/tshark وZeek وSuricata وNetworkMiner وArkime وSecurity Onion وSnort؛ TheHive/Cortex.</p></div>
+  </div>
+
+</section>
+<!-- 21 -->
+<section class="ch" id="detection-engineering" data-cat="engineer detection">
+  <h2><span class="num">21</span>Detection Engineering — من فرضية لقاعدة موثقة</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead">تصنيفات TP/TN/FP/FN في فصل 15؛ FN أخطرهم. هنا تبني القاعدة وتختبرها وتقيس تغطيتها بدل ما تكتب Query وتسميها Detection.</p>
+
+  <h3>Sigma — لغة Detection محايدة للأداة</h3>
+  <p class="searchable">Anatomy: Title وLogsource وDetection فيها Selection/Filter وCondition وLevel وReferences/ATT&amp;CK Tags. تتحول لأي SIEM.</p>
+  <pre class="searchable"><code>title: LSASS credential access
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 10
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+  filter_legit:
+    SourceImage:
+      - 'C:\Program Files\LegitAV\agent.exe'
+      - 'C:\Program Files\LegitEDR\agent.exe'
+  condition: selection and not filter_legit
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1003.001</code></pre>
+  <p class="searchable">GrantedAccess <code>0x1410</code> وصول كامل. التحويل: <code>sigma convert -t opensearch_lucene -p ecs_windows rule.yml</code>. مكتبة SigmaHQ فيها آلاف القواعد الجاهزة؛ Hayabusa وChainsaw وZircolite يشغلوها على ملفات <code>.evtx</code> مصدرة لاختبار التغطية من غير SIEM حي.</p>
+
+  <h3>Detection Lifecycle</h3>
+  <div class="flow"><span>Hypothesis</span><i>←</i><span>Log Source</span><i>←</i><span>First Version</span><i>←</i><span>Atomic/Caldera Validation</span><i>←</i><span>Deploy</span><i>←</i><span>ATT&amp;CK Navigator Coverage</span><i>←</i><span>Tune</span><i>←</i><span>Document</span></div>
+  <p class="searchable">في Lab Validation شغّل Technique وتأكد Alert أطلق ثم ظبّط. Deploy كـ Alert أو Monitor-Only مع Threshold. أمثلة Caldera من <b>لاب صاحب الموقع</b> (<code>10.10.0.0/16</code>، Wazuh، <code>bluelab.local</code>)، مش لابك.</p>
+
+  <h3>YARA — أنماط ملفات وذاكرة</h3>
+  <p class="searchable">Anatomy: Meta وصف ومؤلف وتاريخ، Strings نص أو Hex، Conditions زي any/all و<code>&lt;=</code> و<code>&gt;=</code> و<code>!=</code>.</p>
+  <pre class="searchable"><code>rule Detect_Suspicious_PowerShell {
+    meta:
+        description = "Suspicious PowerShell download cradle"
+    strings:
+        $a = "Invoke-Expression"
+        $b = "DownloadString"
+        $c = "-EncodedCommand"
+    condition:
+        2 of them
+}</code></pre>
+  <p class="searchable">التشغيل: <code>yara myrule.yar somedirectory</code>.</p>
+
+  <h3>Suricata ضد Zeek</h3>
+  <p class="searchable">Suricata Network IDS/IPS وEVE JSON. Anatomy: Action alert/drop وProtocol وSource/Dest وDirection ثم Options فيها msg وcontent وpcre وreference وsid وclasstype.</p>
+  <pre class="searchable"><code>alert tcp $HOME_NET any -&gt; $EXTERNAL_NET 80 (
+  msg:"Suspicious User-Agent";
+  content:"User-Agent|3a| curl";
+  sid:1000001;
+)</code></pre>
+  <p class="searchable">Suricata تنبيه بالتوقيع؛ Zeek Metadata سلوكية conn/http/dns/ssl/files مربوطة بـ uid. عشان كده اخترت Zeek للابك.</p>
+
+  <h3>تصميم Detection من Footprints</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>C2 Beaconing</h4><p>فواصل ثابتة وJitter قليل؛ Time Bucketing وتباين توقيت منخفض. Detection قليلة الضوضاء: اتصالات كل دقيقة بحجوم صغيرة عبر أيام.</p></div>
+    <div class="card searchable"><h4>DNS Tunneling</h4><p>Subdomains نادرة تحت دومين وسجلات TXT طويلة.</p></div>
+    <div class="card searchable"><h4>LSASS Credential Dump</h4><p>Sysmon 10 وGranted Access Pattern وSource Process خارج Allowlist.</p></div>
+  </div>
+  <p class="searchable">لكل مثال: ابدأ من الشذوذ، حوّله قاعدة، اختبره بـ Atomic في اللاب، ووثّق False Positives المتوقعة.</p>
+
+  <h3>SPL وKQL Detection Design</h3>
+  <div class="grid2">
+    <div class="card searchable"><h4>Splunk SPL — Draft</h4><pre><code>index=wineventlog EventCode=4625
+| stats count BY src_ip user
+| where count &gt; 10</code></pre><p>Spraying بعدّ مستخدمين مميزين لكل src_ip؛ Impossible Travel بلدان في ساعة؛ Baseline ساعات عمل ضد Off-Hours. Tuning اختيار Threshold ومراجعة FP وتوثيق.</p></div>
+    <div class="card searchable"><h4>ELK KQL</h4><pre><code>event.code: 4625 AND user.name: *</code></pre><p>Discover Queries وDashboards للـ Baselines.</p></div>
+  </div>
+
+  <h3>HTB SOC Path — 15 جملة تتقال</h3>
+  <ol class="searchable">
+    <li><b>Introduction to SOC:</b> <span class="en" dir="ltr">"SOC = SIEM+EDR+TI, tiers 1-2-3, triage is the job."</span></li>
+    <li><b>MITRE ATT&amp;CK:</b> <span class="en" dir="ltr">"ATT&amp;CK is my shared language — I map every alert to a technique."</span></li>
+    <li><b>Cyber Kill Chain:</b> <span class="en" dir="ltr">"7 stages, stop the chain early."</span></li>
+    <li><b>Diamond Model:</b> <span class="en" dir="ltr">"Adversary, Capability, Infrastructure, Victim — pivot between them."</span></li>
+    <li><b>Digital Forensics:</b> <span class="en" dir="ltr">"Order of volatility, chain of custody, work on images."</span></li>
+    <li><b>Memory Forensics:</b> <span class="en" dir="ltr">"Volatility 3, pslist vs psscan, malfind."</span></li>
+    <li><b>Network Forensics:</b> <span class="en" dir="ltr">"Wireshark + Zeek + NetFlow, metadata survives encryption."</span></li>
+    <li><b>Log Analysis:</b> <span class="en" dir="ltr">"Question first, UTC, baseline, correlate 3 sources."</span></li>
+    <li><b>Windows Event Logs:</b> <span class="en" dir="ltr">"Know the ID for the question, 1102 is an IOC."</span></li>
+    <li><b>Sysmon:</b> <span class="en" dir="ltr">"Sysmon 1/3/10/11/22 fill what Windows logs miss."</span></li>
+    <li><b>Threat Hunting:</b> <span class="en" dir="ltr">"Hypothesis-driven, assume breach, findings become detections."</span></li>
+    <li><b>DFIR:</b> <span class="en" dir="ltr">"Collect in order of volatility, image before cleaning."</span></li>
+    <li><b>Malware Analysis:</b> <span class="en" dir="ltr">"4-step ladder, escalate only as far as the sample deserves."</span></li>
+    <li><b>Detection Engineering:</b> <span class="en" dir="ltr">"Sigma + Atomic + ATT&amp;CK Navigator coverage."</span></li>
+    <li><b>Lab:</b> <span class="en" dir="ltr">"I practise on my own lab: simulate, check what the SIEM sees, write detections for what it misses."</span></li>
+  </ol>
+</section>
+<!-- 22 -->
+<section class="ch" id="email-flow" data-cat="analyst">
+  <h2><span class="num">22</span>Email Flow, Auth &amp; Investigation — امتداد فصل 02</h2>
+  <span class="src">المصدر: from the 0x4de1 QA site, reorganised</span>
+  <p class="lead">الفصل ده يكمل SPF/DKIM/DMARC والهيدرز وDomain Rotation وMXToolbox في <a href="#email">فصل 02</a> من غير تكرار: رحلة الرسالة، Defanging، وتحقيق منظم.</p>
+
+  <h3>Email Flow في خمس مراحل</h3>
+  <div class="flow"><span>MUA</span><i>←</i><span>MSA</span><i>←</i><span>MTA</span><i>←</i><span>MX</span><i>←</i><span>MDA</span></div>
+  <div class="grid">
+    <div class="card searchable"><h4>MUA</h4><p>Mail User Agent: Outlook أو Webmail.</p></div>
+    <div class="card searchable"><h4>MSA</h4><p>Mail Submission Agent يستلم الرسالة من المستخدم.</p></div>
+    <div class="card searchable"><h4>MTA</h4><p>Mail Transfer Agent / SMTP Server يرحّل MTA إلى MTA حتى MX المستقبل.</p></div>
+    <div class="card searchable"><h4>MX</h4><p>Mail Exchange حسب DNS MX Record ويسلم للمستقبل.</p></div>
+    <div class="card searchable"><h4>MDA</h4><p>Mail Delivery Agent يعرض الرسالة للمستخدم.</p></div>
+  </div>
+
+  <h3>Defanging</h3>
+  <div class="card searchable">
+    <p>خلّي URL أو Domain أو Email غير قابل للنقر بأقواس مربعة:</p>
+    <pre><code>hxxp[://]www[.]suspiciousdomain[.]com</code></pre>
+    <p>كل IOC يتبعت في تقرير أو Ticket لازم يبقى Defanged.</p>
+  </div>
+
+  <h3>Email Investigation Flow</h3>
+  <ol class="searchable">
+    <li><b>Headers &amp; Sender:</b> مين بعت فعلًا ومين ظاهر؟</li>
+    <li><b>Domain/SMTP Reputation:</b> افحص بـ MXToolbox.</li>
+    <li><b>Sender Behaviour:</b> طبيعي لهذا المرسل والوقت والمستقبل؟</li>
+    <li><b>Content:</b> كلمات خطر زي order وpayment وoffer.</li>
+    <li><b>URL وFile:</b> URL إلى urlscan.io وملف إلى ANY.RUN.</li>
+    <li><b>Verdict + Scope:</b> الحكم ومين تاني استلم؟</li>
+  </ol>
+
+  <h3>Checklist جمع الأدلة</h3>
+  <ul class="checklist searchable">
+    <li>Sender Email وSender IP وSubject وRecipient.</li>
+    <li>Reply-To وDate/Time.</li>
+    <li>URLs مع فك Shorteners.</li>
+    <li>Attachment Name وHash MD5/SHA256.</li>
+  </ul>
+
+  <h3>Protections</h3>
+  <div class="grid">
+    <div class="card searchable"><h4>Authentication</h4><p>SPF وDKIM وDMARC مع Alignment وPolicy.</p></div>
+    <div class="card searchable"><h4>Spam Filters</h4><p>سمعة مرسل ودومين وIP.</p></div>
+    <div class="card searchable"><h4>External Labels</h4><p>تنبيه مصدر خارجي داخل عميل الإيميل.</p></div>
+    <div class="card searchable"><h4>Reputation Blocking</h4><p>حظر حسب سمعة مثبتة وسياق.</p></div>
+    <div class="card searchable"><h4>Attachment Controls</h4><p>حظر بالامتداد وSandboxing قبل التسليم.</p></div>
+    <div class="card searchable"><h4>Awareness</h4><p>تدريب وحملات Phishing داخلية لقياس السلوك.</p></div>
+  </div>
+  <div class="say en" dir="ltr"><b>Say it:</b> "I investigate email from headers and authentication to reputation, content, URLs, attachments, verdict, and scope — and I defang every IOC I share."</div>
+</section>
 <footer>
-  <p>مبني على محتوى المراجعة اللي بعتّه ومرجع <a href="https://0x4de1.duckdns.org/#/qa" target="_blank" rel="noopener">0x4de1 — Interview Q&amp;A / SOC Scenarios</a>، مع فصل أسئلة SOC Engineer مضاف. بالتوفيق في الانترفيو.</p>
+  <p>مبني على محتوى المراجعة اللي بعتّه، وسيناريوهات وأسئلة تحضير Notion بتاعك، ومرجع <a href="https://0x4de1.duckdns.org/#/qa" target="_blank" rel="noopener">0x4de1 — Interview Q&amp;A / SOC Scenarios</a> بعد إعادة تنظيمه. أجزاء Wazuh ولاب صاحب الموقع معرفة انترفيو عامة؛ لابك الفعلي Splunk + Zeek + nginx/ModSecurity. بالتوفيق في الانترفيو.</p>
 </footer>
 </main>
 </div>
@@ -692,28 +1643,34 @@ tail -f /var/ossec/logs/ossec.log
   var items=document.querySelectorAll('.searchable');
   var sections=document.querySelectorAll('section.ch');
   var filter='all';
+  function hasCat(el){
+    if(filter==='all')return true;
+    var sec=el.closest('section.ch');
+    var cats=(el.getAttribute('data-cat')||(sec?sec.getAttribute('data-cat'):'all')||'all').split(/\s+/);
+    return cats.indexOf(filter)>-1;
+  }
   function apply(){
     var q=input.value.trim().toLowerCase();
-    var visible=0;
     items.forEach(function(el){
-      var cat=el.getAttribute('data-cat')||'all';
-      var catOk=(filter==='all'||cat===filter||cat==='all'&&filter==='all');
-      if(filter!=='all'){catOk=(cat===filter);}
       var textOk=(!q||el.textContent.toLowerCase().indexOf(q)>-1);
-      var show=catOk&&textOk;
-      el.classList.toggle('hidden',!show);
-      if(show)visible++;
+      el.classList.toggle('hidden',!(hasCat(el)&&textOk));
     });
     sections.forEach(function(sec){
-      var cat=sec.getAttribute('data-cat')||'all';
-      if(filter!=='all'&&cat!==filter){sec.classList.add('hidden');return;}
+      if(!hasCat(sec)){sec.classList.add('hidden');return;}
       if(!q){sec.classList.remove('hidden');return;}
       var any=sec.querySelector('.searchable:not(.hidden)');
       var selfMatch=sec.textContent.toLowerCase().indexOf(q)>-1;
       sec.classList.toggle('hidden',!(any||selfMatch));
       if(selfMatch&&!any){
-        sec.querySelectorAll('.searchable').forEach(function(el){el.classList.remove('hidden');});
+        sec.querySelectorAll('.searchable').forEach(function(el){
+          if(hasCat(el))el.classList.remove('hidden');
+        });
       }
+    });
+    var visible=0;
+    items.forEach(function(el){
+      var sec=el.closest('section.ch');
+      if(!el.classList.contains('hidden')&&(!sec||!sec.classList.contains('hidden')))visible++;
     });
     count.textContent=(q||filter!=='all')?('ظاهر '+visible+' عنصر مطابق'):'';
   }
